@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29709.97
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Web", "Web", "{5339F77A-DC5A-48C0-AC39-4F637AAE6DFE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Data", "Data", "{AAB99321-7C93-4B85-B384-2BBCED36F9A8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{780F5876-B636-433D-9163-F08F9EAB095D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TizianaTerenzi.Data.Models", "Data\TizianaTerenzi.Data.Models\TizianaTerenzi.Data.Models.csproj", "{31BC81D7-4643-4B9E-8A28-58A5A54520C6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{31BC81D7-4643-4B9E-8A28-58A5A54520C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{31BC81D7-4643-4B9E-8A28-58A5A54520C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{31BC81D7-4643-4B9E-8A28-58A5A54520C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{31BC81D7-4643-4B9E-8A28-58A5A54520C6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{31BC81D7-4643-4B9E-8A28-58A5A54520C6} = {AAB99321-7C93-4B85-B384-2BBCED36F9A8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {8E58618A-097D-4A36-9F30-02DF01BBCE7D}
+	EndGlobalSection
+EndGlobal
