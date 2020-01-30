@@ -1,0 +1,19 @@
+﻿namespace TizianaTerenzi.Data.Models
+{
+    using System;
+
+    public class Review : BaseModel<string>
+    {
+        public string Text { get; set; }
+
+        public string ProductId { get; set; }
+
+        public Product Product { get; set; }
+
+        public string IssuerId { get; set; }
+
+        public ApplicationUser Issuer { get; set; }
+
+        public DateTime LastModified { get; set; }
+    }
+}
