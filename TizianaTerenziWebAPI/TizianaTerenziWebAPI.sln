@@ -11,9 +11,17 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{78
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TizianaTerenzi.Data.Models", "Data\TizianaTerenzi.Data.Models\TizianaTerenzi.Data.Models.csproj", "{5494F45D-8A7D-4AB8-9225-C7B0395426FF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TizianaTerenzi.Data", "Data\TizianaTerenzi.Data\TizianaTerenzi.Data.csproj", "{536C5944-A12A-4517-9558-30258E884A96}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TizianaTerenzi.Data", "Data\TizianaTerenzi.Data\TizianaTerenzi.Data.csproj", "{536C5944-A12A-4517-9558-30258E884A96}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TizianaTerenzi.WebAPI", "Web\TizianaTerenzi.WebAPI\TizianaTerenzi.WebAPI.csproj", "{C4B26811-340B-4723-AFD1-88CCE0FF71C7}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TizianaTerenzi.WebAPI", "Web\TizianaTerenzi.WebAPI\TizianaTerenzi.WebAPI.csproj", "{C4B26811-340B-4723-AFD1-88CCE0FF71C7}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TizianaTerenzi.Web.ViewModels", "Web\TizianaTerenzi.Web.ViewModels\TizianaTerenzi.Web.ViewModels.csproj", "{2FDFD0B0-7F55-4B72-9BB2-7EACF57756A9}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TizianaTerenzi.Web.BindingModels", "Web\TizianaTerenzi.Web.BindingModels\TizianaTerenzi.Web.BindingModels.csproj", "{69F12A3C-DA4F-4FBA-A5C9-B4037AC1DA7F}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TizianaTerenzi.Services.Mapping", "Services\TizianaTerenzi.Services.Mapping\TizianaTerenzi.Services.Mapping.csproj", "{38253047-F40A-4175-AA80-BE9636C06E48}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TizianaTerenzi.Services.Models", "Services\TizianaTerenzi.Services.Models\TizianaTerenzi.Services.Models.csproj", "{8BF96605-E1D2-44EB-B910-0487D103105C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,6 +41,22 @@ Global
 		{C4B26811-340B-4723-AFD1-88CCE0FF71C7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C4B26811-340B-4723-AFD1-88CCE0FF71C7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C4B26811-340B-4723-AFD1-88CCE0FF71C7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2FDFD0B0-7F55-4B72-9BB2-7EACF57756A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2FDFD0B0-7F55-4B72-9BB2-7EACF57756A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2FDFD0B0-7F55-4B72-9BB2-7EACF57756A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2FDFD0B0-7F55-4B72-9BB2-7EACF57756A9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{69F12A3C-DA4F-4FBA-A5C9-B4037AC1DA7F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{69F12A3C-DA4F-4FBA-A5C9-B4037AC1DA7F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{69F12A3C-DA4F-4FBA-A5C9-B4037AC1DA7F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{69F12A3C-DA4F-4FBA-A5C9-B4037AC1DA7F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{38253047-F40A-4175-AA80-BE9636C06E48}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{38253047-F40A-4175-AA80-BE9636C06E48}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{38253047-F40A-4175-AA80-BE9636C06E48}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{38253047-F40A-4175-AA80-BE9636C06E48}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8BF96605-E1D2-44EB-B910-0487D103105C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8BF96605-E1D2-44EB-B910-0487D103105C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8BF96605-E1D2-44EB-B910-0487D103105C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8BF96605-E1D2-44EB-B910-0487D103105C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -41,6 +65,10 @@ Global
 		{5494F45D-8A7D-4AB8-9225-C7B0395426FF} = {AAB99321-7C93-4B85-B384-2BBCED36F9A8}
 		{536C5944-A12A-4517-9558-30258E884A96} = {AAB99321-7C93-4B85-B384-2BBCED36F9A8}
 		{C4B26811-340B-4723-AFD1-88CCE0FF71C7} = {5339F77A-DC5A-48C0-AC39-4F637AAE6DFE}
+		{2FDFD0B0-7F55-4B72-9BB2-7EACF57756A9} = {5339F77A-DC5A-48C0-AC39-4F637AAE6DFE}
+		{69F12A3C-DA4F-4FBA-A5C9-B4037AC1DA7F} = {5339F77A-DC5A-48C0-AC39-4F637AAE6DFE}
+		{38253047-F40A-4175-AA80-BE9636C06E48} = {780F5876-B636-433D-9163-F08F9EAB095D}
+		{8BF96605-E1D2-44EB-B910-0487D103105C} = {780F5876-B636-433D-9163-F08F9EAB095D}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {8E58618A-097D-4A36-9F30-02DF01BBCE7D}

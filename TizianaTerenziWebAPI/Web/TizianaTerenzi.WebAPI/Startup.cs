@@ -14,6 +14,7 @@ namespace TizianaTerenzi.WebAPI
     using TizianaTerenzi.Data;
     using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.WebAPI.Helpers;
+    using TizianaTerenzi.WebAPI.Middlewares.Extensions;
 
     public class Startup
     {
@@ -116,6 +117,7 @@ namespace TizianaTerenzi.WebAPI
 
             app.UseCors(this.MyAllowSpecificOrigins);
 
+            app.UseSeedAdminMiddleware();
             app.UseHttpsRedirection();
 
             app.UseRouting();

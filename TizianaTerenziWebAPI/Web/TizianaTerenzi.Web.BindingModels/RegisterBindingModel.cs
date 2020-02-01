@@ -1,0 +1,32 @@
+﻿namespace TizianaTerenzi.Web.BindingModels
+{
+    using System.ComponentModel.DataAnnotations;
+
+    public class RegisterBindingModel
+    {
+        private const int minLength = 3;
+
+        private const int maxLength = 30;
+
+        private const string emailErrorMessage = "Please enter valid email address.";
+
+        [Required]
+        [EmailAddress(ErrorMessage = emailErrorMessage)]
+        [Display(Name = "Email")]
+        public string Email { get; set; }
+
+        [Required]
+        [StringLength(maxLength, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = minLength)]
+        [Display(Name = "Username")]
+        public string Username { get; set; }
+
+        [Required]
+        [StringLength(maxLength, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = minLength)]
+        [Display(Name = "Password")]
+        public string Password { get; set; }
+
+        [Required]
+        [Compare("Password", ErrorMessage = "The password and confirmation password do not match.")]
+        public string ConfirmPassword { get; set; }
+    }
+}
