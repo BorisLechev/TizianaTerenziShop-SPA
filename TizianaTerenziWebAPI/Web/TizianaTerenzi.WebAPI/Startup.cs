@@ -41,6 +41,7 @@ namespace TizianaTerenzi.WebAPI
 
             services.Configure<IdentityOptions>(options =>
             {
+                options.User.RequireUniqueEmail = true;
                 options.SignIn.RequireConfirmedEmail = false;
                 options.Password.RequireDigit = true;
                 options.Password.RequireLowercase = true;

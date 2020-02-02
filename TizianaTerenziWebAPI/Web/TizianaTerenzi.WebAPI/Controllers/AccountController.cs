@@ -2,6 +2,7 @@
 {
     using System;
     using System.IdentityModel.Tokens.Jwt;
+    using System.Linq;
     using System.Security.Claims;
     using System.Text;
     using System.Threading.Tasks;
@@ -48,6 +49,16 @@
         public async Task<IActionResult> Register([FromBody] RegisterBindingModel registerBindingModel)
         {
             var user = this._mapper.Map<ApplicationUser>(registerBindingModel);
+
+            if (_userManager.Users.Any(user => user.Email == registerBindingModel.Email))
+            {
+                return this.BadRequest("This email is already taken. Please try with another one.");
+            }
+
+            if (_userManager.Users.Any(user => user.UserName == registerBindingModel.Username))
+            {
+                return this.BadRequest("This username is already taken. Please try with another one.");
+            }
 
             var result = await this._userManager.CreateAsync(user, registerBindingModel.Password);
 
