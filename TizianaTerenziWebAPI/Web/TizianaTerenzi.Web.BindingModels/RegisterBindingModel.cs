@@ -8,6 +8,8 @@
 
         private const int maxLength = 30;
 
+        private const int nameMinLength = 2;
+
         private const string emailErrorMessage = "Please enter valid email address.";
 
         [Required]
@@ -19,6 +21,17 @@
         [StringLength(maxLength, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = minLength)]
         [Display(Name = "Username")]
         public string Username { get; set; }
+
+        [Required]
+        [StringLength(maxLength, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = nameMinLength)]
+        [Display(Name = "First name")]
+        public string FirstName { get; set; }
+
+
+        [Required]
+        [StringLength(maxLength, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = nameMinLength)]
+        [Display(Name = "Last name")]
+        public string LastName { get; set; }
 
         [Required]
         [StringLength(maxLength, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = minLength)]

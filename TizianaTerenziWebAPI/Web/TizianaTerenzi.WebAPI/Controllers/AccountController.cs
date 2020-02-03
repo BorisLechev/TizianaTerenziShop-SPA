@@ -16,6 +16,7 @@
     using Microsoft.IdentityModel.Tokens;
     using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.Web.BindingModels;
+    using TizianaTerenzi.Web.ViewModels;
     using TizianaTerenzi.WebAPI.Helpers;
 
     [AllowAnonymous]
@@ -46,18 +47,24 @@
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesDefaultResponseType]
-        public async Task<IActionResult> Register([FromBody] RegisterBindingModel registerBindingModel)
+        public async Task<object> Register([FromBody] RegisterBindingModel registerBindingModel)
         {
             var user = this._mapper.Map<ApplicationUser>(registerBindingModel);
 
-            if (_userManager.Users.Any(user => user.Email == registerBindingModel.Email))
+            if (this._userManager.Users.Any(user => user.Email == registerBindingModel.Email))
             {
-                return this.BadRequest("This email is already taken. Please try with another one.");
+                return BadRequest(new BadRequestViewModel
+                {
+                    Message = "This email is already taken. Please try with another one."
+                });
             }
 
-            if (_userManager.Users.Any(user => user.UserName == registerBindingModel.Username))
+            if (this._userManager.Users.Any(user => user.UserName == registerBindingModel.Username))
             {
-                return this.BadRequest("This username is already taken. Please try with another one.");
+                return BadRequest(new BadRequestViewModel
+                {
+                    Message = "This username is already taken. Please try with another one."
+                });
             }
 
             var result = await this._userManager.CreateAsync(user, registerBindingModel.Password);
@@ -66,19 +73,24 @@
             {
                 await this._signInManager.SignInAsync(user, false);
 
-                var token = GenerateJwtToken(registerBindingModel.Email, user);
-
-                return this.Ok(token);
+                return new AuthenticationViewModel
+                {
+                    Message = "You have successfully registered.",
+                    Token = GenerateJwtToken(registerBindingModel.Email, user)
+                };
             }
 
-            return this.BadRequest("Something went wrong. Check your form and try again");
+            return BadRequest(new BadRequestViewModel
+            {
+                Message = "Something went wrong. Check your form and try again"
+            });
         }
 
         [HttpPost]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesDefaultResponseType]
-        public async Task<IActionResult> Login([FromBody] LoginBindingModel loginBindingModel)
+        public async Task<object> Login([FromBody] LoginBindingModel loginBindingModel)
         {
             var userFromDb = await _userManager.Users
                 .SingleOrDefaultAsync(user => user.Email == loginBindingModel.Email);
@@ -94,7 +106,11 @@
             {
                 var token = GenerateJwtToken(loginBindingModel.Email, userFromDb);
 
-                return this.Ok(token);
+                return new AuthenticationViewModel
+                {
+                    Message = "You have successfully logged in.",
+                    Token = GenerateJwtToken(loginBindingModel.Email, userFromDb)
+                };
             }
 
             return this.BadRequest("Incorrect email or password.");
@@ -103,7 +119,7 @@
         private string GenerateJwtToken(string email, ApplicationUser user)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
-            var key = Encoding.ASCII.GetBytes(_jwtSettings.Secret);
+            var key = Encoding.ASCII.GetBytes(this._jwtSettings.Secret);
 
             var tokenDescriptor = new SecurityTokenDescriptor
             {
@@ -111,7 +127,7 @@
                 {
                     new Claim(JwtRegisteredClaimNames.Email, email),
                     new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
-                    new Claim(JwtRegisteredClaimNames.NameId, user.Id),
+                    new Claim(ClaimTypes.Name, user.UserName),
                     new Claim("isAdmin", this._userManager.IsInRoleAsync(user, "Administrator").GetAwaiter().GetResult().ToString())
                 }),
                 Expires = DateTime.UtcNow.AddMinutes(60),
