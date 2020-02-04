@@ -18,6 +18,7 @@
         public string Email { get; set; }
 
         [Required]
+        [RegularExpression("^[^@]*$", ErrorMessage = "Username should not contain @ symbol.")]
         [StringLength(maxLength, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = minLength)]
         [Display(Name = "Username")]
         public string Username { get; set; }

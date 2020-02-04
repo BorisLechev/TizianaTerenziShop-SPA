@@ -76,7 +76,7 @@
                 return new AuthenticationViewModel
                 {
                     Message = "You have successfully registered.",
-                    Token = GenerateJwtToken(registerBindingModel.Email, user)
+                    Token = GenerateJwtToken(user)
                 };
             }
 
@@ -104,19 +104,17 @@
 
             if (result.Succeeded)
             {
-                var token = GenerateJwtToken(loginBindingModel.Email, userFromDb);
-
                 return new AuthenticationViewModel
                 {
                     Message = "You have successfully logged in.",
-                    Token = GenerateJwtToken(loginBindingModel.Email, userFromDb)
+                    Token = GenerateJwtToken(userFromDb)
                 };
             }
 
             return this.BadRequest("Incorrect email or password.");
         }
 
-        private string GenerateJwtToken(string email, ApplicationUser user)
+        private string GenerateJwtToken(ApplicationUser user)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
             var key = Encoding.ASCII.GetBytes(this._jwtSettings.Secret);
@@ -125,10 +123,12 @@
             {
                 Subject = new ClaimsIdentity(new Claim[]
                 {
-                    new Claim(JwtRegisteredClaimNames.Email, email),
                     new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
                     new Claim(ClaimTypes.Name, user.UserName),
-                    new Claim("isAdmin", this._userManager.IsInRoleAsync(user, "Administrator").GetAwaiter().GetResult().ToString())
+                    new Claim(ClaimTypes.Role,
+                            this._userManager.IsInRoleAsync(user, "Administrator")
+                                .GetAwaiter()
+                                .GetResult() ? "Administrator" : "User")
                 }),
                 Expires = DateTime.UtcNow.AddMinutes(60),
                 SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)

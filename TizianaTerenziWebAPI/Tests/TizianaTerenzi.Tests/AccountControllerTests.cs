@@ -46,7 +46,7 @@
 
             Assert.Equal("You have successfully registered.", authObj.Message);
             Assert.NotNull(authObj.Token);
-            Assert.Equal(267, authObj.Token.Length);
+            Assert.Equal(261, authObj.Token.Length);
         }
 
         [Fact]
