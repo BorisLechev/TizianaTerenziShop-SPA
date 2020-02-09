@@ -10,10 +10,8 @@
 
         private const int nameMinLength = 2;
 
-        private const string emailErrorMessage = "Please enter valid email address.";
-
         [Required]
-        [EmailAddress(ErrorMessage = emailErrorMessage)]
+        [EmailAddress(ErrorMessage = "Please enter valid email address.")]
         [Display(Name = "Email")]
         public string Email { get; set; }
 

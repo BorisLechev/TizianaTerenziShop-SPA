@@ -1,6 +1,7 @@
 ﻿namespace TizianaTerenzi.Data.Models
 {
     using System;
+    using TizianaTerenzi.Data.Common;
 
     public class Review : BaseModel<string>
     {

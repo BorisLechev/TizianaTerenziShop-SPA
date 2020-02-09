@@ -76,13 +76,13 @@
                 return new AuthenticationViewModel
                 {
                     Message = "You have successfully registered.",
-                    Token = GenerateJwtToken(user)
+                    Token = GenerateJwtToken(registerBindingModel.Email, user)
                 };
             }
 
             return BadRequest(new BadRequestViewModel
             {
-                Message = "Something went wrong. Check your form and try again"
+                Message = "Something went wrong. Check your form and try again."
             });
         }
 
@@ -100,21 +100,24 @@
                 return this.BadRequest("Incorrect email or password.");
             }
 
-            var result = await _signInManager.PasswordSignInAsync(userFromDb.UserName, loginBindingModel.Password, false, false);
+            var result = await this._signInManager.PasswordSignInAsync(userFromDb.UserName, loginBindingModel.Password, false, false);
 
             if (result.Succeeded)
             {
                 return new AuthenticationViewModel
                 {
                     Message = "You have successfully logged in.",
-                    Token = GenerateJwtToken(userFromDb)
+                    Token = GenerateJwtToken(loginBindingModel.Email, userFromDb)
                 };
             }
 
-            return this.BadRequest("Incorrect email or password.");
+            return BadRequest(new BadRequestViewModel
+            {
+                Message = "Incorrect email or password."
+            });
         }
 
-        private string GenerateJwtToken(ApplicationUser user)
+        private string GenerateJwtToken(string email, ApplicationUser user)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
             var key = Encoding.ASCII.GetBytes(this._jwtSettings.Secret);

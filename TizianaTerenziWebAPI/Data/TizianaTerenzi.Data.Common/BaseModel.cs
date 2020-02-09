@@ -1,4 +1,4 @@
-﻿namespace TizianaTerenzi.Data.Models
+﻿namespace TizianaTerenzi.Data.Common
 {
     using System.ComponentModel.DataAnnotations;
 

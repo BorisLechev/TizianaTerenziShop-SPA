@@ -15,6 +15,10 @@ namespace TizianaTerenzi.WebAPI
     using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.WebAPI.Helpers;
     using TizianaTerenzi.WebAPI.Middlewares.Extensions;
+    using TizianaTerenzi.Data.Common;
+    using Microsoft.Extensions.Logging;
+    using TizianaTerenzi.WebAPI.Helpers.Logging;
+    using AutoMapper;
 
     public class Startup
     {
@@ -27,66 +31,59 @@ namespace TizianaTerenzi.WebAPI
 
         public IConfiguration Configuration { get; }
 
-        // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddDbContext<TizianaTerenziDbContext>(options =>
             {
-                options.UseSqlServer(this.Configuration.GetConnectionString("DefaultConnection"));
+                options.UseSqlServer(
+                    this.Configuration.GetConnectionString("DefaultConnection"));
             });
 
-            services
-                .AddIdentity<ApplicationUser, IdentityRole>(options =>
-                {
-                    options.User.RequireUniqueEmail = true;
-                    options.SignIn.RequireConfirmedEmail = false;
-                    options.Password.RequireDigit = true;
-                    options.Password.RequireLowercase = true;
-                    options.Password.RequireNonAlphanumeric = true;
-                    options.Password.RequireUppercase = true;
-                    options.Password.RequiredLength = 8;
-                    options.Password.RequiredUniqueChars = 0;
+            services.AddAutoMapper(typeof(Startup));
+            services.AddControllersWithViews();
 
-                    options.User.AllowedUserNameCharacters =
-                        "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+";
-                    options.User.RequireUniqueEmail = true;
-                })
-                .AddEntityFrameworkStores<TizianaTerenziDbContext>()
-                .AddDefaultTokenProviders();
-
-
-            var jwtSettingsSection = this.Configuration.GetSection("JwtSettings"); //object in appsettings.json
+            var jwtSettingsSection = Configuration.GetSection("JwtSettings");
             services.Configure<JwtSettings>(jwtSettingsSection);
 
-            var jwtSettings = jwtSettingsSection.Get<JwtSettings>(); // za instancirane na option-te
-            var key = Encoding.ASCII.GetBytes(jwtSettings.Secret); // pravya key (pod formata na baitove)
-
-            var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings.Secret)); // pravi security key prez SymmetricSecurityKey
-
-            services.Configure<TokenProviderOptions>(options =>
-            {
-                options.Issuer = this.Configuration["JwtSettings:Issuer"];
-                options.Audience = this.Configuration["JwtSettings:Audience"];
-                options.SingningCredentials = new SigningCredentials(signingKey, SecurityAlgorithms.HmacSha256); // public key
-            });
+            // configure jwt authentication
+            var jwtSettings = jwtSettingsSection.Get<JwtSettings>();
+            var key = Encoding.ASCII.GetBytes(jwtSettings.Secret);
 
             services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            })
+            .AddJwtBearer(options =>
+            {
+                options.RequireHttpsMetadata = false;
+                options.SaveToken = true;
+                options.TokenValidationParameters = new TokenValidationParameters
                 {
-                    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme; // pri login pravi token
-                    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme; // izprashtam token i go validira
-                })
-                .AddJwtBearer(options =>
-                {
-                    options.RequireHttpsMetadata = false; // da ne prashtam danni che sam https
-                    options.SaveToken = true;
-                    options.TokenValidationParameters = new TokenValidationParameters
-                    {
-                        ValidateIssuerSigningKey = true,
-                        IssuerSigningKey = new SymmetricSecurityKey(key), // private key
-                        ValidateIssuer = false,
-                        ValidateAudience = false
-                    };
-                });
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(key),
+                    ValidateIssuer = false,
+                    ValidateAudience = false
+                };
+            });
+
+            services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+            {
+                options.User.RequireUniqueEmail = true;
+                options.SignIn.RequireConfirmedEmail = false;
+                options.Password.RequireDigit = true;
+                options.Password.RequireLowercase = true;
+                options.Password.RequireNonAlphanumeric = true;
+                options.Password.RequireUppercase = true;
+                options.Password.RequiredLength = 8;
+                options.Password.RequiredUniqueChars = 0;
+
+                options.User.AllowedUserNameCharacters =
+                   "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-._@+";
+                options.User.RequireUniqueEmail = true;
+            })
+            .AddEntityFrameworkStores<TizianaTerenziDbContext>()
+            .AddDefaultTokenProviders();
 
             services.AddCors(options =>
             {
@@ -100,10 +97,11 @@ namespace TizianaTerenzi.WebAPI
             });
 
             services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
+
+            services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
         }
 
-        // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
+        public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILoggerFactory loggerFactory)
         {
             if (env.IsDevelopment())
             {
@@ -114,19 +112,24 @@ namespace TizianaTerenzi.WebAPI
                 app.UseHsts();
             }
 
-            app.UseCors(this.MyAllowSpecificOrigins);
+            loggerFactory.AddContext(LogLevel.Error, app);
+
+
+            app.UseDefaultFiles();
+            app.UseStaticFiles();
 
             app.UseSeedAdminMiddleware();
+
             app.UseHttpsRedirection();
-
             app.UseRouting();
-
+            app.UseCors(this.MyAllowSpecificOrigins);
             app.UseAuthentication();
             app.UseAuthorization();
 
             app.UseEndpoints(endpoints =>
             {
-                endpoints.MapControllers();
+                //endpoints.MapHub<ChatHub>("/chat");
+                endpoints.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
             });
         }
     }

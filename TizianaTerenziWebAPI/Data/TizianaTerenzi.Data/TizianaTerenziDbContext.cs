@@ -7,9 +7,12 @@
 
     public class TizianaTerenziDbContext : IdentityDbContext<ApplicationUser, IdentityRole, string>
     {
-        public TizianaTerenziDbContext(DbContextOptions options) : base(options)
+        public TizianaTerenziDbContext(DbContextOptions options) 
+            : base(options)
         {
         }
+
+        public DbSet<Log> Logs { get; set; }
 
         public DbSet<Product> Products { get; set; }
 

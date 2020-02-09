@@ -24,10 +24,10 @@
             var client = this.factory.CreateClient();
             var registerBindingModel = new RegisterBindingModel
             {
-                Email = "pesho@abv.bg",
-                Username = "Pesho",
-                FirstName = "Petar",
-                LastName = "Dimitrov",
+                Email = "mimi@abv.bg",
+                Username = "mimi",
+                FirstName = "Maria",
+                LastName = "Kisheva",
                 Password = "123_User",
                 ConfirmPassword = "123_User"
             };
@@ -46,7 +46,7 @@
 
             Assert.Equal("You have successfully registered.", authObj.Message);
             Assert.NotNull(authObj.Token);
-            Assert.Equal(261, authObj.Token.Length);
+            Assert.NotEmpty(authObj.Token);
         }
 
         [Fact]

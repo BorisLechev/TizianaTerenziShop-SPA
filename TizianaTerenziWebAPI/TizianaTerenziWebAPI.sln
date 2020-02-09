@@ -25,7 +25,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TizianaTerenzi.Services.Mod
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{DE65F270-0FC3-4ED1-84CF-25B1283485BC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TizianaTerenzi.Tests", "Tests\TizianaTerenzi.Tests\TizianaTerenzi.Tests.csproj", "{A5015878-4399-482F-A56A-E75E6C3F8D84}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TizianaTerenzi.Tests", "Tests\TizianaTerenzi.Tests\TizianaTerenzi.Tests.csproj", "{A5015878-4399-482F-A56A-E75E6C3F8D84}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TizianaTerenzi.Data.Common", "Data\TizianaTerenzi.Data.Common\TizianaTerenzi.Data.Common.csproj", "{21DC3B4D-0CF7-4021-812D-BBB765EF5CBD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -65,6 +67,10 @@ Global
 		{A5015878-4399-482F-A56A-E75E6C3F8D84}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A5015878-4399-482F-A56A-E75E6C3F8D84}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A5015878-4399-482F-A56A-E75E6C3F8D84}.Release|Any CPU.Build.0 = Release|Any CPU
+		{21DC3B4D-0CF7-4021-812D-BBB765EF5CBD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{21DC3B4D-0CF7-4021-812D-BBB765EF5CBD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{21DC3B4D-0CF7-4021-812D-BBB765EF5CBD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{21DC3B4D-0CF7-4021-812D-BBB765EF5CBD}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -78,6 +84,7 @@ Global
 		{38253047-F40A-4175-AA80-BE9636C06E48} = {780F5876-B636-433D-9163-F08F9EAB095D}
 		{8BF96605-E1D2-44EB-B910-0487D103105C} = {780F5876-B636-433D-9163-F08F9EAB095D}
 		{A5015878-4399-482F-A56A-E75E6C3F8D84} = {DE65F270-0FC3-4ED1-84CF-25B1283485BC}
+		{21DC3B4D-0CF7-4021-812D-BBB765EF5CBD} = {AAB99321-7C93-4B85-B384-2BBCED36F9A8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {8E58618A-097D-4A36-9F30-02DF01BBCE7D}

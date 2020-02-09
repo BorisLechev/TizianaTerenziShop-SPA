@@ -1,5 +1,7 @@
 ﻿namespace TizianaTerenzi.Data.Models
 {
+    using TizianaTerenzi.Data.Common;
+
     public class OrderProduct : BaseModel<int>
     {
         public string ProductId { get; set; }

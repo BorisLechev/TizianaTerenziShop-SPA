@@ -2,6 +2,7 @@
 {
     using System;
     using System.Collections.Generic;
+    using TizianaTerenzi.Data.Common;
 
     public class Order : BaseModel<string>
     {
