@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+// import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+
+import { LoginRegisterComponent } from '../../authentication/login-register/login-register.component';
 
 @Component({
   selector: 'app-navigation',
@@ -16,5 +19,4 @@ export class NavigationComponent {
   closeSidebar() {
     document.getElementById('menu-drop').style.transform = 'translateX(-100%)';
   }
-
 }

@@ -90,7 +90,7 @@ namespace TizianaTerenzi.WebAPI
                 options.AddPolicy(this.MyAllowSpecificOrigins,
                 builder =>
                 {
-                    builder.WithOrigins("http://localhost:4200")
+                    builder.WithOrigins("http://localhost:4200", "https://localhost:4200")
                     .AllowAnyHeader()
                     .AllowAnyMethod();
                 });

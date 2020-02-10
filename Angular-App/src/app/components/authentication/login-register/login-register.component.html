@@ -1,0 +1,253 @@
+<section class="container">
+    <section class="close">
+        <img src="../times-solid.svg" alt="close-icon">
+    </section>
+    <section class="auth-container">
+        <section class="auth-inner-container">
+            <section class="signin-container">
+                <header class="form-header">
+                    <h5 class="header-name">Log In</h5>
+                </header>
+                <main class="form-main">
+                    <article class="social-media-container">
+                        <button class="icon-btn">
+                            <span class="btn-label">
+                                <img src="../twitter-square-brands.svg" alt="twitter">
+                            </span>
+                        </button>
+                        <button class="icon-btn">
+                            <span class="btn-label">
+                                <img src="../icons8-google.svg" alt="google">
+                            </span>
+                        </button>
+                    </article>
+                    <article class="delimiter-container">
+                        <section class="delimiter-inner-container">
+                            <section class="line-container">
+                                <hr class="line">
+                            </section>
+                            <section class="or-container">
+                                <section class="or-inner-container">
+                                    <p class="or">OR</p>
+                                </section>
+                            </section>
+                            <section class="line-container">
+                                <hr class="line">
+                            </section>
+                        </section>
+                    </article>
+                    <form [formGroup]="signInForm" class="signup-form" (submit)="signIn()">
+                        <section class="input-fields-container">
+                            <section class="input-container">
+                                <section class="input-inner-container">
+                                    <label for="#">
+                                        Email
+                                        <span class="asterisk">*</span>
+                                    </label>
+                                    <section class="input-inner-inner-container">
+                                        <fieldset>
+                                            <legend>
+                                                <span>&#8203;</span>
+                                            </legend>
+                                        </fieldset>
+                                        <input type="email" name="email" placeholder="Email" formControlName="email">
+                                    </section>
+                                </section>
+                            </section>
+                            <section class="input-container">
+                                <section class="input-inner-container">
+                                    <label for="">
+                                        Password
+                                        <span class="asterisk">*</span>
+                                    </label>
+                                    <section class="input-inner-inner-container">
+                                        <fieldset>
+                                            <legend>
+                                                <span>&#8203;</span>
+                                            </legend>
+                                        </fieldset>
+                                        <input type="password" name="password" placeholder="Password" formControlName="password">
+                                    </section>
+                                </section>
+                            </section>
+                        </section>
+                        <section class="button-terms-container">
+                            <article class="btn-container">
+                                <button class="auth-btn" type="submit">
+                                    <span class="btn-label">Log in</span>
+                                    <span class="btn-span"></span>
+                                </button>
+                            </article>
+                            <article class="have-an-account-container">
+                                <a href="#">
+                                    <p>Forgot Password?</p>
+                                </a>
+                            </article>
+                        </section>
+                    </form>
+                </main>
+            </section>
+            <section class="signup-container">
+                <header class="form-header">
+                    <h5 class="header-name">Sign Up</h5>
+                </header>
+                <main class="form-main">
+                    <article class="social-media-container">
+                        <button class="icon-btn">
+                            <span class="btn-label">
+                                <img src="../twitter-square-brands.svg" alt="twitter">
+                            </span>
+                        </button>
+                        <button class="icon-btn">
+                            <span class="btn-label">
+                                <img src="../icons8-google.svg" alt="google">
+                            </span>
+                        </button>
+                    </article>
+                    <article class="delimiter-container">
+                        <section class="delimiter-inner-container">
+                            <section class="line-container">
+                                <hr class="line">
+                            </section>
+                            <section class="or-container">
+                                <section class="or-inner-container">
+                                    <p class="or">OR</p>
+                                </section>
+                            </section>
+                            <section class="line-container">
+                                <hr class="line">
+                            </section>
+                        </section>
+                    </article>
+                    <form [formGroup]="signUpForm" class="signup-form">
+                        <section class="input-fields-container">
+                            <section class="input-container">
+                                <section class="input-inner-container">
+                                    <label for="">
+                                        First Name
+                                        <span class="asterisk">*</span>
+                                    </label>
+                                    <section class="input-inner-inner-container">
+                                        <fieldset>
+                                            <legend>
+                                                <span>&#8203;</span>
+                                            </legend>
+                                        </fieldset>
+                                        <input type="text" name="firstName" placeholder="First Name">
+                                    </section>
+                                </section>
+                            </section>
+                            <section class="input-container">
+                                <section class="input-inner-container">
+                                    <label for="">
+                                        Last Name
+                                        <span class="asterisk">*</span>
+                                    </label>
+                                    <section class="input-inner-inner-container">
+                                        <fieldset>
+                                            <legend>
+                                                <span>&#8203;</span>
+                                            </legend>
+                                        </fieldset>
+                                        <input type="text" name="lastName" placeholder="Last Name">
+                                    </section>
+                                </section>
+                            </section>
+                            <section class="input-container">
+                                <section class="input-inner-container">
+                                    <label for="">
+                                        Email
+                                        <span class="asterisk">*</span>
+                                    </label>
+                                    <section class="input-inner-inner-container">
+                                        <fieldset>
+                                            <legend>
+                                                <span>&#8203;</span>
+                                            </legend>
+                                        </fieldset>
+                                        <input type="email" name="email" placeholder="Email">
+                                    </section>
+                                </section>
+                            </section>
+                            <section class="input-container">
+                                <section class="input-inner-container">
+                                    <label for="">Country</label>
+                                    <section class="input-inner-inner-container">
+                                        <fieldset>
+                                            <legend class="country-legend">
+                                                <span>&#8203;</span>
+                                            </legend>
+                                        </fieldset>
+                                        <section class="select-container">
+                                            <select name="country" placeholder="Country">
+                                                <option value="">Choose country</option>
+                                                <option value="11">Afghanistan</option>
+                                            </select>
+                                            <svg class="select-icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation"><path d="M7 10l5 5 5-5z"></path></svg>
+                                        </section>
+                                        <input type="email" name="email" placeholder="Email">
+                                    </section>
+                                </section>
+                            </section>
+                            <section class="input-container">
+                                <section class="input-inner-container">
+                                    <label for="">
+                                        Password
+                                        <span class="asterisk">*</span>
+                                    </label>
+                                    <section class="input-inner-inner-container">
+                                        <fieldset>
+                                            <legend>
+                                                <span>&#8203;</span>
+                                            </legend>
+                                        </fieldset>
+                                        <input type="password" name="password" placeholder="Password">
+                                    </section>
+                                    <p class="password-message">
+                                        <span>The password must contain letters and numbers and it should be minimum 6 and maximum 30 in length</span>
+                                    </p>
+                                </section>
+                            </section>
+                        </section>
+                        <section class="button-terms-container">
+                            <article class="btn-container">
+                                <button class="auth-btn">
+                                    <span class="btn-label">Sign Up</span>
+                                    <span class="btn-span"></span>
+                                </button>
+                            </article>
+                            <article class="have-an-account-container">
+                                <p>
+                                    Already have an account? 
+                                    <span>Log in</span>
+                                </p>
+                            </article>
+                        </section>
+                    </form>
+                </main>
+            </section>
+            <section class="overlay-container">
+                <section class="overlay">
+                    <article class="overlay-panel-left">
+                        <h5 class="title">Create an account</h5>
+                        <p>Sign up and get the best offers and deals from us.</p>
+                        <p>or</p>
+                        <button class="overlay-btn">
+                            <span>Log In</span>
+                            <span></span>
+                        </button>
+                    </article>
+                    <article class="overlay-panel-right">
+                        <h5 class="overlay-title">Welcome Back!</h5>
+                        <p class="overlay-content">Log in to access members-only deals!</p>
+                        <p class="overlay-content">or</p>
+                        <button class="overlay-btn">
+                            <span>Sign Up</span>
+                            <span></span>
+                        </button>
+                    </article>
+                </section>
+            </section>
+        </section>
+    </section>
+</section>
