@@ -10,13 +10,17 @@ import { HomeComponent } from './components/home/home.component';
 import { NavigationComponent } from './components/shared/navigation/navigation.component';
 import { ScrollDirective } from './components/shared/navigation/scroll-directive/scroll.directive';
 import { AuthenticateModule } from './components/authentication/authenticate.module';
+import { ProductsSectionComponent } from './components/products/user/products-section/products-section.component';
+import { ProductCardComponent } from './components/products/user/product-card/product-card.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     HomeComponent,
     NavigationComponent,
-    ScrollDirective
+    ScrollDirective,
+    ProductsSectionComponent,
+    ProductCardComponent
   ],
   imports: [
     BrowserModule,
