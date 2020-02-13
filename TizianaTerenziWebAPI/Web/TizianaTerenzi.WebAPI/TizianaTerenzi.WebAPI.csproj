@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\Data\TizianaTerenzi.Data\TizianaTerenzi.Data.csproj" />
+    <ProjectReference Include="..\..\Services\TizianaTerenzi.Services\TizianaTerenzi.Services.csproj" />
     <ProjectReference Include="..\TizianaTerenzi.Web.BindingModels\TizianaTerenzi.Web.BindingModels.csproj" />
     <ProjectReference Include="..\TizianaTerenzi.Web.ViewModels\TizianaTerenzi.Web.ViewModels.csproj" />
   </ItemGroup>

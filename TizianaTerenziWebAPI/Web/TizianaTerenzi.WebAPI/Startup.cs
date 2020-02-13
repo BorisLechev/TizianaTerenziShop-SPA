@@ -19,6 +19,7 @@ namespace TizianaTerenzi.WebAPI
     using Microsoft.Extensions.Logging;
     using TizianaTerenzi.WebAPI.Helpers.Logging;
     using AutoMapper;
+    using TizianaTerenzi.Services;
 
     public class Startup
     {
@@ -99,6 +100,7 @@ namespace TizianaTerenzi.WebAPI
             services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
 
             services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
+            services.AddScoped<IProductTypeService, ProductTypeService>();
         }
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILoggerFactory loggerFactory)
@@ -119,6 +121,7 @@ namespace TizianaTerenzi.WebAPI
             app.UseStaticFiles();
 
             app.UseSeedAdminMiddleware();
+            app.UseSeedProductTypesMiddleware();
 
             app.UseHttpsRedirection();
             app.UseRouting();

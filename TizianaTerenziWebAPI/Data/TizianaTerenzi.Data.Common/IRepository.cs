@@ -9,7 +9,7 @@
     {
         IQueryable<TEntity> All();
 
-        void AddAsync(TEntity entity);
+        Task AddAsync(TEntity entity);
 
         Task AddRangeAsync(IEnumerable<TEntity> entities);
 

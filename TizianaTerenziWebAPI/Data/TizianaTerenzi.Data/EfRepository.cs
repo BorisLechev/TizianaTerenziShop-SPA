@@ -25,7 +25,7 @@
             return this._dbSet;
         }
 
-        public async void AddAsync(TEntity entity)
+        public async Task AddAsync(TEntity entity)
         {
             await this._dbSet.AddAsync(entity);
         }
