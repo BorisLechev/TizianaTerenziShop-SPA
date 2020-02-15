@@ -36,10 +36,11 @@
 
         public async Task CreateProductTypesRangeAsync(IEnumerable<ProductTypeServiceModel> productTypes)
         {
-            IEnumerable<ProductType> types = productTypes.Select(productType => new ProductType()
-            {
-                Name = productType.Name
-            });
+            IEnumerable<ProductType> types = productTypes
+                .Select(productType => new ProductType()
+                {
+                    Name = productType.Name
+                });
 
             await this.productsTypesRepository.AddRangeAsync(types);
             await this.productsTypesRepository.SaveChangesAsync();

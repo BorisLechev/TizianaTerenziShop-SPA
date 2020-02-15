@@ -101,6 +101,7 @@ namespace TizianaTerenzi.WebAPI
 
             services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
             services.AddScoped<IProductTypeService, ProductTypeService>();
+            services.AddScoped<INoteService, NoteService>();
         }
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILoggerFactory loggerFactory)
@@ -122,6 +123,7 @@ namespace TizianaTerenzi.WebAPI
 
             app.UseSeedAdminMiddleware();
             app.UseSeedProductTypesMiddleware();
+            app.UseSeedNotesMiddleware();
 
             app.UseHttpsRedirection();
             app.UseRouting();
