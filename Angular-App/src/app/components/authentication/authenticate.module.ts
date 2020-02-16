@@ -5,7 +5,6 @@ import { RouterModule } from '@angular/router';
 
 import { LoginRegisterComponent } from './login-register/login-register.component';
 
-
 @NgModule({
   declarations: [
     LoginRegisterComponent
@@ -13,7 +12,7 @@ import { LoginRegisterComponent } from './login-register/login-register.componen
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    RouterModule
+    RouterModule,
   ],
   exports: [
     LoginRegisterComponent

@@ -7,7 +7,7 @@ import { ProductsSectionComponent } from './components/products/user/products-se
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
-  { path: 'auth', component: LoginRegisterComponent },
+  // { path: 'auth', component: LoginRegisterComponent },
   { path: 'fragrances', component: ProductsSectionComponent },
   { path: '**', redirectTo: '/home' }
 ];

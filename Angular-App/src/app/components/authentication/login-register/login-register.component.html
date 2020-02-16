@@ -1,253 +1,137 @@
-<section class="container">
-    <section class="close">
-        <img src="../times-solid.svg" alt="close-icon">
-    </section>
-    <section class="auth-container">
-        <section class="auth-inner-container">
-            <section class="signin-container">
-                <header class="form-header">
-                    <h5 class="header-name">Log In</h5>
-                </header>
-                <main class="form-main">
-                    <article class="social-media-container">
-                        <button class="icon-btn">
-                            <span class="btn-label">
-                                <img src="../twitter-square-brands.svg" alt="twitter">
-                            </span>
-                        </button>
-                        <button class="icon-btn">
-                            <span class="btn-label">
-                                <img src="../icons8-google.svg" alt="google">
-                            </span>
-                        </button>
-                    </article>
-                    <article class="delimiter-container">
-                        <section class="delimiter-inner-container">
-                            <section class="line-container">
-                                <hr class="line">
-                            </section>
-                            <section class="or-container">
-                                <section class="or-inner-container">
-                                    <p class="or">OR</p>
-                                </section>
-                            </section>
-                            <section class="line-container">
-                                <hr class="line">
-                            </section>
-                        </section>
-                    </article>
-                    <form [formGroup]="signInForm" class="signup-form" (submit)="signIn()">
-                        <section class="input-fields-container">
-                            <section class="input-container">
-                                <section class="input-inner-container">
-                                    <label for="#">
-                                        Email
-                                        <span class="asterisk">*</span>
-                                    </label>
-                                    <section class="input-inner-inner-container">
-                                        <fieldset>
-                                            <legend>
-                                                <span>&#8203;</span>
-                                            </legend>
-                                        </fieldset>
-                                        <input type="email" name="email" placeholder="Email" formControlName="email">
-                                    </section>
-                                </section>
-                            </section>
-                            <section class="input-container">
-                                <section class="input-inner-container">
-                                    <label for="">
-                                        Password
-                                        <span class="asterisk">*</span>
-                                    </label>
-                                    <section class="input-inner-inner-container">
-                                        <fieldset>
-                                            <legend>
-                                                <span>&#8203;</span>
-                                            </legend>
-                                        </fieldset>
-                                        <input type="password" name="password" placeholder="Password" formControlName="password">
-                                    </section>
-                                </section>
-                            </section>
-                        </section>
-                        <section class="button-terms-container">
-                            <article class="btn-container">
-                                <button class="auth-btn" type="submit">
-                                    <span class="btn-label">Log in</span>
-                                    <span class="btn-span"></span>
-                                </button>
-                            </article>
-                            <article class="have-an-account-container">
-                                <a href="#">
-                                    <p>Forgot Password?</p>
-                                </a>
-                            </article>
-                        </section>
-                    </form>
-                </main>
-            </section>
-            <section class="signup-container">
-                <header class="form-header">
-                    <h5 class="header-name">Sign Up</h5>
-                </header>
-                <main class="form-main">
-                    <article class="social-media-container">
-                        <button class="icon-btn">
-                            <span class="btn-label">
-                                <img src="../twitter-square-brands.svg" alt="twitter">
-                            </span>
-                        </button>
-                        <button class="icon-btn">
-                            <span class="btn-label">
-                                <img src="../icons8-google.svg" alt="google">
-                            </span>
-                        </button>
-                    </article>
-                    <article class="delimiter-container">
-                        <section class="delimiter-inner-container">
-                            <section class="line-container">
-                                <hr class="line">
-                            </section>
-                            <section class="or-container">
-                                <section class="or-inner-container">
-                                    <p class="or">OR</p>
-                                </section>
-                            </section>
-                            <section class="line-container">
-                                <hr class="line">
-                            </section>
-                        </section>
-                    </article>
-                    <form [formGroup]="signUpForm" class="signup-form">
-                        <section class="input-fields-container">
-                            <section class="input-container">
-                                <section class="input-inner-container">
-                                    <label for="">
-                                        First Name
-                                        <span class="asterisk">*</span>
-                                    </label>
-                                    <section class="input-inner-inner-container">
-                                        <fieldset>
-                                            <legend>
-                                                <span>&#8203;</span>
-                                            </legend>
-                                        </fieldset>
-                                        <input type="text" name="firstName" placeholder="First Name">
-                                    </section>
-                                </section>
-                            </section>
-                            <section class="input-container">
-                                <section class="input-inner-container">
-                                    <label for="">
-                                        Last Name
-                                        <span class="asterisk">*</span>
-                                    </label>
-                                    <section class="input-inner-inner-container">
-                                        <fieldset>
-                                            <legend>
-                                                <span>&#8203;</span>
-                                            </legend>
-                                        </fieldset>
-                                        <input type="text" name="lastName" placeholder="Last Name">
-                                    </section>
-                                </section>
-                            </section>
-                            <section class="input-container">
-                                <section class="input-inner-container">
-                                    <label for="">
-                                        Email
-                                        <span class="asterisk">*</span>
-                                    </label>
-                                    <section class="input-inner-inner-container">
-                                        <fieldset>
-                                            <legend>
-                                                <span>&#8203;</span>
-                                            </legend>
-                                        </fieldset>
-                                        <input type="email" name="email" placeholder="Email">
-                                    </section>
-                                </section>
-                            </section>
-                            <section class="input-container">
-                                <section class="input-inner-container">
-                                    <label for="">Country</label>
-                                    <section class="input-inner-inner-container">
-                                        <fieldset>
-                                            <legend class="country-legend">
-                                                <span>&#8203;</span>
-                                            </legend>
-                                        </fieldset>
-                                        <section class="select-container">
-                                            <select name="country" placeholder="Country">
-                                                <option value="">Choose country</option>
-                                                <option value="11">Afghanistan</option>
-                                            </select>
-                                            <svg class="select-icon" focusable="false" viewBox="0 0 24 24" aria-hidden="true" role="presentation"><path d="M7 10l5 5 5-5z"></path></svg>
-                                        </section>
-                                        <input type="email" name="email" placeholder="Email">
-                                    </section>
-                                </section>
-                            </section>
-                            <section class="input-container">
-                                <section class="input-inner-container">
-                                    <label for="">
-                                        Password
-                                        <span class="asterisk">*</span>
-                                    </label>
-                                    <section class="input-inner-inner-container">
-                                        <fieldset>
-                                            <legend>
-                                                <span>&#8203;</span>
-                                            </legend>
-                                        </fieldset>
-                                        <input type="password" name="password" placeholder="Password">
-                                    </section>
-                                    <p class="password-message">
-                                        <span>The password must contain letters and numbers and it should be minimum 6 and maximum 30 in length</span>
-                                    </p>
-                                </section>
-                            </section>
-                        </section>
-                        <section class="button-terms-container">
-                            <article class="btn-container">
-                                <button class="auth-btn">
-                                    <span class="btn-label">Sign Up</span>
-                                    <span class="btn-span"></span>
-                                </button>
-                            </article>
-                            <article class="have-an-account-container">
-                                <p>
-                                    Already have an account? 
-                                    <span>Log in</span>
-                                </p>
-                            </article>
-                        </section>
-                    </form>
-                </main>
-            </section>
-            <section class="overlay-container">
-                <section class="overlay">
-                    <article class="overlay-panel-left">
-                        <h5 class="title">Create an account</h5>
-                        <p>Sign up and get the best offers and deals from us.</p>
-                        <p>or</p>
-                        <button class="overlay-btn">
-                            <span>Log In</span>
-                            <span></span>
-                        </button>
-                    </article>
-                    <article class="overlay-panel-right">
-                        <h5 class="overlay-title">Welcome Back!</h5>
-                        <p class="overlay-content">Log in to access members-only deals!</p>
-                        <p class="overlay-content">or</p>
-                        <button class="overlay-btn">
-                            <span>Sign Up</span>
-                            <span></span>
-                        </button>
-                    </article>
-                </section>
-            </section>
+<div class="modal-header">
+  <h4 class="modal-title">Regsiter</h4>
+  <button type="button" class="close" aria-label="Close" (click)="activeModal.close()">
+      <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<div class="modal-body">
+  <div class="container">
+    <form id="signUpForm" [formGroup]="signUpForm" (ngSubmit)="signIn()">
+      <!-- <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" class="form-control" formControlName="email" />
+        <div *ngIf="f.email.errors" class="invalid-feedback">
+          <div *ngIf="f.email.touched && f.email.errors?.required">Email is required.</div>
+          <div *ngIf="f.email.errors?.pattern">Invalid email.</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="username">Username</label> 
+        <input type="text" class="form-control" formControlName="username" />
+        <div *ngIf="f.username.errors" class="invalid-feedback">
+          <div *ngIf="f.username.errors?.required">Username is required.</div>
+          <div *ngIf="f.username.errors?.pattern">Invalid username</div>
+          <div *ngIf="f.username.errors?.minlength">Username must be at least 2 characters long.</div>
+          <div *ngIf="f.username.errors?.maxlength">Username must be less than 21 characters.</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" class="form-control" formControlName="password" />
+        <div *ngIf="f.password.errors" class="invalid-feedback">
+          <div *ngIf="f.password.errors?.required">Password is required.</div>
+          <div *ngIf="f.password.errors?.pattern">Password must contain both latin letters, digits, special symbols and must be between 8 and 16 characters in length.</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" class="form-control" formControlName="confirmPassword" />
+        <div *ngIf="f.confirmPassword.errors || f.errors?.mismatch" class="invalid-feedback">
+          <div *ngIf="f.confirmPassword.errors?.required">Confirm Password is required.</div>
+          <div *ngIf="f.errors?.mismatch">Passwords do not match.</div>
+        </div>
+      </div> -->
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../assets/icons/envelope-solid.svg"></span>
         </section>
-    </section>
-</section>
+        <input class="form-control" placeholder="Username" formControlName="username">
+      </section>
+      <section class="alert alert-danger" *ngIf="f.username.touched && f.username.errors?.required">
+        This field is required.
+      </section>
+      <section class="alert alert-danger" *ngIf="f.username.errors?.pattern">
+        Invalid username
+      </section>
+      <section class="alert alert-danger" *ngIf="f.username.errors?.minlength">
+        Username must be at least 2 characters.
+      </section>
+      <section class="alert alert-danger" *ngIf="f.username.errors?.maxlength">
+        Username must be less than 13 characters.
+      </section>
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../assets/icons/envelope-solid.svg"></span>
+        </section>
+        <input class="form-control" placeholder="Email Address" type="email" formControlName="email">
+      </section>
+      <section class="alert alert-danger" *ngIf="f.email.touched && f.email.errors?.required">
+        This field is required.
+      </section>
+      <section class="alert alert-danger" *ngIf="f.email.errors?.pattern">
+        Invalid email.
+      </section>
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../assets/icons/lock-solid.svg"></span>
+        </section>
+        <input class="form-control" placeholder="Create password" type="password" formControlName="password">
+      </section>
+      <section class="alert alert-danger" *ngIf="f.password.touched && f.password.errors?.required">
+        This field is required.
+      </section>
+      <section class="alert alert-danger" *ngIf="f.password.errors?.pattern">
+        Password must contain both latin letters and digits and must be between 8 and 16 characters in length.
+      </section>
+      <section class="form-group input-group">
+        <section class="input-group-prepend">
+          <span class="input-group-text"><img src="../../../../assets/icons/lock-solid.svg"></span>
+        </section>
+        <input class="form-control" placeholder="Confirm password" type="password" formControlName="confirmPassword">
+      </section>
+      <section class="alert alert-danger" *ngIf="f.confirmPassword.touched && f.confirmPassword.errors?.required">
+        This field is required.
+      </section>
+      <section class="alert alert-danger" *ngIf="f.password?.value !== f.confirmPassword?.value">
+        Passwords do not match.
+      </section>
+    </form>
+    <!-- <form id="signInForm" [formGroupName]="signInForm" (ngSubmit)="signIn()">
+      <div class="modal-body">
+        <div class="container">
+          <section class="form-group input-group">
+            <section class="input-group-prepend">
+              <span class="input-group-text"><img src="../../../../assets/icons/envelope-solid.svg"></span>
+            </section>
+            <input class="form-control" placeholder="Email Address" type="email" formControlName="email">
+          </section>
+          <section class="alert alert-danger" *ngIf="f.email.touched && f.email.errors?.required">
+            This field is required.
+          </section>
+          <section class="alert alert-danger" *ngIf="f.email.errors?.pattern">
+            Invalid email.
+          </section>
+          <section class="form-group input-group">
+            <section class="input-group-prepend">
+              <span class="input-group-text"><img src="../../../../assets/icons/lock-solid.svg"></span>
+            </section>
+            <input class="form-control" placeholder="Create password" type="password" formControlName="password">
+          </section>
+          <section class="alert alert-danger" *ngIf="f.password.touched && f.password.errors?.required">
+            This field is required.
+          </section>
+          <section class="alert alert-danger" *ngIf="f.password.errors?.pattern">
+            Password must contain both latin letters and digits and must be between 8 and 16 characters in length.
+          </section>
+        </div>
+      </div>
+    </form> -->
+  </div>
+</div>
+<div class="modal-footer">
+  <!-- <button class="btn btn-success" [disabled]="invalid" type="submit">Register</button>  -->
+  <button [disabled]="invalid" (click)="openSignInForm()" type="submit" class="btn btn-primary btn-block">Create Account</button>
+</div>
+<!-- <div class="modal-footer">
+  <button [disabled]="invalid" (click)="openSignUpForm()" type="submit" class="btn btn-primary btn-block">Login</button>
+</div> -->
