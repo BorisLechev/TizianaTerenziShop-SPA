@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
-import { LoginRegisterComponent } from '../../authentication/login-register/login-register.component';
+import { RegisterComponent } from '../../authentication/register/register.component';
+import { LoginComponent } from '../../authentication/login/login.component';
 
 @Component({
   selector: 'app-navigation',
@@ -20,7 +21,11 @@ export class NavigationComponent {
     document.getElementById('menu-drop').style.transform = 'translateX(-100%)';
   }
 
-  open() {
-    const modalRef = this.modalService.open(LoginRegisterComponent);
+  openRegisterModal() {
+    const modalRef = this.modalService.open(RegisterComponent);
+  }
+
+  openLoginModal() {
+    const modalRef = this.modalService.open(LoginComponent);
   }
 }

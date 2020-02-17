@@ -1,0 +1,43 @@
+<div class="modal-header">
+    <h4 class="modal-title">Login</h4>
+    <button type="button" class="close" aria-label="Close" (click)="activeModal.close()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<form [formGroup]="signInForm" (ngSubmit)="signIn()">
+<div class="modal-body">
+    <div class="container">
+            <div class="modal-body">
+                <div class="container">
+                <section class="form-group input-group">
+                    <section class="input-group-prepend">
+                        <span class="input-group-text"><img src="../../../../assets/icons/envelope-solid.svg"></span>
+                    </section>
+                    <input class="form-control" placeholder="Email Address" type="email" formControlName="email">
+                </section>
+                <section class="alert alert-danger" *ngIf="f.email.touched && f.email.errors?.required">
+                    This field is required.
+                </section>
+                <section class="alert alert-danger" *ngIf="f.email.errors?.pattern">
+                    Invalid email.
+                </section>
+                <section class="form-group input-group">
+                    <section class="input-group-prepend">
+                        <span class="input-group-text"><img src="../../../../assets/icons/lock-solid.svg"></span>
+                    </section>
+                    <input class="form-control" placeholder="Create password" type="password" formControlName="password">
+                </section>
+                <section class="alert alert-danger" *ngIf="f.password.touched && f.password.errors?.required">
+                    This field is required.
+                </section>
+                <section class="alert alert-danger" *ngIf="f.password.errors?.pattern">
+                    Password must contain both latin letters and digits and must be between 8 and 16 characters in length.
+                </section>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button [disabled]="invalid" type="submit" class="btn btn-primary btn-block">Login</button>
+    </div>
+</form>

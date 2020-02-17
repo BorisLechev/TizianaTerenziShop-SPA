@@ -3,11 +3,13 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 
-import { LoginRegisterComponent } from './login-register/login-register.component';
+import { RegisterComponent } from './register/register.component';
+import { LoginComponent } from './login/login.component';
 
 @NgModule({
   declarations: [
-    LoginRegisterComponent
+    RegisterComponent,
+    LoginComponent
   ],
   imports: [
     CommonModule,
@@ -15,7 +17,8 @@ import { LoginRegisterComponent } from './login-register/login-register.componen
     RouterModule,
   ],
   exports: [
-    LoginRegisterComponent
+    RegisterComponent,
+    LoginComponent
   ]
 })
 export class AuthenticateModule { }

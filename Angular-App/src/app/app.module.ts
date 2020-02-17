@@ -14,7 +14,6 @@ import { AuthenticateModule } from './components/authentication/authenticate.mod
 import { ProductsSectionComponent } from './components/products/user/products-section/products-section.component';
 import { ProductCardComponent } from './components/products/user/product-card/product-card.component';
 import { TokenInterceptor } from './core/interceptors/token.interceptor';
-import { LoginRegisterComponent } from './components/authentication/login-register/login-register.component';
 
 @NgModule({
   declarations: [
