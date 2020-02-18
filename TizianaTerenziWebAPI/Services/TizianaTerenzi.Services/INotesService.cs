@@ -6,7 +6,7 @@
     using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.Services.Models;
 
-    public interface INoteService
+    public interface INotesService
     {
         Task<bool> CreateNoteAsync(NoteServiceModel noteServiceModel);
 

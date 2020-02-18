@@ -19,7 +19,7 @@
 
         public async Task InvokeAsync(HttpContext context, IServiceProvider provider)
         {
-            var typesService = provider.GetService<IProductTypeService>();
+            var typesService = provider.GetService<IProductTypesService>();
 
             if (!typesService.Any())
             {

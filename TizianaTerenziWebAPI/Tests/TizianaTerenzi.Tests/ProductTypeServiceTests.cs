@@ -17,7 +17,7 @@ namespace TizianaTerenzi.Tests
     {
         private readonly IRepository<ProductType> productTypesRepository;
 
-        private readonly ProductTypeService productTypeService;
+        private readonly ProductTypesService productTypeService;
 
         public ProductTypeServiceTests()
         {
@@ -27,7 +27,7 @@ namespace TizianaTerenzi.Tests
 
             var dbContext = new TizianaTerenziDbContext(options);
             this.productTypesRepository = new EfRepository<ProductType>(dbContext);
-            this.productTypeService = new ProductTypeService(this.productTypesRepository);
+            this.productTypeService = new ProductTypesService(this.productTypesRepository);
         }
 
         [Fact]

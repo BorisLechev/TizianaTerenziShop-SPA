@@ -1,0 +1,131 @@
+﻿namespace TizianaTerenzi.WebAPI.Middlewares
+{
+    using Microsoft.AspNetCore.Http;
+    using Microsoft.EntityFrameworkCore;
+    using Microsoft.Extensions.DependencyInjection;
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Threading.Tasks;
+    using TizianaTerenzi.Data.Models;
+    using TizianaTerenzi.Services;
+
+    public class SeedProductsMiddleware
+    {
+        private readonly RequestDelegate _next;
+
+        public SeedProductsMiddleware(RequestDelegate next)
+        {
+            _next = next;
+        }
+
+        public async Task InvokeAsync(HttpContext context, IServiceProvider provider)
+        {
+            var productsService = provider.GetService<IProductsService>();
+
+            if (!productsService.Any())
+            {
+                var notesService = provider.GetService<INotesService>();
+                var productTypesService = provider.GetService<IProductTypesService>();
+                var productGroupsService = provider.GetService<IProductGroupsService>();
+                var products = new List<Product>();
+
+                var ursaNotes = new string[] { "Nutmeg", "Elemi", "Dried Fruits", "Rum", "Patchouli", "Olibanum", "Incense", "Tobacco", "Vetiver", "Vanilla", "Leather", "Oud" };
+                //var ursaTopNotes = new string[] { "Nutmeg", "Elemi", "Dried Fruits", "Rum" };
+                //var ursaMiddleNotes = new string[] { "Patchouli", "Olibanum", "Incense", "Tobacco", "Vetiver" };
+                //var ursaBaseNotes = new string[] { "Vanilla", "Leather", "Oud" };
+
+                var ursa = new Product
+                {
+                    Name = "Ursa",
+                    Description = "The story of this fragrance originates around Lake Como. A body of water in which the changing moon and the Ursa Major lying above the high mountains were reflected.Ursa Major is an oriental fragrance with soft aromatic freshness.A burst of crisp, green elemi contrasts with nutmeg, dried fruits and rhum.This gives way to an intense, woody heart of patchouli, incense and tobacco blended with vetiver and olibanum.Softened by an unexpected base of vanilla with strong oud buaya, leather and agarwood, this contemporary scent comes to life with an invigorating, warm aroma.",
+                    Price = 240.00M,
+                    Picture = "https://images.harrods.com/product/tiziana-terenzi/ursa-major-perfume-extract_000000000005359086.jpg?dwn=500px:568px",
+                    ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
+                    ProductGroupId = productGroupsService.FindByNameAsync("Oriental Spicy").Id,
+                    Notes = notesService
+                    .GetAllNotes()
+                    .Where(note => ursaNotes.Contains(note.Name))
+                    .Select(note => new ProductsNotes { NoteId = note.Id })
+                    .ToList(),
+                    YearOfManufacture = 2015
+                };
+
+                products.Add(ursa);
+
+                var porporaNotes = new string[] { "Rose", "Raspberry", "Cinnamon", "Cloves", "Bulgarian Rose", "Poppy", "Incense", "Patchouli", "Nutmeg", "Benzoin", "Amber", "Musk", "Myrrh" };
+                //var porporaTopNotes = new string[] { "Rose", "Raspberry", "Cinnamon", "Cloves" };
+                //var porporaMiddleNotes = new string[] { "Bulgarian Rose", "Poppy", "Incense", "Patchouli" };
+                //var porporaBaseNotes = new string[] { "Nutmeg", "Benzoin", "Amber", "Musk", "Myrrh" };
+
+                var porpora = new Product
+                {
+                    Name = "Porpora",
+                    Description = "The inspiration behind this fragrance goes back to Paolo and Tiziana's childhood memories of time spent with their grandfather at their childhood house, watching Guglielmo pick the roses of their beautiful garden, and use them to make his precious absolutes, with wisdom and patience. It is on one of those nights that they saw a Super Moon, flaming and majestic, burst out from behind the flowery hillside. This creation was inspired by the magnificence of the famous Red Moon which sometimes leaps out, in a sudden fiery ball of light, from behind the horizon.",
+                    Price = 280.00M,
+                    Picture = "https://images.harrods.com/product/tiziana-terenzi/porpora-extrait-de-parfum_000000000005690347.jpg?dwn=500px:568px",
+                    ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
+                    ProductGroupId = productGroupsService.FindByNameAsync("Oriental Floral").Id,
+                    Notes = notesService
+                    .GetAllNotes()
+                    .Where(note => porporaNotes.Contains(note.Name))
+                    .Select(note => new ProductsNotes { NoteId = note.Id })
+                    .ToList(),
+                    YearOfManufacture = 2017
+                };
+
+                products.Add(porpora);
+
+                var caputMundiNotes = new string[] { "Bulgarian Rose", "Iris", "Lily-of-the-valley", "Cabreuva", "Indian Oud", "Sandalwood", "Patchouli", "Saffron", "Orris", "Ambergris", "Cedar", "Cashmere Wood", "Oud", "Cambodian Oud" };
+                //var caputMundiTopNotes = new string[] { "Bulgarian Rose", "Iris", "Lily-of-the-valley", "Cabreuva" };
+                //var caputMundiMiddleNotes = new string[] { "Indian Oud", "Sandalwood", "Patchouli", "Saffron", "Orris" };
+                //var caputMundiBaseNotes = new string[] { "Ambergris", "Cedar", "Cashmere Wood", "Oud", "Cambodian Oud" };
+
+                var caputMundi = new Product
+                {
+                    Name = "Caput Mundi",
+                    Description = "For centuries the New Moon, that appears as a bright black circle, has been considered symbol of good luck and future prosperity; especially during the glorious era of the Roman Empire. Like every new beginning, even this time intervals defined by lunar cycles carried with them high hopes for the future and the possibility to make their wishes come true. This creation opens with a mellow and sweet flower note, where the precious Absolute of Bulgarian Rose echoes while paired to Rosa Tea and Lily of the Valley. This is when the invaluable Iris emerges, sustained by the strength of Cabreuva wood from Brazil.These regal and gentle head note lays on a brave heart created with Indian Black Oudh and Sandalwood, wisely blended with Red Patchouli. These woods find their strength thank to the echo of Orris(the most expensive ingredient of the perfumery) and Red Saffron from Sicily.This heart grows its roots on a base that is up to this regal wonder. It is only now that we can clearly sense the aphrodisiac push of Grey Amber, hugged by Cuban Cedar and Cashmere Wood.In the name of an extraordinary lasting we experince the imperial force of Vietnamese Agarwood and Cambodian Oudh. The everlasting strength of the City capital of the world enclosed in a drop of eternal regal beauty for true esthete of refined realities, with no time boundaries and without an end, just like the Black Moon cycle.",
+                    Price = 280.00M,
+                    Picture = "https://fimgs.net/mdimg/perfume/375x500.52709.jpg",
+                    ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
+                    ProductGroupId = productGroupsService.FindByNameAsync("Woody").Id,
+                    Notes = notesService
+                    .GetAllNotes()
+                    .Where(note => caputMundiNotes.Contains(note.Name))
+                    .Select(note => new ProductsNotes { NoteId = note.Id })
+                    .ToList(),
+                    YearOfManufacture = 2018
+                };
+
+                products.Add(caputMundi);
+
+                var eclixNotes = new string[] { "Almond", "Iris", "Vanilla", "Tangerine", "Lemon", "Lemon", "Violet", "White Lily", "Petitgrain", "Sandalwood", "Cedar", "Orris", "Musk", "Amber" };
+                //var eclixTopNotes = new string[] { "Almond", "Iris", "Vanilla", "Tangerine", "Lemon" };
+                //var eclixMiddleNotes = new string[] { "Lemon", "Violet", "White Lily", "Petitgrain" };
+                //var eclixBaseNotes = new string[] { "Sandalwood", "Cedar", "Orris", "Musk", "Amber" };
+
+                var eclix = new Product
+                {
+                    Name = "Eclix",
+                    Description = "At the end of a warm, sun-kissed summer, Paolo and Tiziana encountered a Black Moon for the very first time. This particular eclipse terrified them, making them feel as though the darkness has swallowed their dear friend the Moon. Their grandfather immediately understood how they were feeling and held them in a warm and protective embrace. This unforgettable emotion was the spark that created Eclix, the fragrance of the Black Moon and of reassuring love. A new creation that joins the Luna Collection, where the fairy-tale element of memory explores the lines between magic and reality.",
+                    Price = 280.00M,
+                    Picture = "https://images.harrods.com/product/tiziana-terenzi/eclix-extrait-de-parfum_000000000005690346.jpg?dwn=500px:568px",
+                    ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
+                    ProductGroupId = productGroupsService.FindByNameAsync("Floral Woody Musk").Id,
+                    Notes = notesService
+                    .GetAllNotes()
+                    .Where(note => eclixNotes.Contains(note.Name))
+                    .Select(note => new ProductsNotes { NoteId = note.Id } )
+                    .ToList(),
+                    YearOfManufacture = 2017
+                };
+
+                products.Add(eclix);
+
+                await productsService.CreateProductsRangeAsync(products);
+            }
+
+            await this._next(context);
+        }
+    }
+}

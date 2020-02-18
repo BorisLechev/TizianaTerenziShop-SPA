@@ -1,6 +1,5 @@
 ﻿namespace TizianaTerenzi.Data.Models
 {
-    using System;
     using System.Collections.Generic;
     using TizianaTerenzi.Data.Common;
 
@@ -20,8 +19,6 @@
 
         public string Picture { get; set; }
 
-        public ICollection<ProductsNotes> Notes { get; set; }
-
         public int ProductTypeId { get; set; }
 
         public ProductType ProductType { get; set; }
@@ -30,8 +27,10 @@
 
         public ProductGroup ProductGroup { get; set; }
 
+        public ICollection<ProductsNotes> Notes { get; set; }
+
         public ICollection<Review> Reviews { get; set; }
 
-        public DateTime YearOfManufacture { get; set; }
+        public int YearOfManufacture { get; set; } // beshe DateTime
     }
 }

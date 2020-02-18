@@ -2,9 +2,9 @@
 {
     using System.ComponentModel.DataAnnotations;
 
-    public class BaseModel<TKey>
+    public class BaseModel<T>
     {
         [Key]
-        public TKey Id { get; set; }
+        public T Id { get; set; }
     }
 }

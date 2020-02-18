@@ -17,7 +17,7 @@ namespace TizianaTerenzi.Tests
     {
         private readonly IRepository<Note> notesRepository;
 
-        private readonly NoteService noteService;
+        private readonly NotesService noteService;
 
         public NoteServiceTests()
         {
@@ -27,7 +27,7 @@ namespace TizianaTerenzi.Tests
 
             var dbContext = new TizianaTerenziDbContext(options);
             this.notesRepository = new EfRepository<Note>(dbContext);
-            this.noteService = new NoteService(this.notesRepository);
+            this.noteService = new NotesService(this.notesRepository);
         }
 
         [Fact]

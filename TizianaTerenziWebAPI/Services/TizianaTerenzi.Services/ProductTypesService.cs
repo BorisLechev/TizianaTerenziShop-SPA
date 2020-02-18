@@ -7,11 +7,11 @@
     using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.Services.Models;
 
-    public class ProductTypeService : IProductTypeService
+    public class ProductTypesService : IProductTypesService
     {
         private readonly IRepository<ProductType> productsTypesRepository;
 
-        public ProductTypeService(IRepository<ProductType> productsTypesRepository)
+        public ProductTypesService(IRepository<ProductType> productsTypesRepository)
         {
             this.productsTypesRepository = productsTypesRepository;
         }
@@ -44,6 +44,13 @@
 
             await this.productsTypesRepository.AddRangeAsync(types);
             await this.productsTypesRepository.SaveChangesAsync();
+        }
+
+        public ProductType FindByNameAsync(string productTypeName)
+        {
+            return this.productsTypesRepository
+                .All()
+                .SingleOrDefault(type => type.Name == productTypeName);
         }
 
         public IQueryable<ProductType> GetAllProductTypes()

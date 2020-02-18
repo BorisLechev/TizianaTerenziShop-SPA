@@ -100,12 +100,23 @@ namespace TizianaTerenzi.WebAPI
             services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
 
             services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
-            services.AddScoped<IProductTypeService, ProductTypeService>();
-            services.AddScoped<INoteService, NoteService>();
+            services.AddScoped<IProductTypesService, ProductTypesService>();
+            services.AddScoped<IProductGroupsService, ProductGroupsService>();
+            services.AddScoped<INotesService, NotesService>();
+            services.AddScoped<IProductsService, ProductsService>();
         }
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILoggerFactory loggerFactory)
         {
+            using (var serviceScope = app.ApplicationServices.CreateScope())
+            {
+                using (var context = serviceScope.ServiceProvider.GetRequiredService<TizianaTerenziDbContext>())
+                {
+                    context.Database.EnsureCreated();
+                    context.SaveChanges();
+                }
+            }
+
             if (env.IsDevelopment())
             {
                 app.UseDeveloperExceptionPage();
@@ -117,13 +128,14 @@ namespace TizianaTerenzi.WebAPI
 
             loggerFactory.AddContext(LogLevel.Error, app);
 
-
             app.UseDefaultFiles();
             app.UseStaticFiles();
 
             app.UseSeedAdminMiddleware();
             app.UseSeedProductTypesMiddleware();
+            app.UseSeedProductGroupsMiddleware();
             app.UseSeedNotesMiddleware();
+            app.UseSeedProductsMiddleware();
 
             app.UseHttpsRedirection();
             app.UseRouting();

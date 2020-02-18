@@ -12,7 +12,7 @@
     {
         private readonly TizianaTerenziDbContext _context;
 
-        private DbSet<TEntity> _dbSet;
+        private readonly DbSet<TEntity> _dbSet;
 
         public EfRepository(TizianaTerenziDbContext context)
         {

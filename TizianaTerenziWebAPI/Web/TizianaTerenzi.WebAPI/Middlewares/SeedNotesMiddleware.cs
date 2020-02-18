@@ -19,7 +19,7 @@
 
         public async Task InvokeAsync(HttpContext context, IServiceProvider provider)
         {
-            var noteService = provider.GetService<INoteService>();
+            var noteService = provider.GetService<INotesService>();
 
             if (!noteService.Any())
             {
@@ -54,10 +54,10 @@
                 notes.Add(new NoteServiceModel { Name = "Orange Blossom" });
                 notes.Add(new NoteServiceModel { Name = "Pomegranate" });
                 notes.Add(new NoteServiceModel { Name = "Heather" });
-                notes.Add(new NoteServiceModel { Name = "Patchlouli" });
+                notes.Add(new NoteServiceModel { Name = "Patchouli" });
                 notes.Add(new NoteServiceModel { Name = "Vetiver" });
                 notes.Add(new NoteServiceModel { Name = "Leather" });
-                notes.Add(new NoteServiceModel { Name = "Sea water" });
+                notes.Add(new NoteServiceModel { Name = "Sea Water" });
                 notes.Add(new NoteServiceModel { Name = "Labdanum" });
                 notes.Add(new NoteServiceModel { Name = "Salt" });
                 notes.Add(new NoteServiceModel { Name = "Sand" });
@@ -98,8 +98,8 @@
                 notes.Add(new NoteServiceModel { Name = "Pebbles" });
                 notes.Add(new NoteServiceModel { Name = "Incense" });
                 notes.Add(new NoteServiceModel { Name = "Violet" });
-                notes.Add(new NoteServiceModel { Name = "Soil tincture" });
-                notes.Add(new NoteServiceModel { Name = "Woody notes" });
+                notes.Add(new NoteServiceModel { Name = "Soil Tincture" });
+                notes.Add(new NoteServiceModel { Name = "Woody Notes" });
                 notes.Add(new NoteServiceModel { Name = "Juniper" });
                 notes.Add(new NoteServiceModel { Name = "Juniper Berries" });
                 notes.Add(new NoteServiceModel { Name = "Thyme" });
@@ -169,7 +169,7 @@
                 notes.Add(new NoteServiceModel { Name = "Amyris" });
                 notes.Add(new NoteServiceModel { Name = "Cypriol Oil" });
                 notes.Add(new NoteServiceModel { Name = "Gurjan Balsam" });
-                notes.Add(new NoteServiceModel { Name = "Cuprerus esculentus" });
+                notes.Add(new NoteServiceModel { Name = "Cuprerus Esculentus" });
                 notes.Add(new NoteServiceModel { Name = "Blackwood" });
                 notes.Add(new NoteServiceModel { Name = "Lotus" });
                 notes.Add(new NoteServiceModel { Name = "Tea" });
@@ -193,6 +193,8 @@
                 notes.Add(new NoteServiceModel { Name = "Allspice" });
                 notes.Add(new NoteServiceModel { Name = "Princess Tree" });
                 notes.Add(new NoteServiceModel { Name = "Cotton Candy" });
+                notes.Add(new NoteServiceModel { Name = "Elemi" });
+                notes.Add(new NoteServiceModel { Name = "Tangerine" });
 
                 await noteService.CreateNotesRangeAsync(notes);
             }

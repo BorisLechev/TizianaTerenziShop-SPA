@@ -27,6 +27,6 @@
 
         public List<ReviewServiceModel> Reviews { get; set; }
 
-        public DateTime YearOfManufacture { get; set; }
+        public int YearOfManufacture { get; set; } // beshe DateTime
     }
 }

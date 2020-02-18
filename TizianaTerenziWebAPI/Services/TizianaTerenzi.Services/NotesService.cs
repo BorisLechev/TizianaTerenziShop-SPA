@@ -7,11 +7,11 @@
     using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.Services.Models;
 
-    public class NoteService : INoteService
+    public class NotesService : INotesService
     {
         private readonly IRepository<Note> notesRepository;
 
-        public NoteService(IRepository<Note> productsTypesRepository)
+        public NotesService(IRepository<Note> productsTypesRepository)
         {
             this.notesRepository = productsTypesRepository;
         }

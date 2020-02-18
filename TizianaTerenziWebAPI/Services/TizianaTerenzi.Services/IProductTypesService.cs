@@ -6,13 +6,15 @@
     using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.Services.Models;
 
-    public interface IProductTypeService
+    public interface IProductTypesService
     {
         Task<bool> CreateProductTypeAsync(ProductTypeServiceModel productTypeServiceModel);
 
         Task CreateProductTypesRangeAsync(IEnumerable<ProductTypeServiceModel> productTypes);
 
         IQueryable<ProductType> GetAllProductTypes(); // vzema vsichki Product types ot bazata
+
+        ProductType FindByNameAsync(string productTypeName);
 
         bool Any();
     }

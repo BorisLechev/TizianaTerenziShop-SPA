@@ -56,7 +56,7 @@
                         CreatedTime = DateTime.Now
                     });
 
-                    context.SaveChangesAsync();
+                    context.SaveChanges();
                 }
             }
         }

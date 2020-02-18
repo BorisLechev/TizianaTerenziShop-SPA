@@ -8,7 +8,7 @@
 
         public Product Product { get; set; }
 
-        public string NoteId { get; set; }
+        public int NoteId { get; set; } // beshe string
 
         public Note Note { get; set; }
     }

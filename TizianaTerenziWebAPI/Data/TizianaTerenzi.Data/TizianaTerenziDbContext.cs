@@ -27,5 +27,24 @@
         public DbSet<OrderStatus> OrderStatuses { get; set; }
 
         public DbSet<Review> Reviews { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Product>()
+                .Property(p => p.Id)
+                .ValueGeneratedOnAdd();
+
+            modelBuilder.Entity<Product>()
+                .HasOne(p => p.ProductType)
+                .WithMany(pt => pt.Products)
+                .HasForeignKey(p => p.ProductTypeId);
+
+            //modelBuilder.Entity<Product>()
+            //    .HasOne(p => p.ProductGroup)
+            //    .WithMany(pt => pt.Products)
+            //    .HasForeignKey(p => p.ProductGroupId);
+
+            base.OnModelCreating(modelBuilder);
+        }
     }
 }
