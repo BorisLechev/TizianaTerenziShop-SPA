@@ -35,7 +35,8 @@
 
         public IQueryable<Product> GetAllProducts(string criteria = null)
         {
-            return this.productsRepository.All();
+            return this.productsRepository
+                .All();
         }
 
         public async Task<Product> GetProductById(string id)
