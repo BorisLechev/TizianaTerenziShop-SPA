@@ -8,7 +8,7 @@ import { RegisterComponent } from 'src/app/components/authentication/register/re
   providedIn: 'root'
 })
 export class AuthService {
-  private readonly baseUrl = 'https://localhost:44301/api/';
+  private readonly baseUrl = 'https://localhost:44301/api/account/';
   
   constructor(private http: HttpClient, private router: Router) { }
 
@@ -17,10 +17,10 @@ export class AuthService {
   }
 
   signUp(creadidentials: RegisterComponent) {
-    return this.http.post(this.baseUrl + 'account/register', creadidentials); // хедърите се закачат в token.interceptor
+    return this.http.post(this.baseUrl + 'register', creadidentials); // хедърите се закачат в token.interceptor
   }
 
   signIn(creadidentials: LoginComponent) {
-    return this.http.post(this.baseUrl + 'account/login', creadidentials); // хедърите се закачат в token.interceptor
+    return this.http.post(this.baseUrl + 'login', creadidentials); // хедърите се закачат в token.interceptor
   }
 }
