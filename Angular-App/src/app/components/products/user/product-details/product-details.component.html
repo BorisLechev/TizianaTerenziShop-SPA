@@ -1,0 +1,42 @@
+<main id="main">
+    <section>
+        <section class="section-product-details">
+            <section class="container">
+                <section class="row">
+                    <article class="image-wrapper">
+                        <section class="inner-image-wrapper">
+                            <section class="image-container">
+                                <picture>
+                                    <img class="product-image" src="{{ product.picture }}" alt="{{ product.name }}">
+                                </picture>
+                            </section>
+                        </section>
+                    </article>
+                    <article class="details-wrapper">
+                        <header class="details-header-container">
+                            <h3 class="product-title">{{ product.name }}</h3>
+                            <section class="description">
+                                <p>{{ product.description }}</p>
+                            </section>
+                        </header>
+                        <main class="details-main-container">
+                            <form>
+                                <section class="product-price-container">€ {{ product.price }} EUR</section>
+                                <section class="product-quantity-container">
+                                    <span class="product-quantity-inner-container">
+                                        <input type="text" class="quantity" value="1">
+                                        <span class="increase-btn"></span>
+                                        <span class="decrease-btn"></span>
+                                    </span>
+                                </section>
+                                <section class="btn-container">
+                                    <a href="#" class="button">Buy It Now</a>
+                                </section>
+                            </form>
+                        </main>
+                    </article>
+                </section>
+            </section>
+        </section>
+    </section>
+</main>

@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 
-import ProductCard from 'src/app/components/shared/models/ProductCard';
+import Product from 'src/app/components/shared/models/Product';
 import { ProductService } from 'src/app/core/services/product/product.service';
 
 @Component({
@@ -10,8 +10,8 @@ import { ProductService } from 'src/app/core/services/product/product.service';
   styleUrls: ['./products-section.component.scss']
 })
 export class ProductsSectionComponent implements OnInit, OnDestroy {
-  public productsToView: ProductCard[];
-  private products: ProductCard[];
+  public productsToView: Product[];
+  private products: Product[];
   private products$: Subscription;
 
   constructor(private productService: ProductService) { }

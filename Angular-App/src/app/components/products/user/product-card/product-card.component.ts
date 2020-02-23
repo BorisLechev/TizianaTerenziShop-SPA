@@ -1,18 +1,23 @@
-import { Component, OnInit, Input } from '@angular/core';
-import ProductCard from 'src/app/components/shared/models/ProductCard';
+import { Component, Input } from '@angular/core';
+import Product from 'src/app/components/shared/models/Product';
+import { Router } from '@angular/router';
+
+import { AuthService } from 'src/app/core/services/auth/auth.service';
 
 @Component({
   selector: 'app-product-card',
   templateUrl: './product-card.component.html',
   styleUrls: ['./product-card.component.scss']
 })
-export class ProductCardComponent implements OnInit {
+export class ProductCardComponent {
   @Input('product')
-  product: ProductCard;
+  product: Product;
 
-  constructor() { }
+  constructor(public authService: AuthService, private router: Router) { }
 
-  ngOnInit() {
+  productDetails() {
+    // if (this.authService.isAuthenticated()) {
+      this.router.navigate([`/user/fragrance/details/${this.product.id}`]);
+    // }
   }
-
 }

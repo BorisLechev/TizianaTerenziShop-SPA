@@ -23,4 +23,8 @@ export class AuthService {
   signIn(creadidentials: LoginComponent) {
     return this.http.post(this.baseUrl + 'login', creadidentials); // хедърите се закачат в token.interceptor
   }
+
+  isAuthenticated() {
+    return window.localStorage.length > 0 && this.token !== null;
+  }
 }

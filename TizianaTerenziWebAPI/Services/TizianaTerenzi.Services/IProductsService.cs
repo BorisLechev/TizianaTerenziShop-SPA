@@ -11,8 +11,6 @@
 
         Task CreateProductsRangeAsync(IEnumerable<Product> productServiceModels);
 
-        Task<Product> GetProductById(string id);
-
         IQueryable<Product> GetAllProducts(string criteria = null);
 
         bool Any();

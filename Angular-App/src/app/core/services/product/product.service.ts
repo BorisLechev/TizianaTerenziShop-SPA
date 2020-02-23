@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
-import ProductCard from 'src/app/components/shared/models/ProductCard';
+import Product from 'src/app/components/shared/models/Product';
 
 @Injectable({
   providedIn: 'root'
@@ -12,6 +12,6 @@ export class ProductService {
   constructor(private http: HttpClient) { }
 
   getAllProducts() {
-    return this.http.get<ProductCard[]>(this.baseUrl + 'all');
+    return this.http.get<Product[]>(this.baseUrl + 'all');
   }
 }

@@ -38,14 +38,5 @@
             return this.productsRepository
                 .All();
         }
-
-        public async Task<Product> GetProductById(string id)
-        {
-            var productById = await this.productsRepository
-                .All()
-                .SingleOrDefaultAsync(product => product.Id == id);
-
-            return productById;
-        }
     }
 }

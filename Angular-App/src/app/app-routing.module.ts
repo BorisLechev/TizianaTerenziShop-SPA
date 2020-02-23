@@ -7,6 +7,7 @@ const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
   { path: 'fragrances', component: ProductsSectionComponent },
+  { path: 'user', loadChildren: () => import('./components/products/user/user.module').then(m => m.UserModule) },
   { path: '**', redirectTo: '/home' }
 ];
 

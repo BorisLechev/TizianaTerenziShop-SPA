@@ -1,6 +1,7 @@
 export default interface ProductCard {
-    _id: string;
+    id: string;
     name: string;
+    description: string;
     price: number;
     picture: string;
 }

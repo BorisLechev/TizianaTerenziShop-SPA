@@ -147,33 +147,6 @@ body {
     color: inherit;
 }
 
-.button {
-    display: inline-block;
-    padding: 22px;
-    color: #fff;
-    background:#000;
-    border-color: #000;
-    line-height: 1.2;
-    min-width: 245px;
-    max-height: 60px;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 1.8px;
-    text-align: center;
-    cursor: pointer;
-    text-transform: uppercase;
-    text-align: center;
-    border: 1px solid rgb(0, 0, 0);
-    text-decoration: none;
-}
-
-.button:hover {
-    transition-duration: 0.3s, 0.3s, 0.3s, 0.3s, 0.3s;
-    transition-timing-function: ease, ease, ease, ease, ease;
-    transition-delay: 0s, 0s, 0s, 0s, 0s; 
-    opacity: 0.5;
-}
-
 /* About us */
 .about-us-container {
     /* display: block; */
@@ -393,6 +366,7 @@ body {
     position: relative;
     padding: 0px;
   }
+
   .close {
     position: absolute;
     right: -30px;
