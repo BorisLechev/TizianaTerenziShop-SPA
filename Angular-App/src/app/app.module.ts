@@ -5,6 +5,8 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { StoreModule, ActionReducer } from '@ngrx/store';
+import { storeLogger } from 'ngrx-store-logger';
 
 import { AppComponent } from './app.component';
 import { HomeComponent } from './components/home/home.component';
@@ -14,6 +16,18 @@ import { AuthenticateModule } from './components/authentication/authenticate.mod
 import { ProductsSectionComponent } from './components/products/user/products-section/products-section.component';
 import { ProductCardComponent } from './components/products/user/product-card/product-card.component';
 import { TokenInterceptor } from './core/interceptors/token.interceptor';
+import { CartComponent } from './components/cart/cart.component';
+import { appReducers } from './core/store/app.reducers';
+
+
+import { environment } from '../environments/environment';
+import { AppState } from './core/store/app.state';
+
+export function logger(reducer: ActionReducer<AppState>): any {
+  return storeLogger()(reducer);
+}
+
+export const metaReducers = environment.production ? [] : [logger];
 
 @NgModule({
   declarations: [
@@ -22,7 +36,8 @@ import { TokenInterceptor } from './core/interceptors/token.interceptor';
     NavigationComponent,
     ScrollDirective,
     ProductsSectionComponent,
-    ProductCardComponent
+    ProductCardComponent,
+    CartComponent
   ],
   imports: [
     BrowserModule,
@@ -31,7 +46,8 @@ import { TokenInterceptor } from './core/interceptors/token.interceptor';
     HttpClientModule,
     AppRoutingModule,
     NgbModule,
-    AuthenticateModule
+    AuthenticateModule,
+    StoreModule.forRoot(appReducers, {metaReducers})
   ],
   providers: [
     {

@@ -1,8 +1,10 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, Input, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 
-import Product from 'src/app/components/shared/models/Product';
+import { ProductModel } from 'src/app/components/shared/models/Product';
 import { ProductService } from 'src/app/core/services/product/product.service';
+import { Store, select } from '@ngrx/store';
+import { AppState } from 'src/app/core/store/app.state';
 
 @Component({
   selector: 'app-products-section',
@@ -10,17 +12,18 @@ import { ProductService } from 'src/app/core/services/product/product.service';
   styleUrls: ['./products-section.component.scss']
 })
 export class ProductsSectionComponent implements OnInit, OnDestroy {
-  public productsToView: Product[];
-  private products: Product[];
+  public productsToView: ProductModel[];
+  public products: ProductModel[];
   private products$: Subscription;
 
-  constructor(private productService: ProductService) { }
+  constructor(private productService: ProductService, private store: Store<AppState>) { }
 
   ngOnInit() {
-    this.products$ = this.productService
-      .getAllProducts()
-      .subscribe((data) => {
-        this.productsToView = data;
+    this.productService.getAllProducts()
+    this.products$ = this.store
+      .pipe(select(state => state.products.all))
+      .subscribe(products => {
+        this.products = products;
       });
   }
 

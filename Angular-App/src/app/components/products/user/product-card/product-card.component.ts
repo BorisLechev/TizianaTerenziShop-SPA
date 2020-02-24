@@ -1,8 +1,12 @@
 import { Component, Input } from '@angular/core';
-import Product from 'src/app/components/shared/models/Product';
+import { ProductModel } from 'src/app/components/shared/models/Product';
 import { Router } from '@angular/router';
 
 import { AuthService } from 'src/app/core/services/auth/auth.service';
+import { CartProductModel } from 'src/app/components/shared/models/CartProduct';
+import { Store } from '@ngrx/store';
+import { AppState } from 'src/app/core/store/app.state';
+import { AddToCart } from 'src/app/core/store/cart/cart.actions';
 
 @Component({
   selector: 'app-product-card',
@@ -11,13 +15,25 @@ import { AuthService } from 'src/app/core/services/auth/auth.service';
 })
 export class ProductCardComponent {
   @Input('product')
-  product: Product;
+  product: ProductModel;
 
-  constructor(public authService: AuthService, private router: Router) { }
+  constructor(public authService: AuthService, private store: Store<AppState>, private router: Router) { }
 
   productDetails() {
     // if (this.authService.isAuthenticated()) {
       this.router.navigate([`/user/fragrance/details/${this.product.id}`]);
     // }
+  }
+
+  addToCart() {
+    const productToAdd = new CartProductModel (
+      this.product.id,
+      this.product.name,
+      1,
+      this.product.price
+      );
+      
+    this.store.dispatch(new AddToCart(productToAdd));
+    this.router.navigate(['/cart']);
   }
 }

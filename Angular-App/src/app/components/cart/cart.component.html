@@ -1,0 +1,95 @@
+<section class="cart-section">
+    <section class="container">
+        <section class="row">
+            <section class="shopping-cart-container">
+                <header>
+                    <h5 class="cart-title">shopping cart</h5>
+                </header>
+                <main>
+                    <form>
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>product</th>
+                                    <th>quantity</th>
+                                    <th>total</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let pr of products">
+                                    <td data-title="product">
+                                        <section class="cart-item">
+                                            <article class="cart-item-img">
+                                                <a>
+                                                    <picture>
+                                                        <img src="{{ pr.picture }}" alt="photo">
+                                                    </picture>
+                                                </a>
+                                            </article>
+                                            <article class="cart-item-heading">
+                                                <section class="cart-item-title">
+                                                    <a>
+                                                        {{ pr.name }}
+                                                    </a>
+                                                </section>
+                                            </article>
+                                        </section>
+                                    </td>
+                                    <td data-title="quantity">
+                                        <span class="product-quantity-inner-container">
+                                            <input type="number" class="quantity" value="{{ pr.quantity }}">
+                                            <span class="increase-btn"(click)="increaseQuantity(pr)"></span>
+                                            <span class="decrease-btn" (click)="decreaseQuantity(pr)"></span>
+                                        </span>
+                                    </td>
+                                    <td data-title="price">
+                                        <section class="cart-item-price">
+                                            <span class="price">€ {{ pr.price * pr.quantity }} EUR</span>
+                                        </section>
+                                    </td>
+                                    <td>
+                                        <button class="btn-delete" (click)="deleteProduct(pr.id)"></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <section class="cart-form-footer">
+                            <section class="cart-form-inner-footer">
+                                <section class="col-sm-6 offset-sm-3 col-lg-3 offset-lg-0">
+                                    <section class="discount-box">
+                                        <a class="button" routerLink="/fragrances">Continue Shopping</a>
+                                    </section>
+                                </section>
+                                <section class="col-sm-6 offset-sm-3 col-lg-3 offset-lg-0">
+                                    <section class="discount-box">
+                                        <input id="discount-input" type="text" placeholder="Discount">
+                                        <a class="button">Apply</a>
+                                    </section>
+                                </section>
+                                <section class="col-sm-6 offset-sm-3 col-lg-6 offset-lg-0">
+                                    <section class="cart-form-inner-footer">
+                                        <section class="col-lg-6 update-check-out-btn">
+                                            <a class="button">Update Cart</a>
+                                        </section>
+                                        <section class="col-lg-6 update-check-out-btn">
+                                            <section class="cart-summary">
+                                                <section class="tatal-price-container">
+                                                    <div class="label-price">total price</div>
+                                                    <div class="total-price-container">
+                                                        <div class="total-price">€ {{ totalSum}}</div>
+                                                    </div>
+                                                </section>
+                                                <a class="button">Check Out</a>
+                                            </section>
+                                        </section>
+                                    </section>
+                                </section>
+                            </section>
+                        </section>
+                    </form>
+                </main>
+            </section>
+        </section>
+    </section>
+</section>

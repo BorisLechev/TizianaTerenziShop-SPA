@@ -1,4 +1,4 @@
-export default interface ProductCard {
+export class ProductModel {
     id: string;
     name: string;
     description: string;

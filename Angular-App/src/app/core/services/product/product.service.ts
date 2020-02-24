@@ -1,7 +1,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Store } from '@ngrx/store';
 
-import Product from 'src/app/components/shared/models/Product';
+import { ProductModel } from 'src/app/components/shared/models/Product';
+import { AppState } from '../../store/app.state';
+import { GetRequestBegin, GetRequestEnd } from '../../store/http/http.actions';
+import { GetAllProducts } from '../../store/products/products.actions';
 
 @Injectable({
   providedIn: 'root'
@@ -9,9 +13,17 @@ import Product from 'src/app/components/shared/models/Product';
 export class ProductService {
   private readonly baseUrl = 'https://localhost:44301/api/products/';
 
-  constructor(private http: HttpClient) { }
+  constructor(
+    private http: HttpClient,
+    private store: Store<AppState>) { }
 
   getAllProducts() {
-    return this.http.get<Product[]>(this.baseUrl + 'all');
+    this.store.dispatch(new GetRequestBegin());
+
+    return this.http.get<ProductModel[]>(this.baseUrl + 'all')
+      .subscribe(products => {
+        this.store.dispatch(new GetAllProducts(products));
+        this.store.dispatch(new GetRequestEnd());
+      });
   }
 }
