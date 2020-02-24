@@ -33,6 +33,11 @@
             await this.productsRepository.SaveChangesAsync();
         }
 
+        public bool Exists(string productId)
+        {
+            return this.productsRepository.All().Any(product => product.Id == productId);
+        }
+
         public IQueryable<Product> GetAllProducts(string criteria = null)
         {
             return this.productsRepository

@@ -44,6 +44,10 @@
             //    .WithMany(pt => pt.Products)
             //    .HasForeignKey(p => p.ProductGroupId);
 
+            modelBuilder.Entity<Review>()
+               .Property(p => p.Id)
+               .ValueGeneratedOnAdd();
+
             base.OnModelCreating(modelBuilder);
         }
     }

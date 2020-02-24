@@ -14,5 +14,7 @@
         IQueryable<Product> GetAllProducts(string criteria = null);
 
         bool Any();
+
+        bool Exists(string productId);
     }
 }

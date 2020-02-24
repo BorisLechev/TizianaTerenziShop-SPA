@@ -104,6 +104,7 @@ namespace TizianaTerenzi.WebAPI
             services.AddScoped<IProductGroupsService, ProductGroupsService>();
             services.AddScoped<INotesService, NotesService>();
             services.AddScoped<IProductsService, ProductsService>();
+            services.AddScoped<IReviewsService, ReviewsService>();
         }
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILoggerFactory loggerFactory)
