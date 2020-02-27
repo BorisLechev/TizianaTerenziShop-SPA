@@ -105,6 +105,11 @@ namespace TizianaTerenzi.WebAPI
             services.AddScoped<INotesService, NotesService>();
             services.AddScoped<IProductsService, ProductsService>();
             services.AddScoped<IReviewsService, ReviewsService>();
+            services.AddScoped<IOrdersService, OrdersService>();
+            services.AddScoped<IOrderStatusesService, OrderStatusesService>();
+
+            services.AddControllers()
+                .AddNewtonsoftJson();
         }
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, ILoggerFactory loggerFactory)
@@ -137,6 +142,7 @@ namespace TizianaTerenzi.WebAPI
             app.UseSeedProductGroupsMiddleware();
             app.UseSeedNotesMiddleware();
             app.UseSeedProductsMiddleware();
+            app.UseSeedOrderStatusesMiddleware();
 
             app.UseHttpsRedirection();
             app.UseRouting();

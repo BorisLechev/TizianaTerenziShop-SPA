@@ -9,14 +9,15 @@
 
         public string IssuerId { get; set; }
 
-        public ApplicationUserServiceModel Issuer { get; set; }
+        public string IssuerEmail { get; set; }
 
+        //public string Status { get; set; }
         public int StatusId { get; set; }
 
         public OrderStatusServiceModel Status { get; set; }
 
         public DateTime IssuedOn { get; set; }
 
-        public List<OrderProductServiceModel> Products { get; set; }
+        public IEnumerable<OrderProductServiceModel> OrderProducts { get; set; }
     }
 }

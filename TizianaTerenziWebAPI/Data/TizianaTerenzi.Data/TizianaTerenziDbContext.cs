@@ -48,6 +48,19 @@
                .Property(p => p.Id)
                .ValueGeneratedOnAdd();
 
+            modelBuilder.Entity<Order>()
+                .Property(p => p.Id)
+                .ValueGeneratedOnAdd();
+
+            modelBuilder.Entity<OrderProduct>()
+                .Property(p => p.Id)
+                .ValueGeneratedOnAdd();
+
+            //modelBuilder.Entity<Order>()
+            //    .HasOne(p => p.Status)
+            //    .WithOne(pt => pt.Id)
+            //    .HasForeignKey(p => p.ProductTypeId);
+
             base.OnModelCreating(modelBuilder);
         }
     }

@@ -2,7 +2,7 @@
 {
     using TizianaTerenzi.Data.Common;
 
-    public class OrderProduct : BaseModel<int>
+    public class OrderProduct : BaseModel<string> // beshe int
     {
         public string ProductId { get; set; }
 

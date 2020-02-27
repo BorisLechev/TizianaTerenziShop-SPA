@@ -53,18 +53,18 @@
 
             if (this._userManager.Users.Any(user => user.Email == registerBindingModel.Email))
             {
-                return BadRequest(new BadRequestViewModel
-                {
-                    Message = "This email is already taken. Please try with another one."
-                });
+                //return BadRequest(new BadRequestViewModel
+                //{
+                //    Message = "This email is already taken. Please try with another one."
+                //});
             }
 
             if (this._userManager.Users.Any(user => user.UserName == registerBindingModel.Username))
             {
-                return BadRequest(new BadRequestViewModel
-                {
-                    Message = "This username is already taken. Please try with another one."
-                });
+                //return BadRequest(new BadRequestViewModel
+                //{
+                //    Message = "This username is already taken. Please try with another one."
+                //});
             }
 
             var result = await this._userManager.CreateAsync(user, registerBindingModel.Password);
@@ -80,10 +80,11 @@
                 };
             }
 
-            return BadRequest(new BadRequestViewModel
-            {
-                Message = "Something went wrong. Check your form and try again."
-            });
+            //return BadRequest(new BadRequestViewModel
+            //{
+            //    Message = "Something went wrong. Check your form and try again."
+            //});
+            return "greshka";
         }
 
         [HttpPost]
@@ -111,10 +112,11 @@
                 };
             }
 
-            return BadRequest(new BadRequestViewModel
-            {
-                Message = "Incorrect email or password."
-            });
+            //return BadRequest(new BadRequestViewModel
+            //{
+            //    Message = "Incorrect email or password."
+            //});
+            return "greshka";
         }
 
         private string GenerateJwtToken(string email, ApplicationUser user)

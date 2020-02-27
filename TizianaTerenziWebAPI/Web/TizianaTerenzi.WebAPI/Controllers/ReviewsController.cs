@@ -40,10 +40,10 @@
         {
             if (!this.productsService.Exists(productId))
             {
-                return BadRequest(new BadRequestViewModel
-                {
-                    Message = "Product not found."
-                });
+                //return BadRequest(new BadRequestViewModel
+                //{
+                //    Message = "Product not found."
+                //});
             }
 
             return this.reviewsService
@@ -61,10 +61,10 @@
         {
             if (!this.productsService.Exists(productId))
             {
-                return BadRequest(new BadRequestViewModel
-                {
-                    Message = "Product not found."
-                });
+                //return BadRequest(new BadRequestViewModel
+                //{
+                //    Message = "Product not found."
+                //});
             }
 
             var issuer = await this.userManager.FindByNameAsync(this.User.Identity.Name);
