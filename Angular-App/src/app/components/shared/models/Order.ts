@@ -1,4 +1,4 @@
-import OrderProduct from './OrderProduct';
+import { OrderProduct } from './OrderProduct';
 
 export interface OrderModel {
   id: string;

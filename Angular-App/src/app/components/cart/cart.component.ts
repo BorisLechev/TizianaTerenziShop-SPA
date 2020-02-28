@@ -6,6 +6,7 @@ import { ProductInCartModel } from '../shared/models/ProductInTheCart';
 import { AppState } from 'src/app/core/store/app.state';
 import { BaseComponent } from '../base.component';
 import { RemoveFromCart } from 'src/app/core/store/cart/cart.actions';
+import { OrdersService } from 'src/app/core/services/orders/orders.service';
 
 @Component({
   selector: 'app-cart',
@@ -18,7 +19,10 @@ export class CartComponent implements OnInit {
   products$: Subscription;
   subscriptions: any;
 
-  constructor(private store: Store<AppState>) { }
+  constructor(
+    private store: Store<AppState>,
+    private orderService: OrdersService
+    ) { }
 
   ngOnInit(): void {
     this.products$ = this.store.pipe(select(state => state))
@@ -62,5 +66,20 @@ export class CartComponent implements OnInit {
 
       deleteProduct(id: string) {
         this.store.dispatch(new RemoveFromCart(id));
+      }
+
+      checkOut() {
+        const productList = [];
+
+        for (const pr of this.products) {
+          productList.push({
+            id: pr.id,
+            name: pr.name,
+            quantity: pr.quantity,
+            price: pr.price
+          });
+        }
+
+        this.orderService.submitOrder(productList);
       }
   }
