@@ -25,13 +25,13 @@
         [Display(Name = "Username")]
         public string Username { get; set; }
 
-        [Required]
+        //[Required]
         [StringLength(maxLength, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = nameMinLength)]
         [Display(Name = "First name")]
         public string FirstName { get; set; }
 
 
-        [Required]
+        //[Required]
         [StringLength(maxLength, ErrorMessage = "The {0} must be at least {2} and at max {1} characters long.", MinimumLength = nameMinLength)]
         [Display(Name = "Last name")]
         public string LastName { get; set; }

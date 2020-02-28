@@ -1,6 +1,7 @@
 ﻿namespace TizianaTerenzi.WebAPI.Controllers
 {
     using System;
+    using System.Collections.Generic;
     using System.Linq;
     using System.Threading.Tasks;
     using AutoMapper;
@@ -77,6 +78,31 @@
                 //});
                 return BadRequest(new BadRequestViewModel
                 {
+                    Message = err
+                });
+            }
+        }
+
+        [HttpGet]
+        [ProducesDefaultResponseType]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<IEnumerable<OrderViewModel>>> My()
+        {
+            try
+            {
+                var user = await this.userManager.FindByNameAsync(this.User.Identity.Name);
+                return this.ordersService
+                    .GetUserOrders(user.Id)
+                    .Select(orderDto => this.mapper.Map<OrderViewModel>(orderDto))
+                    .ToList();
+            }
+            catch (Exception err)
+            {
+                return BadRequest(new BadRequestViewModel
+                {
+                    //Message = "Something went wrong."
                     Message = err
                 });
             }
