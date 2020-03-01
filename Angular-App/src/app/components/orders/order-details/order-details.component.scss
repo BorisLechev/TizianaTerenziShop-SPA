@@ -1,0 +1,88 @@
+.container {
+    width: 100%;
+    margin: 5rem auto 85px auto;
+    padding-top: 25px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+@media screen and (max-width: 767px) {
+    .container {
+        font-size: 12px;
+    }
+}
+
+.title {
+    text-align: center;
+}
+
+p {
+    padding-bottom: 0;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -15px;
+    margin-right: -15px;
+}
+
+.order-info-container {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-top: 1rem;
+    position: relative;
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.value {
+    font-size: 1.25rem;
+    font-weight: 300;
+    margin-left: 0.5rem;
+}
+
+.order-table {
+    margin-top: 3rem;
+}
+
+.inner-row {
+    flex: 0 0 100%;
+    max-width: 100%;
+    position: relative;
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+}
+
+.table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 1rem;
+    color: rgb(33, 37, 41);
+    background-color: transparent;
+    border-collapse: collapse;
+}
+
+table th {
+    font-weight: 400;
+    font-size: 0.9rem;
+    border-top: none;
+    border-bottom: 2px solid rgb(222, 226, 230);
+    vertical-align: bottom;
+}
+
+table th,
+table td {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+    padding-top: 1.1rem;
+    padding-bottom: 1rem;
+}

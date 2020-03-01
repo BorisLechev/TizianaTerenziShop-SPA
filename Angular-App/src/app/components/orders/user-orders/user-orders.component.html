@@ -1,0 +1,37 @@
+<section>
+
+    <section class="container">
+        <header>
+            <h3 class="title">My Orders</h3>
+        </header>
+        <main class="row">
+            <section class="inner-row">
+                <section class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Product</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>View</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="orders.length > 0; else notFound;">
+                            <tr *ngFor="let order of orders; let i = index;">
+                                <td>{{ i + 1 }}</td>
+                                <td>{{ order.orderProducts[index].name }}</td>
+                                <td>{{ toLocaleString(order.issuedOn) }} UTC</td>
+                                <td>€ {{ order.orderProducts[index].price.toFixed(2) }}</td>
+                                <td><a routerLink="/orders/details/{{order.id}}" class="btn btn-outline-warning btn-sm">View</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </section>
+        </main>
+    </section>
+    <ng-template #notFound>
+        <h3 class="text-warning">{{ notFoundMessage }}</h3>
+    </ng-template>
+</section>

@@ -5,16 +5,22 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 import { NavigationComponent } from './navigation/navigation.component';
+import { NotFoundComponent } from './not-found/not-found.component';
+import { ScrollDirective } from './navigation/scroll-directive/scroll.directive';
 
 @NgModule({
   declarations: [
-    NavigationComponent
+    NavigationComponent,
+    NotFoundComponent,
+    ScrollDirective
   ],
   imports: [
-    CommonModule
+    CommonModule,
+    RouterModule
   ],
   exports: [
-    NavigationComponent
+    NavigationComponent,
+    NotFoundComponent
   ]
 })
 export class SharedModule { }

@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
-import { Route, RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 
 import { ProductDetailsComponent } from './product-details/product-details.component';
 
-const fragranceRoutes: Route[] = [
+const fragranceRoutes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'fragrance/details/:id', component: ProductDetailsComponent },
   { path: '**', redirectTo: '/home' }

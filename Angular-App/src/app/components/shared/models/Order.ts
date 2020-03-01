@@ -5,6 +5,6 @@ export interface OrderModel {
   issuer: string;
   issuerEmail: string;
   orderProducts: OrderProduct[];
-  date: Date;
+  issuedOn: Date;
   status: string;
 }

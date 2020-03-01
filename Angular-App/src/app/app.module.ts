@@ -10,8 +10,6 @@ import { storeLogger } from 'ngrx-store-logger';
 
 import { AppComponent } from './app.component';
 import { HomeComponent } from './components/home/home.component';
-import { NavigationComponent } from './components/shared/navigation/navigation.component';
-import { ScrollDirective } from './components/shared/navigation/scroll-directive/scroll.directive';
 import { AuthenticateModule } from './components/authentication/authenticate.module';
 import { ProductsSectionComponent } from './components/products/user/products-section/products-section.component';
 import { ProductCardComponent } from './components/products/user/product-card/product-card.component';
@@ -19,9 +17,9 @@ import { TokenInterceptor } from './core/interceptors/token.interceptor';
 import { CartComponent } from './components/cart/cart.component';
 import { appReducers } from './core/store/app.reducers';
 
-
 import { environment } from '../environments/environment';
 import { AppState } from './core/store/app.state';
+import { SharedModule } from './components/shared/shared.module';
 
 export function logger(reducer: ActionReducer<AppState>): any {
   return storeLogger()(reducer);
@@ -33,11 +31,9 @@ export const metaReducers = environment.production ? [] : [logger];
   declarations: [
     AppComponent,
     HomeComponent,
-    NavigationComponent,
-    ScrollDirective,
     ProductsSectionComponent,
     ProductCardComponent,
-    CartComponent
+    CartComponent,
   ],
   imports: [
     BrowserModule,
@@ -47,6 +43,7 @@ export const metaReducers = environment.production ? [] : [logger];
     AppRoutingModule,
     NgbModule,
     AuthenticateModule,
+    SharedModule,
     StoreModule.forRoot(appReducers, {metaReducers})
   ],
   providers: [

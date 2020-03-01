@@ -32,7 +32,7 @@ export class ProductDetailsComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.productId = this.route.snapshot.params['id'];
 
-    this.productService.getAllProducts()
+    this.productService.getAllProducts();
     this.products$ = this.store
       .pipe(select(state => state.products.all))
       .subscribe(products => {

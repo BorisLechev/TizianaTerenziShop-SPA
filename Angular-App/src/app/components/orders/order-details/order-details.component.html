@@ -1,0 +1,54 @@
+<section class="container" *ngIf="order; else notFound;">
+    <header>
+        <h3 class="title">Order #{{ order.id }}</h3>
+    </header>
+    <main class="row">
+        <section class="order-info-container">
+            <p>
+                <span class="font-weight-bold lead text-warning">Created By:</span>
+                <span class="value">{{ order.issuerEmail }}</span>
+              </p>
+            <p>
+                <span class="font-weight-bold lead text-warning">Products In Order:</span>
+                <span class="value">{{ order.orderProducts.length }}</span>
+            </p>
+            <p>
+                <span class="font-weight-bold lead text-warning">Date:</span>
+                <span class="value">{{ toLocaleString(order.issuedOn) }}</span>
+            </p>
+            <p>
+                <span class="font-weight-bold lead text-warning">Total Price:</span>
+                <span class="value">€ {{ getTotalSum(order.orderProducts) }}</span>
+            </p>
+        </section>
+    </main>
+    <main class="row order-table">
+        <section class="inner-row">
+            <section class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Subtotal</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let product of order.orderProducts; let i = index;">
+                            <td>{{ i + 1 }}</td>
+                            <td>{{ product.name }}</td>
+                            <td>€ {{ product.price.toFixed(2) }}</td>
+                            <td>{{ product.quantity }}</td>
+                            <td>€ {{ (product.price * product.quantity).toFixed(2) }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </section>
+    </main>
+</section>
+<ng-template #notFound>
+    <app-not-found [message]="notFoundMessage"></app-not-found>
+</ng-template>

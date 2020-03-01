@@ -17,7 +17,11 @@ export class ProductCardComponent {
   @Input('product')
   product: ProductModel;
 
-  constructor(public authService: AuthService, private store: Store<AppState>, private router: Router) { }
+  constructor(
+    public authService: AuthService,
+    private store: Store<AppState>,
+    private router: Router
+  ) { }
 
   productDetails() {
     // if (this.authService.isAuthenticated()) {

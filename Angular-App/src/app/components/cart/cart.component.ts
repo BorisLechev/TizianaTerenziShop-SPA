@@ -4,7 +4,6 @@ import { Store, select } from '@ngrx/store';
 
 import { ProductInCartModel } from '../shared/models/ProductInTheCart';
 import { AppState } from 'src/app/core/store/app.state';
-import { BaseComponent } from '../base.component';
 import { RemoveFromCart } from 'src/app/core/store/cart/cart.actions';
 import { OrdersService } from 'src/app/core/services/orders/orders.service';
 

@@ -10,6 +10,7 @@ const routes: Routes = [
   { path: 'fragrances', component: ProductsSectionComponent },
   { path: 'cart', component: CartComponent },
   { path: 'user', loadChildren: () => import('./components/products/user/user.module').then(m => m.UserModule) },
+  { path: 'orders', loadChildren: () => import('./components/orders/orders.module').then(m => m.OrdersModule) },
   { path: '**', redirectTo: '/home' }
 ];
 

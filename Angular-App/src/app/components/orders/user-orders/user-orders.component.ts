@@ -1,0 +1,43 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Store, select } from '@ngrx/store';
+import { Subscription } from 'rxjs';
+
+import { AppState } from 'src/app/core/store/app.state';
+import { OrdersService } from 'src/app/core/services/orders/orders.service';
+import { OrderModel } from '../../shared/models/Order';
+
+@Component({
+  selector: 'app-user-orders',
+  templateUrl: './user-orders.component.html',
+  styleUrls: ['./user-orders.component.scss']
+})
+export class UserOrdersComponent implements OnInit, OnDestroy {
+  public notFoundMessage = 'You have not made any orders!';
+  protected noOrders = false;
+  public index = 0;
+  private orders$: Subscription;
+  public orders: OrderModel[];
+
+  constructor(
+    private store: Store<AppState>,
+    private ordersService: OrdersService
+  ) { }
+
+  ngOnInit(): void {
+    this.ordersService.getUserOrders();
+    this.orders$ = this.store
+      .pipe(select(state => state))
+      .subscribe(state => {
+        this.orders = state.orders
+          .userOrders.sort((a: OrderModel, b: OrderModel) => +new Date(b.issuedOn) - +new Date(a.issuedOn));
+      });
+  }
+
+  ngOnDestroy() {
+    this.orders$.unsubscribe();
+  }
+
+  toLocaleString(date) {
+    return new Date(date).toLocaleString();
+  }
+}
