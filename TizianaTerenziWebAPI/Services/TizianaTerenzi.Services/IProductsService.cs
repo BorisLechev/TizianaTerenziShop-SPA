@@ -3,15 +3,15 @@
     using System.Collections.Generic;
     using System.Linq;
     using System.Threading.Tasks;
-    using TizianaTerenzi.Data.Models;
+    using TizianaTerenzi.Services.Models;
 
     public interface IProductsService
     {
-        Task CreateProductAsync(Product product);
+        Task CreateProductAsync(ProductServiceModel product); // Product
 
-        Task CreateProductsRangeAsync(IEnumerable<Product> productServiceModels);
+        Task CreateProductsRangeAsync(IEnumerable<ProductServiceModel> productServiceModels); // Product
 
-        IQueryable<Product> GetAllProducts(string criteria = null);
+        IEnumerable<ProductServiceModel> GetAllProducts(string criteria = null); // Product
 
         bool Any();
 

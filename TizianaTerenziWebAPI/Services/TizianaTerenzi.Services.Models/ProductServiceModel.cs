@@ -1,6 +1,5 @@
 ﻿namespace TizianaTerenzi.Services.Models
 {
-    using System;
     using System.Collections.Generic;
 
     public class ProductServiceModel
@@ -15,7 +14,7 @@
 
         public string Picture { get; set; }
 
-        public List<ProductsNotesServiceModel> Notes { get; set; }
+        public List<NoteServiceModel> Notes { get; set; }
 
         public int ProductTypeId { get; set; }
 
@@ -27,6 +26,6 @@
 
         public List<ReviewServiceModel> Reviews { get; set; }
 
-        public int YearOfManufacture { get; set; } // beshe DateTime
+        public int YearOfManufacture { get; set; }
     }
 }

@@ -1,5 +1,6 @@
 ﻿namespace TizianaTerenzi.Services
 {
+    using AutoMapper;
     using System.Collections.Generic;
     using System.Linq;
     using System.Threading.Tasks;
@@ -9,11 +10,14 @@
 
     public class NotesService : INotesService
     {
+        private readonly IMapper mapper;
+
         private readonly IRepository<Note> notesRepository;
 
-        public NotesService(IRepository<Note> productsTypesRepository)
+        public NotesService(IRepository<Note> productsTypesRepository, IMapper mapper)
         {
             this.notesRepository = productsTypesRepository;
+            this.mapper = mapper;
         }
 
         public bool Any()
@@ -46,9 +50,24 @@
             await this.notesRepository.SaveChangesAsync();
         }
 
-        public IQueryable<Note> GetAllNotes()
+        public NoteServiceModel FindByName(string noteName)
         {
-            return this.notesRepository.All();
+            var note = this.notesRepository
+                .All()
+                .AsEnumerable() // EntityFramework Core >= 3.0.0
+                .Select(note => this.mapper.Map<NoteServiceModel>(note))
+                .SingleOrDefault(note => note.Name == noteName);
+
+            return note;
+        }
+
+        public IEnumerable<NoteServiceModel> GetAllNotes()
+        {
+            return this.notesRepository
+                .All()
+                .Select(note => this.mapper.Map<NoteServiceModel>(note))
+                .AsEnumerable() // Entity Framework >= 3.0.0
+                .OrderBy(note => note.Name);
         }
     }
 }

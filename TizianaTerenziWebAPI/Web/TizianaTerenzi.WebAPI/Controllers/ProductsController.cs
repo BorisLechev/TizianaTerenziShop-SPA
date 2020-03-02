@@ -6,8 +6,8 @@
     using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Http;
     using Microsoft.AspNetCore.Mvc;
-    using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.Services;
+    using TizianaTerenzi.Web.ViewModels.Products;
 
     [Route("api/[controller]/[action]")]
     public class ProductsController : ApiController
@@ -26,10 +26,11 @@
         [AllowAnonymous]
         [ProducesDefaultResponseType]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public ActionResult<IEnumerable<Product>> All()
+        public ActionResult<IEnumerable<ProductViewModel>> All()
         {
             return this.productsService
                 .GetAllProducts()
+                .Select(p => this.mapper.Map<ProductViewModel>(p))
                 .ToList();
         }
     }

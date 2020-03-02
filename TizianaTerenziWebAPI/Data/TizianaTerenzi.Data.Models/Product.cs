@@ -31,6 +31,6 @@
 
         public ICollection<Review> Reviews { get; set; }
 
-        public int YearOfManufacture { get; set; } // beshe DateTime
+        public int YearOfManufacture { get; set; }
     }
 }

@@ -1,19 +1,24 @@
 ﻿namespace TizianaTerenzi.Services
 {
+    using AutoMapper;
     using Microsoft.EntityFrameworkCore;
     using System.Collections.Generic;
     using System.Linq;
     using System.Threading.Tasks;
     using TizianaTerenzi.Data.Common;
     using TizianaTerenzi.Data.Models;
+    using TizianaTerenzi.Services.Models;
 
     public class ProductsService : IProductsService
     {
+        private readonly IMapper mapper;
+
         private readonly IRepository<Product> productsRepository;
 
-        public ProductsService(IRepository<Product> productsRepository)
+        public ProductsService(IRepository<Product> productsRepository, IMapper mapper)
         {
             this.productsRepository = productsRepository;
+            this.mapper = mapper;
         }
 
         public bool Any()
@@ -21,15 +26,20 @@
             return this.productsRepository.All().Any();
         }
 
-        public async Task CreateProductAsync(Product product)
+        public async Task CreateProductAsync(ProductServiceModel productServiceModel)
         {
+            var product = this.mapper.Map<Product>(productServiceModel);
+
             await this.productsRepository.AddAsync(product);
             await this.productsRepository.SaveChangesAsync();
         }
 
-        public async Task CreateProductsRangeAsync(IEnumerable<Product> productsServiceModel)
+        public async Task CreateProductsRangeAsync(IEnumerable<ProductServiceModel> productsServiceModel)
         {
-            await this.productsRepository.AddRangeAsync(productsServiceModel);
+            var products = productsServiceModel
+                .Select(p => this.mapper.Map<Product>(p));
+
+            await this.productsRepository.AddRangeAsync(products);
             await this.productsRepository.SaveChangesAsync();
         }
 
@@ -38,10 +48,17 @@
             return this.productsRepository.All().Any(product => product.Id == productId);
         }
 
-        public IQueryable<Product> GetAllProducts(string criteria = null)
+        public IEnumerable<ProductServiceModel> GetAllProducts(string criteria = null)
         {
             return this.productsRepository
-                .All();
+                .All()
+                .AsNoTracking()
+                .Include(p => p.ProductType)
+                .Include(p => p.ProductGroup)
+                .Include(p => p.Notes)
+                .ThenInclude(pi => pi.Note)
+                .AsEnumerable() // Entity Framework Core >= 3.0.0
+                .Select(p => this.mapper.Map<ProductServiceModel>(p));
         }
     }
 }

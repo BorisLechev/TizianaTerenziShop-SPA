@@ -1,11 +1,14 @@
 ﻿namespace TizianaTerenzi.WebAPI.Helpers
 {
     using AutoMapper;
+    using System.Linq;
     using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.Services.Models;
     using TizianaTerenzi.Web.BindingModels;
     using TizianaTerenzi.Web.ViewModels;
+    using TizianaTerenzi.Web.ViewModels.Notes;
     using TizianaTerenzi.Web.ViewModels.Orders;
+    using TizianaTerenzi.Web.ViewModels.Products;
 
     public class MappingConfiguration : Profile
     {
@@ -16,6 +19,27 @@
             this.CreateMap<Review, ReviewViewModel>()
                 .ForMember(dest => dest.ReviewText, opt => opt.MapFrom(src => src.Text))
                 .ForMember(dest => dest.IssuerUsername, opt => opt.MapFrom(src => src.Issuer.UserName));
+
+            this.CreateMap<Product, ProductServiceModel>()
+                .ForMember(dest => dest.Notes, opt => opt.MapFrom(src => src.Notes.Select(note => note.Note)));
+            this.CreateMap<ProductServiceModel, Product>()
+                .ForMember(dest => dest.Notes, opt => opt.MapFrom(src => src.Notes.Select(n => new ProductsNotes
+                {
+                    NoteId = n.Id
+                })))
+                .ForMember(dest => dest.ProductType, opt => opt.Ignore())
+                .ForMember(dest => dest.ProductGroup, opt => opt.Ignore());
+            this.CreateMap<ProductServiceModel, ProductViewModel>()
+                .ForMember(dest => dest.ProductType, opt => opt.MapFrom(src => src.ProductType.Name))
+                .ForMember(dest => dest.ProductGroup, opt => opt.MapFrom(src => src.ProductGroup.Name))
+                .ForMember(dest => dest.Notes, opt => opt.MapFrom(src => src.Notes.Select(note => note.Name)));
+
+            this.CreateMap<ProductType, ProductTypeServiceModel>();
+            this.CreateMap<ProductGroup, ProductGroupServiceModel>();
+
+            this.CreateMap<Note, NoteServiceModel>();
+            this.CreateMap<NoteServiceModel, NoteViewModel>();
+            this.CreateMap<ProductsNotes, ProductsNotesServiceModel>();
 
             this.CreateMap<OrderProductBindingModel, OrderProductServiceModel>();
             this.CreateMap<OrderProductServiceModel, OrderProductViewModel>();
