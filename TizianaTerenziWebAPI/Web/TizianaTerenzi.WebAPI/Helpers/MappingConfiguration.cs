@@ -8,7 +8,9 @@
     using TizianaTerenzi.Web.ViewModels;
     using TizianaTerenzi.Web.ViewModels.Notes;
     using TizianaTerenzi.Web.ViewModels.Orders;
+    using TizianaTerenzi.Web.ViewModels.ProductGroups;
     using TizianaTerenzi.Web.ViewModels.Products;
+    using TizianaTerenzi.Web.ViewModels.ProductTypes;
 
     public class MappingConfiguration : Profile
     {
@@ -40,6 +42,9 @@
             this.CreateMap<Note, NoteServiceModel>();
             this.CreateMap<NoteServiceModel, NoteViewModel>();
             this.CreateMap<ProductsNotes, ProductsNotesServiceModel>();
+
+            this.CreateMap<ProductGroup, ProductGroupsViewModel>();
+            this.CreateMap<ProductType, ProductTypesViewModel>();
 
             this.CreateMap<OrderProductBindingModel, OrderProductServiceModel>();
             this.CreateMap<OrderProductServiceModel, OrderProductViewModel>();

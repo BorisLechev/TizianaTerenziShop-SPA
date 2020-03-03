@@ -1,18 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using AutoMapper;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using TizianaTerenzi.Services;
-using TizianaTerenzi.Services.Models;
-using TizianaTerenzi.Web.ViewModels.Products;
-using TizianaTerenzi.WebAPI.Areas.Admin.Models.Products.BindingModels;
-using TizianaTerenzi.WebAPI.Controllers;
-
-namespace TizianaTerenzi.WebAPI.Areas.Admin.Controllers
+﻿namespace TizianaTerenzi.WebAPI.Areas.Admin.Controllers
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Threading.Tasks;
+    using AutoMapper;
+    using Microsoft.AspNetCore.Http;
+    using Microsoft.AspNetCore.Mvc;
+    using TizianaTerenzi.Services;
+    using TizianaTerenzi.Services.Models;
+    using TizianaTerenzi.Web.ViewModels.Products;
+    using TizianaTerenzi.WebAPI.Areas.Admin.Models.Products.BindingModels;
+    using TizianaTerenzi.WebAPI.Controllers;
+
     [Route("api/admin/[controller]")]
     [ApiController]
     public class ProductsController : ApiController
@@ -54,7 +54,7 @@ namespace TizianaTerenzi.WebAPI.Areas.Admin.Controllers
                     //    //});
                 }
 
-            var productType = this.productTypesService.FindByNameAsync(productBindingModel.ProductType);
+                var productType = this.productTypesService.FindByNameAsync(productBindingModel.ProductType);
                 var productGroup = this.productGroupsService.FindByNameAsync(productBindingModel.ProductGroup);
 
                 if (productType != null && productGroup != null)

@@ -1,5 +1,6 @@
 ﻿namespace TizianaTerenzi.Services
 {
+    using AutoMapper;
     using System.Collections.Generic;
     using System.Linq;
     using System.Threading.Tasks;
@@ -10,6 +11,8 @@
     public class ProductGroupsService : IProductGroupsService
     {
         private readonly IRepository<ProductGroup> productGroupsRepository;
+
+        private readonly IMapper mapper;
 
         public ProductGroupsService(IRepository<ProductGroup> productGroupsRepository)
         {
@@ -55,7 +58,9 @@
 
         public IQueryable<ProductGroup> GetAllProductGroups()
         {
-            return this.productGroupsRepository.All();
+            return this.productGroupsRepository
+                .All()
+                .OrderBy(productGroup => productGroup.Name);
         }
     }
 }
