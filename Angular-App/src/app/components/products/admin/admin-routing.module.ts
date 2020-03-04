@@ -1,0 +1,21 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+
+import { CreateProductComponent } from './create-product/create-product.component';
+
+const fragranceRoutes: Routes = [
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: 'product/create', component: CreateProductComponent },
+  { path: '**', redirectTo: '/home' }
+];
+
+@NgModule({
+  declarations: [],
+  imports: [
+    RouterModule.forChild(fragranceRoutes),
+  ],
+  exports: [
+    RouterModule
+  ]
+})
+export class AdminRoutingModule { }

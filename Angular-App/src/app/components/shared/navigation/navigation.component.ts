@@ -3,6 +3,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
 import { RegisterComponent } from '../../authentication/register/register.component';
 import { LoginComponent } from '../../authentication/login/login.component';
+import { CreateProductComponent } from '../../products/admin/create-product/create-product.component';
 
 @Component({
   selector: 'app-navigation',
@@ -27,5 +28,9 @@ export class NavigationComponent {
 
   openLoginModal() {
     const modalRef = this.modalService.open(LoginComponent);
+  }
+
+  openCreateProductModal() {
+    const modalRef = this.modalService.open(CreateProductComponent);
   }
 }

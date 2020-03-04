@@ -1,0 +1,108 @@
+<div class="modal-header">
+    <h4 class="modal-title">Create Product</h4>
+    <button type="button" class="close" aria-label="Close" (click)="activeModal.close()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<form [formGroup]="createProductForm" (ngSubmit)="createProduct()">
+    <div class="modal-body">
+        <div class="container">
+            <section class="form-group input-group">
+                <section class="input-group-prepend">
+                    <span class="input-group-text"><img src="../../../../../assets/icons/spray-can-black.svg"></span>
+                </section>
+                <input class="form-control" placeholder="Name" formControlName="name">
+            </section>
+            <section class="alert alert-danger" *ngIf="f.name.touched && f.name.errors?.required">
+                This field is required
+            </section>
+            <section class="alert alert-danger" *ngIf="f.name.errors?.pattern">
+                Name must start with capital letter and to be between 3 and 25 characters in length
+            </section>
+            <section class="form-group input-group">
+                <section class="input-group-prepend">
+                    <span class="input-group-text"><img src="../../../../../assets/icons/tag-solid.svg"></span>
+                </section>
+                <select class="form-control" formControlName="productType">
+                    <option value="" disabled selected>Select one of the product types below</option>
+                    <option value="{{ productType.name }}" *ngFor="let productType of productTypes">{{ productType.name }}</option>
+                </select>
+            </section>
+            <section class="alert alert-danger" *ngIf="f.productType.touched && f.productType.errors?.required">
+                This field is required
+            </section>
+            <section class="form-group input-group">
+                <section class="input-group-prepend">
+                    <span class="input-group-text"><img src="../../../../../assets/icons/tag-solid.svg"></span>
+                </section>
+                <select class="form-control" formControlName="productGroup">
+                    <option value="" disabled selected>Select one of the product groups below</option>
+                    <option value="{{ productGroup.name }}" *ngFor="let productGroup of productGroups">{{ productGroup.name }}</option>
+                </select>
+            </section>
+            <section class="form-group input-group">
+                <section class="input-group-prepend">
+                    <span class="input-group-text"><img src="../../../../../assets/icons/leaf-solid.svg"></span>
+                </section>
+                <select class="form-control" formControlName="notes" multiple>
+                    <option value="" disabled selected>Select more than one note</option>
+                    <option value="{{ note.name }}" *ngFor="let note of notes">{{ note.name }}</option>
+                </select>
+            </section>
+            <section class="alert alert-danger" *ngIf="f.notes.touched && f.notes.errors?.required">
+                This field is required
+            </section>
+            <section class="form-group input-group">
+                <section class="input-group-prepend">
+                    <span class="input-group-text"><img src="../../../../../assets/icons/info-circle-solid.svg"></span>
+                </section>
+                <input class="form-control" placeholder="Description" formControlName="description">
+            </section>
+            <section class="alert alert-danger" *ngIf="f.description.touched && f.description.errors?.required">
+                This field is required
+            </section>
+            <section class="alert alert-danger" *ngIf="f.description.errors?.minlength">
+                Must be at least 20 characters
+            </section>
+            <section class="alert alert-danger" *ngIf="f.description.errors?.maxlength">
+                Must be less than 1000 characters
+            </section>
+            <section class="form-group input-group">
+                <section class="input-group-prepend">
+                    <span class="input-group-text"><img src="../../../../../assets/icons/euro-sign-solid.svg"></span>
+                </section>
+                <input type="number" class="form-control" placeholder="Price" formControlName="price">
+            </section>
+            <section class="alert alert-danger" *ngIf="f.price.touched && f.price.errors?.required">
+                This field is required
+            </section>
+            <section class="alert alert-danger" *ngIf="f.price.errors?.min">
+                Must be at least €10
+            </section>
+            <section class="alert alert-danger" *ngIf="f.price.errors?.max">
+                Must be less than €2M
+            </section>
+            <section class="form-group input-group">
+                <section class="input-group-prepend">
+                    <span class="input-group-text"><img src="../../../../../assets/icons/link-solid.svg"></span>
+                </section>
+                <input class="form-control" placeholder="Image Url" formControlName="picture">
+            </section>
+            <section class="alert alert-danger" *ngIf="f.picture.touched && f.picture.errors?.required">
+                This field is required
+            </section>
+            <section class="form-group input-group">
+                <section class="input-group-prepend">
+                    <span class="input-group-text"><img src="../../../../../assets/icons/link-solid.svg"></span>
+                </section>
+                <input class="form-control" placeholder="Year of manufacture" formControlName="yearOfManufacture">
+            </section>
+            <section class="alert alert-danger" *ngIf="f.yearOfManufacture.touched && f.yearOfManufacture.errors?.required">
+                This field is required
+            </section>
+        </div>
+    </div>
+    <section class="modal-footer">
+        <button [disabled]="invalid" type="submit" class="btn btn-primary btn-block">Create</button>
+    </section>
+</form>

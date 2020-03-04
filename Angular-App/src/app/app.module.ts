@@ -20,6 +20,7 @@ import { appReducers } from './core/store/app.reducers';
 import { environment } from '../environments/environment';
 import { AppState } from './core/store/app.state';
 import { SharedModule } from './components/shared/shared.module';
+import { AdminModule } from './components/products/admin/admin.module';
 
 export function logger(reducer: ActionReducer<AppState>): any {
   return storeLogger()(reducer);
@@ -44,6 +45,7 @@ export const metaReducers = environment.production ? [] : [logger];
     NgbModule,
     AuthenticateModule,
     SharedModule,
+    AdminModule,
     StoreModule.forRoot(appReducers, {metaReducers})
   ],
   providers: [
