@@ -27,13 +27,16 @@
 
         private readonly INotesService notesService;
 
-        public ProductsController(IMapper mapper, IProductsService productsService, IProductGroupsService productGroupsService, IProductTypesService productTypesService, INotesService notesService)
+        private readonly ICloudinaryService cloudinaryService;
+
+        public ProductsController(IMapper mapper, IProductsService productsService, IProductGroupsService productGroupsService, IProductTypesService productTypesService, INotesService notesService, ICloudinaryService cloudinaryService)
         {
             this.mapper = mapper;
             this.productsService = productsService;
             this.productTypesService = productTypesService;
             this.productGroupsService = productGroupsService;
             this.notesService = notesService;
+            this.cloudinaryService = cloudinaryService;
         }
 
         [HttpPost]
@@ -79,12 +82,15 @@
                         }
                     }
 
+                    string pictureUrl = await this.cloudinaryService.UploadPictureAsync(productBindingModel.Picture,
+                        productBindingModel.Name);
+
                     var productServiceModel = new ProductServiceModel
                     {
                         Name = productBindingModel.Name,
                         Description = productBindingModel.Description,
                         Price = productBindingModel.Price,
-                        Picture = productBindingModel.Picture,
+                        Picture = pictureUrl,
                         ProductTypeId = productType.Id,
                         ProductGroupId = productGroup.Id,
                         Notes = notes

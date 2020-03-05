@@ -1,5 +1,6 @@
 ﻿namespace TizianaTerenzi.WebAPI.Areas.Admin.Models.Products.BindingModels
 {
+    using Microsoft.AspNetCore.Http;
     using System;
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
@@ -35,7 +36,7 @@
 
         [Required(ErrorMessage = "Picture URL is required.")]
         //[RegularExpression(pictureRegexPattern, ErrorMessage = pictureErrorMessage)]
-        public string Picture { get; set; }
+        public IFormFile Picture { get; set; }
 
         public IEnumerable<string> Notes { get; set; }
 

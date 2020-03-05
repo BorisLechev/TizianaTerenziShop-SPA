@@ -20,6 +20,7 @@ namespace TizianaTerenzi.WebAPI
     using TizianaTerenzi.WebAPI.Helpers.Logging;
     using AutoMapper;
     using TizianaTerenzi.Services;
+    using CloudinaryDotNet;
 
     public class Startup
     {
@@ -39,6 +40,16 @@ namespace TizianaTerenzi.WebAPI
                 options.UseSqlServer(
                     this.Configuration.GetConnectionString("DefaultConnection"));
             });
+
+            // Cloudinary documentation
+            Account account = new Account(
+                this.Configuration["Cloudinary:CloudName"],
+                this.Configuration["Cloudinary:ApiKey"],
+                this.Configuration["Cloudinary:ApiSecret"]);
+
+            Cloudinary cloudinary = new Cloudinary(account);
+
+            services.AddSingleton(cloudinary);
 
             services.AddAutoMapper(typeof(Startup));
             services.AddControllersWithViews();
@@ -107,6 +118,7 @@ namespace TizianaTerenzi.WebAPI
             services.AddScoped<IReviewsService, ReviewsService>();
             services.AddScoped<IOrdersService, OrdersService>();
             services.AddScoped<IOrderStatusesService, OrderStatusesService>();
+            services.AddScoped<ICloudinaryService, CloudinaryService>();
 
             services.AddControllers()
                 .AddNewtonsoftJson();
