@@ -4,7 +4,7 @@ export interface CreateProductModel {
     price: number;
     productType: string;
     productGroup: string;
-    picture: string;
+    picture: File;
     notes: string[];
     yearOfManufacture: number;
 }

@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Subscription } from 'rxjs';
 import { Store, select } from '@ngrx/store';
+import { FileUploader } from 'ng2-file-upload';
 
 import { FragranceGroupsService } from 'src/app/core/services/fragranceGroups/fragrance-groups.service';
 import { AppState } from 'src/app/core/store/app.state';
@@ -25,10 +26,10 @@ export class CreateProductComponent implements OnInit, OnDestroy {
   public productTypes: ProductTypesModel[];
   public notes: NoteModel[];
   private createProduct$: Subscription;
-  // private fragranceGroups$: Subscription;
   private productGroups$: Subscription;
   private productTypes$: Subscription;
   private notes$: Subscription;
+  selectedFile: File = null;
   
   constructor(
     private fb: FormBuilder,
@@ -68,18 +69,10 @@ export class CreateProductComponent implements OnInit, OnDestroy {
       // какво има в полето и валидатори required, че е зад. полето във втори масив, защото иначе 3-я аргумент е асинхронен валидатор
       name: ['', [Validators.required, Validators.pattern(/^[A-Z][\s\S]{2,25}$/)]], // отива в formControlName на input fullName
       productType: ['', Validators.required],
-      // fragranceGroup: ['', Validators.required],
       productGroup: ['', Validators.required],
-      // baseNotes: ['', [Validators.required, Validators.pattern(/(?:,\s+)|(['""].+['""])(?:,\s+)/)]],
-      // middleNotes: ['', [Validators.required, Validators.pattern(/(?:,\s+)|(['""].+['""])(?:,\s+)/)]],
-      // topNotes: ['', [Validators.required, Validators.pattern(/(?:,\s+)|(['""].+['""])(?:,\s+)/)]],
       notes: ['', Validators.required],
-      // sex: ['', Validators.required],
-      // fragranceCategory: ['', Validators.required],
       description: ['', [Validators.required, Validators.minLength(20), Validators.maxLength(1000)]],
-      // bottleSize: ['', [Validators.required, Validators.min(2), Validators.max(200)]],
       price: ['', [Validators.required, Validators.min(10), Validators.max(2000000)]],
-      // imageUrl: ['', [Validators.required, Validators.pattern(/(https:)([/|.|\w|\s|-])*\.(?:jpg|png)/)]],
       picture: ['', Validators.required],
       yearOfManufacture: ['', Validators.required]
     });
@@ -93,6 +86,11 @@ export class CreateProductComponent implements OnInit, OnDestroy {
     const product: CreateProductModel = Object.assign({}, this.createProductForm.value);
 
     this.productsService.createProduct(product);
+  }
+
+  onFileChanged(event: any) {
+    this.createProductForm.picture = event.target.files[0];
+    console.log(this.createProductForm.picture);
   }
 
   get f() {
