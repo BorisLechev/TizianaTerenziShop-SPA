@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { ProductModel } from 'src/app/components/shared/models/Product';
 import { Router } from '@angular/router';
 
-import { AuthService } from 'src/app/core/services/auth/auth.service';
+import { AuthenticationService } from 'src/app/core/services/auth/auth.service';
 import { CartProductModel } from 'src/app/components/shared/models/CartProduct';
 import { Store } from '@ngrx/store';
 import { AppState } from 'src/app/core/store/app.state';
@@ -18,7 +18,7 @@ export class ProductCardComponent {
   product: ProductModel;
 
   constructor(
-    public authService: AuthService,
+    public authService: AuthenticationService,
     private store: Store<AppState>,
     private router: Router
   ) { }

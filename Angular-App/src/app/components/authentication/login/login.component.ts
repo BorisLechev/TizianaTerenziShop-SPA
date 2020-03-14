@@ -1,11 +1,13 @@
+import { AuthService, FacebookLoginProvider } from 'angularx-social-login';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { FormBuilder, Validators } from '@angular/forms';
-import { AuthService } from 'src/app/core/services/auth/auth.service';
+import { AuthenticationService } from 'src/app/core/services/auth/auth.service';
 import { Router } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 import { faCoffee } from '@fortawesome/free-solid-svg-icons';
+import { FacebookLoginModel } from '../../shared/models/FacebookLoginModel';
 
 @Component({
   selector: 'app-login',
@@ -19,7 +21,8 @@ export class LoginComponent implements OnInit, OnDestroy {
 
   constructor(
     private fb: FormBuilder,
-    private authService: AuthService,
+    private authService: AuthenticationService,
+    private facebookAuthService: AuthService,
     private router: Router,
     public activeModal: NgbActiveModal) {}
 
@@ -34,8 +37,21 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.signIn$ = this.authService
       .signIn(this.signInForm.value)
       .subscribe((data) => {
+        this.activeModal.close();
         localStorage.setItem('token', data['token']);
         this.router.navigate(['/home']);
+      });
+  }
+
+  signInWithFacebook() {
+    this.facebookAuthService
+      .signIn(FacebookLoginProvider.PROVIDER_ID)
+      .then(user => {
+        const facebookLoginModel = new FacebookLoginModel(user.authToken)
+        this.signIn$ = this.authService.facebookSignIn(facebookLoginModel)
+          .subscribe(() => {
+            this.activeModal.close();
+          });
       });
   }
 

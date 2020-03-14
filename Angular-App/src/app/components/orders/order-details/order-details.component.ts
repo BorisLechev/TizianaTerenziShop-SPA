@@ -3,7 +3,7 @@ import { Store, select } from '@ngrx/store';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 
-import { AuthService } from 'src/app/core/services/auth/auth.service';
+import { AuthenticationService } from 'src/app/core/services/auth/auth.service';
 import { AppState } from 'src/app/core/store/app.state';
 import { OrderModel } from '../../shared/models/Order';
 
@@ -19,7 +19,7 @@ export class OrderDetailsComponent implements OnInit, OnDestroy {
   public order: OrderModel;
 
   constructor(
-    protected authService: AuthService,
+    protected authService: AuthenticationService,
     private store: Store<AppState>,
     private route: ActivatedRoute
   ) { }

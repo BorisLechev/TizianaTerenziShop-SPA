@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { FormBuilder, Validators } from '@angular/forms';
-import { AuthService } from 'src/app/core/services/auth/auth.service';
+import { AuthenticationService } from 'src/app/core/services/auth/auth.service';
 import { Router } from '@angular/router';
 
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
@@ -20,7 +20,7 @@ export class RegisterComponent implements OnInit, OnDestroy {
 
   constructor(
     private fb: FormBuilder,
-    private authService: AuthService,
+    private authService: AuthenticationService,
     private router: Router,
     public activeModal: NgbActiveModal) {}
 
@@ -37,8 +37,8 @@ export class RegisterComponent implements OnInit, OnDestroy {
     this.signUp$ = this.authService
       .signUp(this.signUpForm.value)
       .subscribe((data) => {
+        this.activeModal.close();
         localStorage.setItem('token', data['token']);
-        // this.activeModal.close();
         this.router.navigate(['/home']);
       });
   }

@@ -9,11 +9,12 @@ import { RegisterComponent } from 'src/app/components/authentication/register/re
 import { AppState } from '../../store/app.state';
 import { Authenticate } from '../../store/authentication/authentication.actions';
 import AuthenticationDataModel from 'src/app/components/shared/models/AuthenticationDataModel';
+import { FacebookLoginModel } from 'src/app/components/shared/models/FacebookLoginModel';
 
 @Injectable({
   providedIn: 'root'
 })
-export class AuthService {
+export class AuthenticationService {
   private readonly baseUrl = 'https://localhost:44301/api/account/';
   private username: string;
   private isUserAdmin: boolean;
@@ -66,6 +67,10 @@ export class AuthService {
 
   signIn(creadidentials: LoginComponent) {
     return this.http.post(this.baseUrl + 'login', creadidentials); // хедърите се закачат в token.interceptor
+  }
+
+  facebookSignIn(body: FacebookLoginModel) {
+    return this.http.post(this.baseUrl + 'login/external/facebook', body);
   }
 
   // isAuthenticated() {
