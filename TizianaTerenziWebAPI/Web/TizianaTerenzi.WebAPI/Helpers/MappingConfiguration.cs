@@ -6,6 +6,7 @@
     using TizianaTerenzi.Services.Models;
     using TizianaTerenzi.Web.BindingModels;
     using TizianaTerenzi.Web.ViewModels;
+    using TizianaTerenzi.Web.ViewModels.Account.FacebookModels;
     using TizianaTerenzi.Web.ViewModels.Notes;
     using TizianaTerenzi.Web.ViewModels.Orders;
     using TizianaTerenzi.Web.ViewModels.ProductGroups;
@@ -17,6 +18,7 @@
         public MappingConfiguration()
         {
             this.CreateMap<RegisterBindingModel, ApplicationUser>();
+            this.CreateMap<FacebookUserData, ApplicationUser>();
 
             this.CreateMap<Review, ReviewViewModel>()
                 .ForMember(dest => dest.ReviewText, opt => opt.MapFrom(src => src.Text))

@@ -57,11 +57,15 @@ namespace TizianaTerenzi.WebAPI
             var jwtSettingsSection = Configuration.GetSection("JwtSettings");
             services.Configure<JwtSettings>(jwtSettingsSection);
 
+            var facebookSettingsSection = Configuration.GetSection("FacebookSettings");
+            services.Configure<FacebookSettings>(facebookSettingsSection);
+
             // configure jwt authentication
             var jwtSettings = jwtSettingsSection.Get<JwtSettings>();
             var key = Encoding.ASCII.GetBytes(jwtSettings.Secret);
 
-            services.AddAuthentication(options =>
+            services
+            .AddAuthentication(options =>
             {
                 options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
                 options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;

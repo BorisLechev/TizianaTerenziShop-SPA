@@ -3,6 +3,7 @@
     using System;
     using System.IdentityModel.Tokens.Jwt;
     using System.Linq;
+    using System.Net.Http;
     using System.Security.Claims;
     using System.Text;
     using System.Threading.Tasks;
@@ -14,33 +15,42 @@
     using Microsoft.EntityFrameworkCore;
     using Microsoft.Extensions.Options;
     using Microsoft.IdentityModel.Tokens;
+    using Newtonsoft.Json;
     using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.Web.BindingModels;
     using TizianaTerenzi.Web.ViewModels;
+    using TizianaTerenzi.Web.ViewModels.Account.FacebookModels;
     using TizianaTerenzi.WebAPI.Helpers;
 
     [AllowAnonymous]
     [Route("api/[controller]/[action]")]
     public class AccountController : ApiController
     {
-        private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly SignInManager<ApplicationUser> signInManager;
 
-        private readonly UserManager<ApplicationUser> _userManager;
+        private readonly UserManager<ApplicationUser> userManager;
 
-        private readonly JwtSettings _jwtSettings;
+        private readonly FacebookSettings facebookSettings;
 
-        private readonly IMapper _mapper;
+        private readonly JwtSettings jwtSettings;
+
+        private readonly IMapper mapper;
+
+        private readonly HttpClient httpClient;
 
         public AccountController(
             SignInManager<ApplicationUser> signInManager,
             UserManager<ApplicationUser> userManager,
+            IOptions<FacebookSettings> facebookSettings,
             IOptions<JwtSettings> jwtSettings,
             IMapper mapper)
         {
-            this._signInManager = signInManager;
-            this._userManager = userManager;
-            this._jwtSettings = jwtSettings.Value;
-            this._mapper = mapper;
+            this.signInManager = signInManager;
+            this.userManager = userManager;
+            this.facebookSettings = facebookSettings.Value;
+            this.jwtSettings = jwtSettings.Value;
+            this.mapper = mapper;
+            this.httpClient = new HttpClient();
         }
 
         [HttpPost]
@@ -49,9 +59,9 @@
         [ProducesDefaultResponseType]
         public async Task<object> Register([FromBody] RegisterBindingModel registerBindingModel)
         {
-            var user = this._mapper.Map<ApplicationUser>(registerBindingModel);
+            var user = this.mapper.Map<ApplicationUser>(registerBindingModel);
 
-            if (this._userManager.Users.Any(user => user.Email == registerBindingModel.Email))
+            if (this.userManager.Users.Any(user => user.Email == registerBindingModel.Email))
             {
                 //return BadRequest(new BadRequestViewModel
                 //{
@@ -59,7 +69,7 @@
                 //});
             }
 
-            if (this._userManager.Users.Any(user => user.UserName == registerBindingModel.Username))
+            if (this.userManager.Users.Any(user => user.UserName == registerBindingModel.Username))
             {
                 //return BadRequest(new BadRequestViewModel
                 //{
@@ -67,11 +77,11 @@
                 //});
             }
 
-            var result = await this._userManager.CreateAsync(user, registerBindingModel.Password);
+            var result = await this.userManager.CreateAsync(user, registerBindingModel.Password);
 
             if (result.Succeeded)
             {
-                await this._signInManager.SignInAsync(user, false);
+                await this.signInManager.SignInAsync(user, false);
 
                 return new AuthenticationViewModel
                 {
@@ -93,7 +103,7 @@
         [ProducesDefaultResponseType]
         public async Task<object> Login([FromBody] LoginBindingModel loginBindingModel)
         {
-            var userFromDb = await _userManager.Users
+            var userFromDb = await userManager.Users
                 .SingleOrDefaultAsync(user => user.Email == loginBindingModel.Email);
 
             if (userFromDb == null)
@@ -101,7 +111,7 @@
                 return this.BadRequest("Incorrect email or password.");
             }
 
-            var result = await this._signInManager.PasswordSignInAsync(userFromDb.UserName, loginBindingModel.Password, false, false);
+            var result = await this.signInManager.PasswordSignInAsync(userFromDb.UserName, loginBindingModel.Password, false, false);
 
             if (result.Succeeded)
             {
@@ -119,10 +129,73 @@
             return "greshka";
         }
 
+        [Route("/api/account/login/external/facebook")]
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesDefaultResponseType]
+        public async Task<object> FacebookLogin([FromBody] FacebookLoginBindingModel model)
+        {
+            var appAccessTokenResponse = await this.httpClient.GetStringAsync($"https://graph.facebook.com/oauth/access_token?client_id={this.facebookSettings.AppId}&client_secret={this.facebookSettings.AppSecret}&grant_type=client_credentials");
+
+            var appAccessToken = JsonConvert.DeserializeObject<FacebookAppAccessToken>(appAccessTokenResponse);
+
+            var userAccessTokenValidationResponse = await this.httpClient.GetStringAsync($"https://graph.facebook.com/debug_token?input_token={model.AccessToken}&access_token={appAccessToken.AccessToken}");
+            var userAccessTokenValidation = JsonConvert.DeserializeObject<FacebookUserAccessTokenValidation>(userAccessTokenValidationResponse);
+
+            if (!userAccessTokenValidation.Data.IsValid)
+            {
+                throw new Exception("Invalid Facebook Token.");
+            }
+
+            var userInfoResponse = await this.httpClient.GetStringAsync($"https://graph.facebook.com/me?fields=id,email,first_name,last_name,name,gender,locale,birthday,picture&access_token={model.AccessToken}");
+            var userInfo = JsonConvert.DeserializeObject<FacebookUserData>(userInfoResponse);
+
+            userInfo.Username = $"{userInfo.FirstName}{userInfo.LastName}";
+
+            if (userInfo.Email is null)
+            {
+                var userFullName = $"{userInfo.FirstName.ToLower()}{userInfo.LastName.ToLower()}";
+                userInfo.Email = $"{userFullName}@facebook.com";
+
+                if (!userManager.Users.Any(u => u.UserName == userFullName))
+                {
+                    userInfo.Username = userFullName;
+                }
+                else
+                {
+                    userInfo.Username = userInfo.Email;
+                }
+            }
+
+            var user = await this.userManager.FindByEmailAsync(userInfo.Email);
+
+            if (user is null)
+            {
+                user = this.mapper.Map<ApplicationUser>(userInfo);
+
+                var result = await userManager.CreateAsync(user);
+                if (!result.Succeeded)
+                {
+                    //return BadRequest(new BadRequestViewModel
+                    //{
+                    //    Message = "Something went wrong."
+                    //});
+                    return "greshka";
+                }
+            }
+
+            return new AuthenticationViewModel
+            {
+                Message = "You have successfully logged in.",
+                Token = GenerateJwtToken(user.Email, user)
+            };
+        }
+
         private string GenerateJwtToken(string email, ApplicationUser user)
         {
             var tokenHandler = new JwtSecurityTokenHandler();
-            var key = Encoding.ASCII.GetBytes(this._jwtSettings.Secret);
+            var key = Encoding.ASCII.GetBytes(this.jwtSettings.Secret);
 
             var tokenDescriptor = new SecurityTokenDescriptor
             {
@@ -131,7 +204,7 @@
                     new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
                     new Claim(ClaimTypes.Name, user.UserName),
                     new Claim(ClaimTypes.Role,
-                            this._userManager.IsInRoleAsync(user, "Administrator")
+                            this.userManager.IsInRoleAsync(user, "Administrator")
                                 .GetAwaiter()
                                 .GetResult() ? "Administrator" : "User")
                 }),
