@@ -1,4 +1,4 @@
-import { AuthService, FacebookLoginProvider } from 'angularx-social-login';
+import { AuthService, FacebookLoginProvider, GoogleLoginProvider } from 'angularx-social-login';
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { FormBuilder, Validators } from '@angular/forms';
@@ -8,6 +8,7 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 
 import { faCoffee } from '@fortawesome/free-solid-svg-icons';
 import { FacebookLoginModel } from '../../shared/models/FacebookLoginModel';
+import { GoogleLoginModel } from '../../shared/models/GoogleLoginModel';
 
 @Component({
   selector: 'app-login',
@@ -18,11 +19,12 @@ export class LoginComponent implements OnInit, OnDestroy {
   signInForm;
   faCoffee = faCoffee;
   private signIn$: Subscription;
+  private googleUserData: any[] = [];
 
   constructor(
     private fb: FormBuilder,
     private authService: AuthenticationService,
-    private facebookAuthService: AuthService,
+    private externalAuthService: AuthService,
     private router: Router,
     public activeModal: NgbActiveModal) {}
 
@@ -43,16 +45,39 @@ export class LoginComponent implements OnInit, OnDestroy {
       });
   }
 
-  signInWithFacebook() {
-    this.facebookAuthService
+  signInWithFacebook(): void {
+    this.externalAuthService
       .signIn(FacebookLoginProvider.PROVIDER_ID)
       .then(user => {
-        const facebookLoginModel = new FacebookLoginModel(user.authToken)
+        const facebookLoginModel = new FacebookLoginModel(user.authToken);
+
         this.signIn$ = this.authService.facebookSignIn(facebookLoginModel)
           .subscribe(() => {
             this.activeModal.close();
           });
       });
+  }
+
+  signInWithGoogle(): void {
+    this.externalAuthService
+    .signIn(GoogleLoginProvider.PROVIDER_ID)
+    .then(user => {
+      // const googleLoginModel = new GoogleLoginModel(user.authToken);
+      this.googleUserData.push({
+        UserId: user.id,
+        Provider: user.provider,
+        FirstName: user.firstName,
+        LastName: user.lastName,
+        EmailAddress: user.email,
+        PictureUrl: user.photoUrl
+      });
+
+      this.signIn$ = this.authService.googleSignIn(this.googleUserData)
+      .subscribe(() => {
+        this.googleUserData = [];
+        this.activeModal.close();
+      });
+    });
   }
 
   get f() {

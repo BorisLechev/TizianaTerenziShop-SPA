@@ -10,6 +10,7 @@ import { AppState } from '../../store/app.state';
 import { Authenticate } from '../../store/authentication/authentication.actions';
 import AuthenticationDataModel from 'src/app/components/shared/models/AuthenticationDataModel';
 import { FacebookLoginModel } from 'src/app/components/shared/models/FacebookLoginModel';
+import { GoogleLoginModel } from 'src/app/components/shared/models/GoogleLoginModel';
 
 @Injectable({
   providedIn: 'root'
@@ -71,6 +72,10 @@ export class AuthenticationService {
 
   facebookSignIn(body: FacebookLoginModel) {
     return this.http.post(this.baseUrl + 'login/external/facebook', body);
+  }
+
+  googleSignIn(body: any) {
+    return this.http.post(this.baseUrl + 'login/external/google', body[0]);
   }
 
   // isAuthenticated() {

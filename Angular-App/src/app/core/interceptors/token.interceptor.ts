@@ -26,6 +26,7 @@ export class TokenInterceptor implements HttpInterceptor {
     if (req.url.endsWith('/api/account/login')
          || req.url.endsWith('/api/account/register')
          || req.url.endsWith('/api/account/login/external/facebook')
+         || req.url.endsWith('/api/account/login/external/google')
          || req.url.endsWith('/products/all')
          || (req.method === 'GET')) {
       req = req.clone({
@@ -48,7 +49,8 @@ export class TokenInterceptor implements HttpInterceptor {
         if (res instanceof HttpResponse
           && (req.url.endsWith('/api/account/login')
           || req.url.endsWith('/api/account/register')
-          || req.url.endsWith('/api/account/login/external/facebook'))) {
+          || req.url.endsWith('/api/account/login/external/facebook')
+          || req.url.endsWith('/api/account/login/external/google'))) {
 
           this.saveToken(res.body);
         }
