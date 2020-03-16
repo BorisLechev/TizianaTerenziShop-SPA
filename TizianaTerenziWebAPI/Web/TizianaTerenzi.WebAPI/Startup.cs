@@ -60,6 +60,9 @@ namespace TizianaTerenzi.WebAPI
             var facebookSettingsSection = Configuration.GetSection("FacebookSettings");
             services.Configure<FacebookSettings>(facebookSettingsSection);
 
+            var googleSettingsSection = Configuration.GetSection("Google");
+            services.Configure<GoogleSettings>(googleSettingsSection);
+
             // configure jwt authentication
             var jwtSettings = jwtSettingsSection.Get<JwtSettings>();
             var key = Encoding.ASCII.GetBytes(jwtSettings.Secret);

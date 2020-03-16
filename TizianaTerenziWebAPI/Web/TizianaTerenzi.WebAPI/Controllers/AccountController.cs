@@ -6,6 +6,7 @@
     using System.Net.Http;
     using System.Security.Claims;
     using System.Text;
+    using System.Text.RegularExpressions;
     using System.Threading.Tasks;
     using AutoMapper;
     using Microsoft.AspNetCore.Authorization;
@@ -151,7 +152,9 @@
             var userInfoResponse = await this.httpClient.GetStringAsync($"https://graph.facebook.com/me?fields=id,email,first_name,last_name,name,gender,locale,birthday,picture&access_token={model.AccessToken}");
             var userInfo = JsonConvert.DeserializeObject<FacebookUserData>(userInfoResponse);
 
-            userInfo.Username = $"{userInfo.FirstName}{userInfo.LastName}";
+            Random random = new Random();
+
+            userInfo.Username = Regex.Match(userInfo.Email, @"(.*)@").Groups[1].Value + $"_{random.Next(0, 1000)}";
 
             if (userInfo.Email is null)
             {
@@ -175,6 +178,7 @@
                 user = this.mapper.Map<ApplicationUser>(userInfo);
 
                 var result = await userManager.CreateAsync(user);
+
                 if (!result.Succeeded)
                 {
                     //return BadRequest(new BadRequestViewModel
@@ -190,6 +194,49 @@
                 Message = "You have successfully logged in.",
                 Token = GenerateJwtToken(user.Email, user)
             };
+        }
+
+        [Route("/api/account/login/external/google")]
+        [HttpPost]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesDefaultResponseType]
+        public async Task<object> GoogleLogin([FromBody] GoogleLoginBindingModel model)
+        {
+            var userByEmail = await this.userManager.FindByEmailAsync(model.EmailAddress);
+
+            if (userByEmail == null)
+            {
+                Random random = new Random();
+
+                var user = new ApplicationUser
+                {
+                    Id = model.UserId,
+                    FirstName = model.FirstName,
+                    LastName = model.LastName,
+                    Email = model.EmailAddress,
+                    UserName = Regex.Match(model.EmailAddress, @"(.*)@").Groups[1].Value + $"_{random.Next(0, 1000)}"
+                };
+
+                var result = await this.userManager.CreateAsync(user);
+
+                if (!result.Succeeded)
+                {
+                    //return BadRequest(new BadRequestViewModel
+                    //{
+                    //    Message = "Something went wrong."
+                    //});
+                    return "Duplicated Username!";
+                }
+
+                return new AuthenticationViewModel
+                {
+                    Message = "You have successfully logged in.",
+                    Token = GenerateJwtToken(user.Email, user)
+                };
+            }
+
+            return "This email is already registered.";
         }
 
         private string GenerateJwtToken(string email, ApplicationUser user)
