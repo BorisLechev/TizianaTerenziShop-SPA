@@ -35,7 +35,7 @@ export class ProductCardComponent {
       this.product.name,
       1,
       this.product.price
-      );
+    );
       
     this.store.dispatch(new AddToCart(productToAdd));
     this.router.navigate(['/cart']);

@@ -29,9 +29,7 @@
                                             </article>
                                             <article class="cart-item-heading">
                                                 <section class="cart-item-title">
-                                                    <a>
-                                                        {{ pr.name }}
-                                                    </a>
+                                                    <a>{{ pr.name }}</a>
                                                 </section>
                                             </article>
                                         </section>
@@ -39,7 +37,7 @@
                                     <td data-title="quantity">
                                         <span class="product-quantity-inner-container">
                                             <input type="number" class="quantity" value="{{ pr.quantity }}">
-                                            <span class="increase-btn"(click)="increaseQuantity(pr)"></span>
+                                            <span class="increase-btn" (click)="increaseQuantity(pr)"></span>
                                             <span class="decrease-btn" (click)="decreaseQuantity(pr)"></span>
                                         </span>
                                     </td>

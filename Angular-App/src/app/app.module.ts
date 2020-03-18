@@ -7,7 +7,6 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { StoreModule, ActionReducer } from '@ngrx/store';
 import { storeLogger } from 'ngrx-store-logger';
-import { FileUploadModule } from 'ng2-file-upload';
 
 import { AppComponent } from './app.component';
 import { HomeComponent } from './components/home/home.component';
@@ -23,6 +22,7 @@ import { AppState } from './core/store/app.state';
 import { SharedModule } from './components/shared/shared.module';
 import { AdminModule } from './components/products/admin/admin.module';
 import { FormsModule } from '@angular/forms';
+import { PaymentComponent } from './components/payment/payment.component';
 
 export function logger(reducer: ActionReducer<AppState>): any {
   return storeLogger()(reducer);
@@ -37,6 +37,7 @@ export const metaReducers = environment.production ? [] : [logger];
     ProductsSectionComponent,
     ProductCardComponent,
     CartComponent,
+    PaymentComponent,
   ],
   imports: [
     BrowserModule,
@@ -49,7 +50,6 @@ export const metaReducers = environment.production ? [] : [logger];
     SharedModule,
     AdminModule,
     FormsModule,
-    FileUploadModule,
     StoreModule.forRoot(appReducers, {metaReducers})
   ],
   providers: [

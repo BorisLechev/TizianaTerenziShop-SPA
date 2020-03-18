@@ -4,7 +4,6 @@ import { Router } from '@angular/router';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Subscription } from 'rxjs';
 import { Store, select } from '@ngrx/store';
-import { FileUploader } from 'ng2-file-upload';
 
 import { FragranceGroupsService } from 'src/app/core/services/fragranceGroups/fragrance-groups.service';
 import { AppState } from 'src/app/core/store/app.state';
@@ -29,7 +28,6 @@ export class CreateProductComponent implements OnInit, OnDestroy {
   private productGroups$: Subscription;
   private productTypes$: Subscription;
   private notes$: Subscription;
-  selectedFile: File = null;
   
   constructor(
     private fb: FormBuilder,
@@ -82,15 +80,9 @@ export class CreateProductComponent implements OnInit, OnDestroy {
     if (this.createProductForm.invalid) {
       return;
     }
-
     const product: CreateProductModel = Object.assign({}, this.createProductForm.value);
 
-    this.productsService.createProduct(product);
-  }
-
-  onFileChanged(event: any) {
-    this.createProductForm.picture = event.target.files[0];
-    console.log(this.createProductForm.picture);
+    this.productsService.createProduct(this.createProductForm.value);
   }
 
   get f() {
@@ -114,4 +106,15 @@ export class CreateProductComponent implements OnInit, OnDestroy {
       this.productTypes$.unsubscribe();
     }
   }
+}
+
+export function toFormData<T>(formValue: T) {
+  const formData = new FormData();
+
+  for ( const key of Object.keys(formValue) ) {
+    const value = formValue[key];
+    formData.append(key, value);
+  }
+
+  return formData;
 }
