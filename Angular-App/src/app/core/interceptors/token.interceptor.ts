@@ -1,7 +1,7 @@
 import * as jwt_decode from 'jwt-decode'
 import { Injectable } from '@angular/core';
 import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent, HttpResponse } from '@angular/common/http';
-import { AuthenticationService } from '../services/auth/auth.service';
+import { AuthenticationService } from '../services/authentication/authentication.service';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { Authenticate } from '../store/authentication/authentication.actions';

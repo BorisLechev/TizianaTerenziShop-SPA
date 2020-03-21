@@ -17,12 +17,13 @@
                                 </section>
                             </section>
                             <ul class="list">
-                                <li><a>home</a></li>
+                                <li><a routerLink="/home">home</a></li>
                                 <li><a routerLink="/fragrances">fragrances</a></li>
                                 <li><a>brand story</a></li>
-                                <li><a (click)="openLoginModal()">Login</a></li>
-                                <li><a (click)="openRegisterModal()">Register</a></li>
-                                <li><a (click)="openCreateProductModal()">Create Product</a></li>
+                                <li *ngIf="authService.isAuthenticated() && authService.isAdmin()"><a (click)="openCreateProductModal()">Create Product</a></li>
+                                <li *ngIf="!authService.isAuthenticated()" (click)="openLoginModal()"><a>Login</a></li>
+                                <li *ngIf="!authService.isAuthenticated()" (click)="openRegisterModal()"><a>Register</a></li>
+                                <li *ngIf="authService.isAuthenticated()" (click)="logout()"><a>Logout</a></li>
                                 <li><a>contacts</a></li>
                             </ul>
                         </section>
@@ -30,7 +31,7 @@
                 </section>
                 <section class="logo-container">
                     <section class="logo-inner-container">
-                        <a href="/">
+                        <a routerLink="/home">
                             <picture>
                                 <img src="../../../../assets/images/white_logo.png" id="logo" alt="Fragrance One logo">
                             </picture>
@@ -39,7 +40,7 @@
                 </section>
                 <section class="cart-container">
                     <section class="cart-inner-container">
-                        <a href="#" class="cart">
+                        <a routerLink="/cart" class="cart">
                             <span class="icon-cart">
                                 <picture>
                                     <img src="../../../../assets/images/black-cart.png" class="black-cart" alt="black-cart">

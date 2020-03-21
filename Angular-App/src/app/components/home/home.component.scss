@@ -18,17 +18,17 @@ body {
     overflow: hidden;
 }
 
-@media screen and (min-width: 1024px) {
-    .container {
-        min-height: 20vh;
-    }
-}
-
 .container::before {
     position: absolute;
     content: '';
     top: 0; bottom: 60%; right: 0; left: 0;
     background: rgb(0, 0, 0);
+}
+
+@media screen and (max-width: 600px) {
+    .about-us-picture {
+        max-width: 100% !important;
+    }
 }
 
 @media screen and (min-width: 768px) {
@@ -40,9 +40,43 @@ body {
 }
 
 @media screen and (min-width: 1024px) {
+    .container {
+        min-height: 20vh;
+    }
+
     .container::before {
         right: 65.5%;
         bottom: 0;
+    }
+
+    .picture-container {
+        flex: 0 0 33.3333333%;
+        max-width: 33.3333333%;
+        margin-left: 16.66667%;
+    }
+
+    .picture-info-container {
+        flex: 0 0 33.3333333%;
+        max-width: 33.3333333%;
+    }
+
+    .about-us-picture {
+        flex: 0 0 41.66667%;
+        max-width: 41.66667% !important;
+        order: 0 !important;
+        margin-left: 8.33333% !important;
+        padding: 0 10px;
+    }
+
+    .about-us-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        flex: 0 0 33.33333%;
+        max-width: 33.33333%;
+        margin-left: 8.33333%;
+        padding: 0 10px;
+        text-align: left;
     }
 }
 
@@ -51,6 +85,10 @@ body {
         right: 57.8%;
         left: -9999px;
         bottom: 0;
+    }
+
+    .picture-container {
+        margin-left: 25%;
     }
 }
 
@@ -69,45 +107,22 @@ body {
 }
 
 .picture-container {
-    // flex: 0 0 33.33333%;
-    // max-width: 33.33333%;
     transition-delay: 50ms;
     opacity: 1;
     transform: translateZ(0);
     transition-timing-function: ease-in-out;
     transition-duration: 0.5s;
     transition-property: opacity, transform;
-    // margin-left: 25%;
     position: relative;
     width: 100%;
     padding-right: 10px;
     padding-left: 10px;
 }
 
-@media screen and (min-width: 1024px) {
-    .picture-container {
-        flex: 0 0 33.3333333%;
-        max-width: 33.3333333%;
-        margin-left: 16.66667%;
-    }
-
-    .picture-info-container {
-        flex: 0 0 33.3333333%;
-        max-width: 33.3333333%;
-    }
-}
-
-@media screen and (min-width: 1200px) {
-    .picture-container {
-        margin-left: 25%;
-    }
-}
-
 .picture-container img {
     display: block;
     max-width: 70%;
     height: auto;
-    // margin: 13px auto;
     margin: 0 auto;
 }
 
@@ -121,15 +136,20 @@ body {
 
 @media screen and (max-width: 1023px) {
     .picture-container {
-        // flex: 0 0 60%;
-        // max-width: 60%;
-        // margin: 0 auto;
         margin-left: 0;
     }
 
     .picture-container img {
         height: 22rem;
         width: auto;
+    }
+
+    .about-us-container {
+        padding: 2rem 0 !important;
+    }
+
+    .about-us-text {
+        padding-top: 1.5rem;
     }
 }
 
@@ -149,19 +169,8 @@ body {
 
 /* About us */
 .about-us-container {
-    /* display: block; */
     text-align: left;
     padding: 6.5rem 0;
-}
-
-@media screen and (max-width: 1023px) {
-    .about-us-container {
-        padding: 2rem 0;
-    }
-
-    .about-us-text {
-        padding-top: 1.5rem;
-    }
 }
 
 /* .about-us-inner-container {
@@ -194,33 +203,6 @@ body {
     margin: 0 auto;
 }
 
-@media screen and (max-width: 600px) {
-    .about-us-picture {
-        max-width: 100%;
-    }
-}
-
-@media screen and (min-width: 1024px) {
-    .about-us-picture {
-        flex: 0 0 41.66667%;
-        max-width: 41.66667%;
-        order: 0;
-        margin-left: 8.33333%;
-        padding: 0 10px;
-    }
-
-    .about-us-text {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        flex: 0 0 33.33333%;
-        max-width: 33.33333%;
-        margin-left: 8.33333%;
-        padding: 0 10px;
-        text-align: left;
-    }
-}
-
 .about-us-picture img {
     width: 100%;
     height: auto;
@@ -234,106 +216,6 @@ body {
 
 .about-us-text header {
     text-transform: uppercase;
-}
-
-.testimonials-container {
-    padding: 6rem 0;
-    background: rgb(0, 0, 0);
-}
-
-.testimonials-inner-container {
-    max-width: 1380px;
-    margin: 0 auto;
-    padding: 0 30px;
-    color: rgb(255, 255, 255);
-}
-
-.testimonials-inner-container header {
-    text-transform: uppercase;
-    text-align: center;
-    margin-bottom: 50px;
-}
-
-.testimonials-inner-container .row {
-    display: flex;
-    flex-wrap: wrap;
-    margin: 0 -10px 43px -10px;
-}
-
-.testimonial {
-    max-width: 33.33333%;
-}
-
-.testimonial img {
-    max-width: 90%;
-    height: auto;
-    // position: absolute;
-    top: 50%; left: 50%;
-    opacity: 0.6;
-    border-style: none;
-    transition: opacity 0.3s ease;
-    // transform: translate(-50%, -50%);        
-    z-index: 10;
-}
-
-@media screen and (max-width: 750px) {
-    .testimonials-inner-container .row {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-    }
-
-    .testimonial {
-        max-width: 90%;
-        padding: 1.5rem 0;
-    }
-
-    .testimonial img {
-        max-width: 100%;
-    }
-}
-
-.testimonial a {
-    display: block;
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    word-break: break-word;
-}
-
-.testimonial a:hover {
-    transition-duration: 0.3s, 0.3s, 0.3s, 0.3s, 0.3s;
-    transition-timing-function: ease, ease, ease, ease, ease;
-    transition-delay: 0s, 0s, 0s, 0s, 0s; 
-    opacity: 0.5;
-}
-
-.testimonial > a::after {
-    content: '';
-    position: absolute;
-    top: 50%; left: 50%;
-    background: url('../../../assets/images/play-circle-regular.svg') no-repeat;
-    transform: translate(-50%, -50%);
-    width: 32px;
-    height: 32px;
-}
-
-.testimonials-inner-container .author a {
-    margin-top: 1rem;
-    text-align: center;
-    color: rgb(255, 255, 255);
-    text-decoration: none;
-    text-transform: uppercase;
-}
-
-.testimonials-inner-container > footer {
-    text-align: center;
-}
-
-.testimonials-inner-container .button {
-    text-decoration: none;
-    border: 1px solid rgb(255, 255, 255);
-    outline: none;
 }
 
 /* .about-us-inner-container picture {
@@ -357,17 +239,7 @@ body {
     position: relative;
 } */
 
-.modal-dialog {
-    max-width: 800px;
-    margin: 30px auto;
-  }
-  
-  .modal-body {
-    position: relative;
-    padding: 0px;
-  }
-
-  .close {
+.close {
     position: absolute;
     right: -30px;
     top: 0;
@@ -376,4 +248,4 @@ body {
     font-weight: normal;
     color: #fff;
     opacity: 1;
-  }
+}

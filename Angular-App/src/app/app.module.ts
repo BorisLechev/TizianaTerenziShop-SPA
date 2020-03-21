@@ -7,9 +7,9 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { StoreModule, ActionReducer } from '@ngrx/store';
 import { storeLogger } from 'ngrx-store-logger';
+import { ToastrModule } from 'ngx-toastr';
 
 import { AppComponent } from './app.component';
-import { HomeComponent } from './components/home/home.component';
 import { AuthenticateModule } from './components/authentication/authenticate.module';
 import { ProductsSectionComponent } from './components/products/user/products-section/products-section.component';
 import { ProductCardComponent } from './components/products/user/product-card/product-card.component';
@@ -20,6 +20,7 @@ import { appReducers } from './core/store/app.reducers';
 import { environment } from '../environments/environment';
 import { AppState } from './core/store/app.state';
 import { SharedModule } from './components/shared/shared.module';
+import { HomeModule } from './components/home/home.module';
 import { AdminModule } from './components/products/admin/admin.module';
 import { FormsModule } from '@angular/forms';
 import { PaymentComponent } from './components/payment/payment.component';
@@ -33,7 +34,6 @@ export const metaReducers = environment.production ? [] : [logger];
 @NgModule({
   declarations: [
     AppComponent,
-    HomeComponent,
     ProductsSectionComponent,
     ProductCardComponent,
     CartComponent,
@@ -46,8 +46,10 @@ export const metaReducers = environment.production ? [] : [logger];
     HttpClientModule,
     AppRoutingModule,
     NgbModule,
+    ToastrModule.forRoot(),
     AuthenticateModule,
     SharedModule,
+    HomeModule,
     AdminModule,
     FormsModule,
     StoreModule.forRoot(appReducers, {metaReducers})

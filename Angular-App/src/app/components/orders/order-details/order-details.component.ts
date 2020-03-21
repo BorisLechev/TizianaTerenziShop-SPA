@@ -3,7 +3,7 @@ import { Store, select } from '@ngrx/store';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 
-import { AuthenticationService } from 'src/app/core/services/auth/auth.service';
+import { AuthenticationService } from 'src/app/core/services/authentication/authentication.service';
 import { AppState } from 'src/app/core/store/app.state';
 import { OrderModel } from '../../shared/models/Order';
 

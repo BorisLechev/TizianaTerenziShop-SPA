@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Store, select } from '@ngrx/store';
 import * as jwt_decode from 'jwt-decode';
+import { ToastrService } from 'ngx-toastr';
 
 import { LoginComponent } from 'src/app/components/authentication/login/login.component';
 import { RegisterComponent } from 'src/app/components/authentication/register/register.component';
 import { AppState } from '../../store/app.state';
-import { Authenticate } from '../../store/authentication/authentication.actions';
+import { Authenticate, Deauthenticate } from '../../store/authentication/authentication.actions';
 import AuthenticationDataModel from 'src/app/components/shared/models/AuthenticationDataModel';
 import { FacebookLoginModel } from 'src/app/components/shared/models/FacebookLoginModel';
 import { GoogleLoginModel } from 'src/app/components/shared/models/GoogleLoginModel';
@@ -24,39 +25,40 @@ export class AuthenticationService {
   constructor(
     private http: HttpClient,
     private router: Router,
-    private store: Store<AppState>
+    private store: Store<AppState>,
+    private toastr: ToastrService
     ) {
-      this.store.pipe(select(state => state.authentication))
+      this.store
+        .pipe(select(state => state.authentication))
         .subscribe(authentication => {
           this.isUserAdmin = authentication.isAdmin;
           this.isUserAuthenticated = authentication.isAuthenticated;
           this.username = authentication.username;
         });
 
-        if (this.token) {
-          const authToken = this.token;
+      if (this.token) {
+        const authToken = this.token;
 
-          try {
-            const decoded = jwt_decode(authToken);
+        try {
+          const decoded = jwt_decode(authToken);
 
-            if (!this.isTokenExpired(decoded)) {
-              let isAdmin = false;
+          if (!this.isTokenExpired(decoded)) {
+            let isAdmin = false;
 
-              if (decoded.role === 'Administrator') {
-                isAdmin = true;
-              }
-
-              const authData = new AuthenticationDataModel(authToken, decoded.unique_name, isAdmin, true);
-              this.store.dispatch(new Authenticate(authData));
-            } else {
-              console.error('Invalid token!');
+            if (decoded.role === 'Administrator') {
+              isAdmin = true;
             }
-          } catch (err) {
-          // tslint:disable-next-line: no-trailing-whitespace
-          console.error('Invalid token!');
+
+            const authData = new AuthenticationDataModel(authToken, decoded.unique_name, isAdmin, true);
+            this.store.dispatch(new Authenticate(authData));
+          } else {
+            this.toastr.error('Invalid token!', 'Warning!');
           }
+        } catch (err) {
+          this.toastr.error('Invalid token!', 'Warning!');
         }
-     }
+      }
+  }
 
   get token() {
     return localStorage.getItem('token');
@@ -78,9 +80,12 @@ export class AuthenticationService {
     return this.http.post(this.baseUrl + 'login/external/google', body[0]);
   }
 
-  // isAuthenticated() {
-  //   return window.localStorage.length > 0 && this.token !== null;
-  // }
+  logout() {
+    localStorage.clear();
+    this.store.dispatch(new Deauthenticate());
+    this.toastr.success('Logout successful!');
+    this.router.navigate(['/']);
+  }
 
   isAuthenticated() {
     return this.isUserAuthenticated;

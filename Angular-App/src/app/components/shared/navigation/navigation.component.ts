@@ -4,6 +4,7 @@ import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { RegisterComponent } from '../../authentication/register/register.component';
 import { LoginComponent } from '../../authentication/login/login.component';
 import { CreateProductComponent } from '../../products/admin/create-product/create-product.component';
+import { AuthenticationService } from 'src/app/core/services/authentication/authentication.service';
 
 @Component({
   selector: 'app-navigation',
@@ -12,7 +13,9 @@ import { CreateProductComponent } from '../../products/admin/create-product/crea
 })
 export class NavigationComponent {
 
-  constructor(private modalService: NgbModal) { }
+  constructor(
+    public authService: AuthenticationService,
+    private modalService: NgbModal) { }
 
   openSidebar() {
     document.getElementById('menu-drop').style.transform = 'translateX(0%)';
@@ -32,5 +35,9 @@ export class NavigationComponent {
 
   openCreateProductModal() {
     const modalRef = this.modalService.open(CreateProductComponent);
+  }
+
+  logout() {
+    this.authService.logout();
   }
 }

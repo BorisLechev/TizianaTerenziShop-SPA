@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { ProductModel } from 'src/app/components/shared/models/Product';
 import { Router } from '@angular/router';
 
-import { AuthenticationService } from 'src/app/core/services/auth/auth.service';
+import { AuthenticationService } from 'src/app/core/services/authentication/authentication.service';
 import { CartProductModel } from 'src/app/components/shared/models/CartProduct';
 import { Store } from '@ngrx/store';
 import { AppState } from 'src/app/core/store/app.state';
