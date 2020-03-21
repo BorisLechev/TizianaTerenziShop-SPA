@@ -14,7 +14,11 @@
 
         public string Picture { get; set; }
 
-        public IEnumerable<string> Notes { get; set; }
+        //public IEnumerable<string> Notes { get; set; }
+        public IEnumerable<string> TopNotes { get; set; }
+        public IEnumerable<string> MiddleNotes { get; set; }
+        public IEnumerable<string> BaseNotes { get; set; }
+
 
         public string ProductType { get; set; }
 

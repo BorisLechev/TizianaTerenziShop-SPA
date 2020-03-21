@@ -55,7 +55,10 @@
                 .AsNoTracking()
                 .Include(p => p.ProductType)
                 .Include(p => p.ProductGroup)
-                .Include(p => p.Notes)
+                //.Include(p => p.Notes)
+                .Include(p => p.TopNotes)
+                .Include(p => p.MiddleNotes)
+                .Include(p => p.BaseNotes)
                 .ThenInclude(pi => pi.Note)
                 .AsEnumerable() // Entity Framework Core >= 3.0.0
                 .Select(p => this.mapper.Map<ProductServiceModel>(p));

@@ -28,7 +28,7 @@
                .Options;
             var dbContext = new TizianaTerenziDbContext(options);
             this.productsRepository = new EfRepository<Product>(dbContext);
-            this.productsService = new ProductsService(productsRepository);
+            //this.productsService = new ProductsService(productsRepository);
         }
 
         [Fact]
@@ -39,7 +39,7 @@
                 Name = "Laudano Nero"
             };
 
-            await productsService.CreateProductAsync(product);
+            //await productsService.CreateProductAsync(product);
 
             Assert.True(productsService.Any());
         }
@@ -63,7 +63,7 @@
                 Picture = "https://images.harrods.com/product/tiziana-terenzi/ursa-major-perfume-extract_000000000005359086.jpg?dwn=500px:568px"
             };
 
-            await productsService.CreateProductAsync(maremma);
+            //await productsService.CreateProductAsync(maremma);
 
             Assert.Equal(1, productsRepository.All().Count());
 
@@ -107,7 +107,7 @@
 
             products.Add(maremma);
 
-            await productsService.CreateProductsRangeAsync(products);
+            //await productsService.CreateProductsRangeAsync(products);
 
             Assert.Equal(2, productsRepository.All().Count());
 

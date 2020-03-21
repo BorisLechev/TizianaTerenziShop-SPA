@@ -40,6 +40,19 @@
                 .HasForeignKey(p => p.ProductTypeId);
 
             //modelBuilder.Entity<Product>()
+            //    .HasMany(p => p.TopNotes)
+            //    .WithMany(p => p.)
+            //    .HasForeignKey(p => p.NoteId);
+            //modelBuilder.Entity<ProductsNotes>()
+            //     .HasOne(p => p.Product)
+            //     .WithMany(p => p.MiddleNotes)
+            //     .HasForeignKey(p => p.ProductId);
+            //modelBuilder.Entity<ProductsNotes>()
+            //     .HasOne(p => p.Product)
+            //     .WithMany(p => p.BaseNotes)
+            //     .HasForeignKey(p => p.ProductId);
+
+            //modelBuilder.Entity<Product>()
             //    .HasOne(p => p.ProductGroup)
             //    .WithMany(pt => pt.Products)
             //    .HasForeignKey(p => p.ProductGroupId);

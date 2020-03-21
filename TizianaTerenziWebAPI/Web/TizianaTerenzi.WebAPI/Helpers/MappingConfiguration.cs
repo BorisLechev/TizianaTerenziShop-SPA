@@ -25,9 +25,22 @@
                 .ForMember(dest => dest.IssuerUsername, opt => opt.MapFrom(src => src.Issuer.UserName));
 
             this.CreateMap<Product, ProductServiceModel>()
-                .ForMember(dest => dest.Notes, opt => opt.MapFrom(src => src.Notes.Select(note => note.Note)));
+                //.ForMember(dest => dest.Notes, opt => opt.MapFrom(src => src.Notes.Select(note => note.Note)));
+                .ForMember(dest => dest.TopNotes, opt => opt.MapFrom(src => src.TopNotes.Select(note => note.Note)))
+                .ForMember(dest => dest.MiddleNotes, opt => opt.MapFrom(src => src.MiddleNotes.Select(note => note.Note)))
+                .ForMember(dest => dest.BaseNotes, opt => opt.MapFrom(src => src.BaseNotes.Select(note => note.Note)));
+
             this.CreateMap<ProductServiceModel, Product>()
-                .ForMember(dest => dest.Notes, opt => opt.MapFrom(src => src.Notes.Select(n => new ProductsNotes
+                //.ForMember(dest => dest.Notes, opt => opt.MapFrom(src => src.Notes.Select(n => new ProductsNotes
+                .ForMember(dest => dest.TopNotes, opt => opt.MapFrom(src => src.TopNotes.Select(n => new ProductsNotes
+                {
+                    NoteId = n.Id
+                })))
+                .ForMember(dest => dest.MiddleNotes, opt => opt.MapFrom(src => src.MiddleNotes.Select(n => new ProductsNotes
+                {
+                    NoteId = n.Id
+                })))
+                .ForMember(dest => dest.BaseNotes, opt => opt.MapFrom(src => src.BaseNotes.Select(n => new ProductsNotes
                 {
                     NoteId = n.Id
                 })))
@@ -36,14 +49,24 @@
             this.CreateMap<ProductServiceModel, ProductViewModel>()
                 .ForMember(dest => dest.ProductType, opt => opt.MapFrom(src => src.ProductType.Name))
                 .ForMember(dest => dest.ProductGroup, opt => opt.MapFrom(src => src.ProductGroup.Name))
-                .ForMember(dest => dest.Notes, opt => opt.MapFrom(src => src.Notes.Select(note => note.Name)));
+                //.ForMember(dest => dest.Notes, opt => opt.MapFrom(src => src.Notes.Select(note => note.Name)));
+                .ForMember(dest => dest.TopNotes, opt => opt.MapFrom(src => src.TopNotes.Select(note => note.Name)))
+                .ForMember(dest => dest.MiddleNotes, opt => opt.MapFrom(src => src.MiddleNotes.Select(note => note.Name)))
+                .ForMember(dest => dest.BaseNotes, opt => opt.MapFrom(src => src.BaseNotes.Select(note => note.Name)));
 
             this.CreateMap<ProductType, ProductTypeServiceModel>();
             this.CreateMap<ProductGroup, ProductGroupServiceModel>();
 
             this.CreateMap<Note, NoteServiceModel>();
             this.CreateMap<NoteServiceModel, NoteViewModel>();
-            this.CreateMap<ProductsNotes, ProductsNotesServiceModel>();
+            //this.CreateMap<ProductsNotes, ProductsNotesServiceModel>();
+
+            this.CreateMap<ProductsTopNotes, TopNoteServiceModel>();
+            this.CreateMap<ProductsMiddleNotes, MiddleNoteServiceModel>();
+            this.CreateMap<ProductsBaseNotes, BaseNoteServiceModel>();
+            this.CreateMap<ProductsNotes, ProductsTopNotes>();
+            this.CreateMap<ProductsNotes, ProductsMiddleNotes>();
+            this.CreateMap<ProductsNotes, ProductsBaseNotes>();
 
             this.CreateMap<ProductGroup, ProductGroupsViewModel>();
             this.CreateMap<ProductType, ProductTypesViewModel>();

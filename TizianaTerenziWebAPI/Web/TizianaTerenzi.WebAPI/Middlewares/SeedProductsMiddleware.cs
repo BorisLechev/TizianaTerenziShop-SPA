@@ -31,10 +31,10 @@
                 var productGroupsService = provider.GetService<IProductGroupsService>();
                 var products = new List<ProductServiceModel>();
 
-                var ursaNotes = new string[] { "Nutmeg", "Elemi", "Dried Fruits", "Rum", "Patchouli", "Olibanum", "Incense", "Tobacco", "Vetiver", "Vanilla", "Leather", "Oud" };
-                //var ursaTopNotes = new string[] { "Nutmeg", "Elemi", "Dried Fruits", "Rum" };
-                //var ursaMiddleNotes = new string[] { "Patchouli", "Olibanum", "Incense", "Tobacco", "Vetiver" };
-                //var ursaBaseNotes = new string[] { "Vanilla", "Leather", "Oud" };
+                //var ursaNotes = new string[] { "Nutmeg", "Elemi", "Dried Fruits", "Rum", "Patchouli", "Olibanum", "Incense", "Tobacco", "Vetiver", "Vanilla", "Leather", "Oud" };
+                var ursaTopNotes = new string[] { "Nutmeg", "Elemi", "Dried Fruits", "Rum" };
+                var ursaMiddleNotes = new string[] { "Patchouli", "Olibanum", "Incense", "Tobacco", "Vetiver" };
+                var ursaBaseNotes = new string[] { "Vanilla", "Leather", "Oud" };
 
                 var ursa = new ProductServiceModel
                 {
@@ -44,9 +44,24 @@
                     Picture = "https://images.harrods.com/product/tiziana-terenzi/ursa-major-perfume-extract_000000000005359086.jpg?dwn=500px:568px",
                     ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
                     ProductGroupId = productGroupsService.FindByNameAsync("Oriental Spicy").Id,
-                    Notes = notesService
+                    //Notes = notesService
+                    //.GetAllNotes()
+                    //.Where(note => ursaNotes.Contains(note.Name))
+                    //.Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    //.ToList(),
+                    TopNotes = notesService
                     .GetAllNotes()
-                    .Where(note => ursaNotes.Contains(note.Name))
+                    .Where(note => ursaTopNotes.Contains(note.Name))
+                    .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    .ToList(),
+                    MiddleNotes = notesService
+                    .GetAllNotes()
+                    .Where(note => ursaMiddleNotes.Contains(note.Name))
+                    .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    .ToList(),
+                    BaseNotes = notesService
+                    .GetAllNotes()
+                    .Where(note => ursaBaseNotes.Contains(note.Name))
                     .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
                     .ToList(),
                     YearOfManufacture = 2015
@@ -54,10 +69,10 @@
 
                 products.Add(ursa);
 
-                var porporaNotes = new string[] { "Rose", "Raspberry", "Cinnamon", "Cloves", "Bulgarian Rose", "Poppy", "Incense", "Patchouli", "Nutmeg", "Benzoin", "Amber", "Musk", "Myrrh" };
-                //var porporaTopNotes = new string[] { "Rose", "Raspberry", "Cinnamon", "Cloves" };
-                //var porporaMiddleNotes = new string[] { "Bulgarian Rose", "Poppy", "Incense", "Patchouli" };
-                //var porporaBaseNotes = new string[] { "Nutmeg", "Benzoin", "Amber", "Musk", "Myrrh" };
+                //var porporaNotes = new string[] { "Rose", "Raspberry", "Cinnamon", "Cloves", "Bulgarian Rose", "Poppy", "Incense", "Patchouli", "Nutmeg", "Benzoin", "Amber", "Musk", "Myrrh" };
+                var porporaTopNotes = new string[] { "Rose", "Raspberry", "Cinnamon", "Cloves" };
+                var porporaMiddleNotes = new string[] { "Bulgarian Rose", "Poppy", "Incense", "Patchouli" };
+                var porporaBaseNotes = new string[] { "Nutmeg", "Benzoin", "Amber", "Musk", "Myrrh" };
 
                 var porpora = new ProductServiceModel
                 {
@@ -67,9 +82,24 @@
                     Picture = "https://images.harrods.com/product/tiziana-terenzi/porpora-extrait-de-parfum_000000000005690347.jpg?dwn=500px:568px",
                     ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
                     ProductGroupId = productGroupsService.FindByNameAsync("Oriental Floral").Id,
-                    Notes = notesService
+                    //Notes = notesService
+                    //.GetAllNotes()
+                    //.Where(note => porporaNotes.Contains(note.Name))
+                    //.Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    //.ToList(),
+                    TopNotes = notesService
                     .GetAllNotes()
-                    .Where(note => porporaNotes.Contains(note.Name))
+                    .Where(note => porporaTopNotes.Contains(note.Name))
+                    .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    .ToList(),
+                    MiddleNotes = notesService
+                    .GetAllNotes()
+                    .Where(note => porporaMiddleNotes.Contains(note.Name))
+                    .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    .ToList(),
+                    BaseNotes = notesService
+                    .GetAllNotes()
+                    .Where(note => porporaBaseNotes.Contains(note.Name))
                     .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
                     .ToList(),
                     YearOfManufacture = 2017
@@ -77,10 +107,10 @@
 
                 products.Add(porpora);
 
-                var caputMundiNotes = new string[] { "Bulgarian Rose", "Iris", "Lily-of-the-valley", "Cabreuva", "Indian Oud", "Sandalwood", "Patchouli", "Saffron", "Orris", "Ambergris", "Cedar", "Cashmere Wood", "Oud", "Cambodian Oud" };
-                //var caputMundiTopNotes = new string[] { "Bulgarian Rose", "Iris", "Lily-of-the-valley", "Cabreuva" };
-                //var caputMundiMiddleNotes = new string[] { "Indian Oud", "Sandalwood", "Patchouli", "Saffron", "Orris" };
-                //var caputMundiBaseNotes = new string[] { "Ambergris", "Cedar", "Cashmere Wood", "Oud", "Cambodian Oud" };
+                //var caputMundiNotes = new string[] { "Bulgarian Rose", "Iris", "Lily-of-the-valley", "Cabreuva", "Indian Oud", "Sandalwood", "Patchouli", "Saffron", "Orris", "Ambergris", "Cedar", "Cashmere Wood", "Oud", "Cambodian Oud" };
+                var caputMundiTopNotes = new string[] { "Bulgarian Rose", "Iris", "Lily-of-the-valley", "Cabreuva" };
+                var caputMundiMiddleNotes = new string[] { "Indian Oud", "Sandalwood", "Patchouli", "Saffron", "Orris" };
+                var caputMundiBaseNotes = new string[] { "Ambergris", "Cedar", "Cashmere Wood", "Oud", "Cambodian Oud" };
 
                 var caputMundi = new ProductServiceModel
                 {
@@ -90,9 +120,24 @@
                     Picture = "https://images.neimanmarcus.com/ca/1/product_assets/C/5/2/6/P/NMC526P_mz.jpg",
                     ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
                     ProductGroupId = productGroupsService.FindByNameAsync("Woody").Id,
-                    Notes = notesService
+                    //Notes = notesService
+                    //.GetAllNotes()
+                    //.Where(note => caputMundiNotes.Contains(note.Name))
+                    //.Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    //.ToList(),
+                    TopNotes = notesService
                     .GetAllNotes()
-                    .Where(note => caputMundiNotes.Contains(note.Name))
+                    .Where(note => caputMundiTopNotes.Contains(note.Name))
+                    .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    .ToList(),
+                    MiddleNotes = notesService
+                    .GetAllNotes()
+                    .Where(note => caputMundiMiddleNotes.Contains(note.Name))
+                    .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    .ToList(),
+                    BaseNotes = notesService
+                    .GetAllNotes()
+                    .Where(note => caputMundiBaseNotes.Contains(note.Name))
                     .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
                     .ToList(),
                     YearOfManufacture = 2018
@@ -100,10 +145,10 @@
 
                 products.Add(caputMundi);
 
-                var eclixNotes = new string[] { "Almond", "Iris", "Vanilla", "Tangerine", "Lemon", "Lemon", "Violet", "White Lily", "Petitgrain", "Sandalwood", "Cedar", "Orris", "Musk", "Amber" };
-                //var eclixTopNotes = new string[] { "Almond", "Iris", "Vanilla", "Tangerine", "Lemon" };
-                //var eclixMiddleNotes = new string[] { "Lemon", "Violet", "White Lily", "Petitgrain" };
-                //var eclixBaseNotes = new string[] { "Sandalwood", "Cedar", "Orris", "Musk", "Amber" };
+                //var eclixNotes = new string[] { "Almond", "Iris", "Vanilla", "Tangerine", "Lemon", "Lemon", "Violet", "White Lily", "Petitgrain", "Sandalwood", "Cedar", "Orris", "Musk", "Amber" };
+                var eclixTopNotes = new string[] { "Almond", "Iris", "Vanilla", "Tangerine", "Lemon" };
+                var eclixMiddleNotes = new string[] { "Lemon", "Violet", "White Lily", "Petitgrain" };
+                var eclixBaseNotes = new string[] { "Sandalwood", "Cedar", "Orris", "Musk", "Amber" };
 
                 var eclix = new ProductServiceModel
                 {
@@ -113,9 +158,24 @@
                     Picture = "https://images.harrods.com/product/tiziana-terenzi/eclix-extrait-de-parfum_000000000005690346.jpg?dwn=500px:568px",
                     ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
                     ProductGroupId = productGroupsService.FindByNameAsync("Floral Woody Musk").Id,
-                    Notes = notesService
+                    //Notes = notesService
+                    //.GetAllNotes()
+                    //.Where(note => eclixNotes.Contains(note.Name))
+                    //.Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    //.ToList(),
+                    TopNotes = notesService
                     .GetAllNotes()
-                    .Where(note => eclixNotes.Contains(note.Name))
+                    .Where(note => eclixTopNotes.Contains(note.Name))
+                    .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    .ToList(),
+                    MiddleNotes = notesService
+                    .GetAllNotes()
+                    .Where(note => eclixMiddleNotes.Contains(note.Name))
+                    .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    .ToList(),
+                    BaseNotes = notesService
+                    .GetAllNotes()
+                    .Where(note => eclixBaseNotes.Contains(note.Name))
                     .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
                     .ToList(),
                     YearOfManufacture = 2017
