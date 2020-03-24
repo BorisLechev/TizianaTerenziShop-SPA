@@ -7,16 +7,18 @@ import { RouterModule } from '@angular/router';
 import { NavigationComponent } from './navigation/navigation.component';
 import { NotFoundComponent } from './not-found/not-found.component';
 import { ScrollDirective } from './navigation/scroll-directive/scroll.directive';
+import { AuthenticateModule } from '../authentication/authenticate.module';
 
 @NgModule({
   declarations: [
     NavigationComponent,
     NotFoundComponent,
-    ScrollDirective
+    ScrollDirective,
   ],
   imports: [
     CommonModule,
-    RouterModule
+    RouterModule,
+    AuthenticateModule
   ],
   exports: [
     NavigationComponent,

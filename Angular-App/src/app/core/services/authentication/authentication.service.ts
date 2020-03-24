@@ -5,8 +5,7 @@ import { Store, select } from '@ngrx/store';
 import * as jwt_decode from 'jwt-decode';
 import { ToastrService } from 'ngx-toastr';
 
-import { LoginComponent } from 'src/app/components/authentication/login/login.component';
-import { RegisterComponent } from 'src/app/components/authentication/register/register.component';
+import { LoginRegisterComponent } from 'src/app/components/authentication/login-register/login-register.component';
 import { AppState } from '../../store/app.state';
 import { Authenticate, Deauthenticate } from '../../store/authentication/authentication.actions';
 import AuthenticationDataModel from 'src/app/components/shared/models/AuthenticationDataModel';
@@ -52,10 +51,10 @@ export class AuthenticationService {
             const authData = new AuthenticationDataModel(authToken, decoded.unique_name, isAdmin, true);
             this.store.dispatch(new Authenticate(authData));
           } else {
-            this.toastr.error('Invalid token!', 'Warning!');
+            this.toastr.error('Invalid token!', 'Please relogin again.');
           }
         } catch (err) {
-          this.toastr.error('Invalid token!', 'Warning!');
+          this.toastr.error('Invalid token!', 'Please relogin again.');
         }
       }
   }
@@ -64,11 +63,11 @@ export class AuthenticationService {
     return localStorage.getItem('token');
   }
 
-  signUp(creadidentials: RegisterComponent) {
+  signUp(creadidentials: LoginRegisterComponent) {
     return this.http.post(this.baseUrl + 'register', creadidentials); // хедърите се закачат в token.interceptor
   }
 
-  signIn(creadidentials: LoginComponent) {
+  signIn(creadidentials: LoginRegisterComponent) {
     return this.http.post(this.baseUrl + 'login', creadidentials); // хедърите се закачат в token.interceptor
   }
 

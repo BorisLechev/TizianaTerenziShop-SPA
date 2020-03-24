@@ -4,8 +4,8 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { AuthServiceConfig, FacebookLoginProvider, GoogleLoginProvider, SocialLoginModule } from 'angularx-social-login';
 
-import { RegisterComponent } from './register/register.component';
-import { LoginComponent } from './login/login.component';
+import { LoginRegisterComponent } from './login-register/login-register.component';
+import { AuthenticationHubModalComponent } from './authentication-hub-modal/authentication-hub-modal.component';
 
 const config = new AuthServiceConfig([
   {
@@ -24,8 +24,8 @@ export function provideConfig() {
 
 @NgModule({
   declarations: [
-    RegisterComponent,
-    LoginComponent
+    LoginRegisterComponent,
+    AuthenticationHubModalComponent
   ],
   imports: [
     CommonModule,
@@ -34,8 +34,8 @@ export function provideConfig() {
     SocialLoginModule
   ],
   exports: [
-    RegisterComponent,
-    LoginComponent
+    LoginRegisterComponent,
+    AuthenticationHubModalComponent
   ],
   providers: [
     {

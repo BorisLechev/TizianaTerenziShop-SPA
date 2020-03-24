@@ -20,10 +20,9 @@
                                 <li><a routerLink="/home">home</a></li>
                                 <li><a routerLink="/fragrances">fragrances</a></li>
                                 <li><a>brand story</a></li>
-                                <li *ngIf="authService.isAuthenticated() && authService.isAdmin()"><a (click)="openCreateProductModal()">Create Product</a></li>
-                                <li *ngIf="!authService.isAuthenticated()" (click)="openLoginModal()"><a>Login</a></li>
-                                <li *ngIf="!authService.isAuthenticated()" (click)="openRegisterModal()"><a>Register</a></li>
-                                <li *ngIf="authService.isAuthenticated()" (click)="logout()"><a>Logout</a></li>
+                                <li *ngIf="authService.isAuthenticated() && authService.isAdmin()"><a>Create Product</a></li>
+                                <li *ngIf="!authService.isAuthenticated()"><a (click)="openModal('authentication-modal')">Log in / Sign up</a></li>
+                                <li *ngIf="authService.isAuthenticated()"><a (click)="logout()">Logout</a></li>
                                 <li><a>contacts</a></li>
                             </ul>
                         </section>
@@ -54,3 +53,8 @@
         </section>
     </section>
 </header>
+
+<app-authentication-hub-modal id="authentication-modal">
+    <app-login-register></app-login-register>
+    <!-- <button (click)="closeModal('login-modal');">Close</button> -->
+</app-authentication-hub-modal>

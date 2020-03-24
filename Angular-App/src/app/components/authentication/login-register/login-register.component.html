@@ -1,0 +1,80 @@
+<div class="jw-modal">
+    <div class="jw-modal-body">
+        <div class="container" id="container">
+            <div class="form-container sign-up-container">
+                <form [formGroup]="signUpForm" (ngSubmit)="signUp()">
+                    <h3 class="title">Sign Up</h3>
+                    <div class="social-container">
+                        <a (click)="signInWithFacebook()" class="social"><i class="fab fa-facebook-f"></i></a>
+                        <a (click)="signInWithGoogle()" class="social"><i class="fab fa-google"></i></a>
+                    </div>
+                    <span>or use your email for registration</span>
+                    <input class="form-control" placeholder="Username" formControlName="username" [ngClass]="{ 'is-invalid': fSignUp.username.touched && fSignUp.username.errors, 'is-valid': !fSignUp.username.errors }" type="text"/>
+                    <div *ngIf="fSignUp.username.errors" class="invalid-feedback">
+                        <!-- <div *ngIf="fSignUp.username.errors.required">Username is required.</div> -->
+                        <div *ngIf="fSignUp.username.errors.pattern || fSignUp.username.errors.required">Please enter an username.</div>
+                        <div *ngIf="fSignUp.username.errors.minlength">Username must be at least 2 characters.</div>
+                        <div *ngIf="fSignUp.username.errors.maxlength">Username must be less than 20 characters.</div>
+                    </div>
+                    <input class="form-control" placeholder="Email" formControlName="email" [ngClass]="{ 'is-invalid': fSignUp.email.touched && fSignUp.email.errors, 'is-valid': !fSignUp.email.errors }" type="email"/>
+                    <div *ngIf="fSignUp.email.errors" class="invalid-feedback">
+                        <!-- <div *ngIf="fSignUp.email.errors.required">Email is required.</div> -->
+                        <div *ngIf="fSignUp.email.errors.pattern || fSignUp.email.errors.required">Please enter an email address.</div>
+                    </div>
+                    <input class="form-control" placeholder="Password" formControlName="password" [ngClass]="{ 'is-invalid': fSignUp.password.touched && fSignUp.password.errors, 'is-valid': !fSignUp.password.errors }" type="password"/>
+                    <div *ngIf="fSignUp.password.errors" class="invalid-feedback">
+                        <!-- <div *ngIf="fSignUp.password.errors.required">Password is required.</div> -->
+                        <div *ngIf="fSignUp.password.errors.pattern || fSignUp.password.errors.required">The password must contain letters and numbers and it should be minimum 8 and maximum 16 in length.</div>
+                    </div>
+                    <input class="form-control" placeholder="Confirm Password" formControlName="confirmPassword" [ngClass]="{ 'is-invalid': fSignUp.confirmPassword.touched && fSignUp.confirmPassword.errors, 'is-valid': !fSignUp.confirmPassword.errors }" type="password"/>
+                    <div *ngIf="fSignUp.confirmPassword.errors" class="invalid-feedback">
+                        <!-- <div *ngIf="fSignIn.password.errors.required">Password is required.</div> -->
+                        <div *ngIf="fSignUp.password.value !== fSignUp.confirmPassword.value">Passwords do not match.</div>
+                    </div>
+                    <span>Already have an account? <a id="signInMobile">Sign in</a></span>
+                    <button [disabled]="invalidSignUp" type="submit">Sign Up</button>
+                </form>
+            </div>
+            <div class="form-container sign-in-container">
+                <form [formGroup]="signInForm" (ngSubmit)="signIn()">
+                    <h3 class="title">Sign in</h3>
+                    <div class="social-container">
+                        <a (click)="signInWithFacebook()" class="social"><i class="fab fa-facebook-f"></i></a>
+                        <a (click)="signInWithGoogle()" class="social"><i class="fab fa-google"></i></a>
+                    </div>
+                    <span>or use your account</span>
+                    <input class="form-control" placeholder="Email" formControlName="email" [ngClass]="{ 'is-invalid': fSignIn.email.touched && fSignIn.email.errors, 'is-valid': !fSignIn.email.errors }" type="email"/>
+                    <div *ngIf="fSignIn.email.errors" class="invalid-feedback">
+                        <!-- <div *ngIf="fSignIn.email.errors.required">Email is required.</div> -->
+                        <div *ngIf="fSignIn.email.errors.pattern">Please enter an email address.</div>
+                    </div>
+                    <input class="form-control" placeholder="Password" formControlName="password" [ngClass]="{ 'is-invalid': fSignIn.password.touched && fSignIn.password.errors, 'is-valid': !fSignIn.password.errors }" type="password"/>
+                    <div *ngIf="fSignIn.password.errors" class="invalid-feedback">
+                        <!-- <div *ngIf="fSignIn.password.errors.required">Password is required.</div> -->
+                        <div *ngIf="fSignIn.password.errors.pattern">The password must contain letters and numbers and it should be minimum 8 and maximum 16 in length.</div>
+                    </div>
+                    <a>Forgot your password?</a>
+                    <span><a id="signUpMobile">Create an account</a></span>
+                    <button [disabled]="invalidSignIn" type="submit">Sign In</button>
+                </form>
+            </div>
+            <div class="overlay-container">
+                <div class="overlay">
+                    <div class="overlay-panel overlay-right">
+                        <h3 class="title">Welcome Back!</h3>
+                        <p>Log in to order our products!</p>
+                        <p>or</p>
+                        <button class="ghost" id="signUp">Sign Up</button>
+                    </div>
+                    <div class="overlay-panel overlay-left">
+                        <h3 class="title">Create an account</h3>
+                        <p>Sign up to order our products!</p>
+                        <p>or</p>
+                        <button class="ghost" id="signIn">Sign In</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- <div class="jw-modal-background"></div> -->

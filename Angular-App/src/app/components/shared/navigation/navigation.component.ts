@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 
-import { RegisterComponent } from '../../authentication/register/register.component';
-import { LoginComponent } from '../../authentication/login/login.component';
 import { CreateProductComponent } from '../../products/admin/create-product/create-product.component';
 import { AuthenticationService } from 'src/app/core/services/authentication/authentication.service';
+import { ModalService } from 'src/app/core/services/modal/modal.service';
 
 @Component({
   selector: 'app-navigation',
@@ -15,7 +14,7 @@ export class NavigationComponent {
 
   constructor(
     public authService: AuthenticationService,
-    private modalService: NgbModal) { }
+    private modalService: ModalService) { }
 
   openSidebar() {
     document.getElementById('menu-drop').style.transform = 'translateX(0%)';
@@ -25,17 +24,17 @@ export class NavigationComponent {
     document.getElementById('menu-drop').style.transform = 'translateX(-100%)';
   }
 
-  openRegisterModal() {
-    const modalRef = this.modalService.open(RegisterComponent);
+  openModal(id: string) {
+    this.modalService.open(id);
   }
 
-  openLoginModal() {
-    const modalRef = this.modalService.open(LoginComponent);
+  closeModal(id: string) {
+      this.modalService.close(id);
   }
 
-  openCreateProductModal() {
-    const modalRef = this.modalService.open(CreateProductComponent);
-  }
+  // openCreateProductModal() {
+  //   const modalRef = this.modalService.open(CreateProductComponent);
+  // }
 
   logout() {
     this.authService.logout();
