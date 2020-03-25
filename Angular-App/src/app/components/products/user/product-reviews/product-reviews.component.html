@@ -1,0 +1,18 @@
+<article class="comment-card-container col-md-8 review-style text-black">
+    <main>
+      <p class="comment">{{ review.reviewText }}</p>
+      <!-- <button class="btn btn-danger float-right btn-sm custom-button"
+        *ngIf="authService.isAdmin() || review.creatorUsername === authService.getUsername()"
+        (click)="deleteReview(review._id)">
+        <img src="../../../../../assets/icons/trash-alt-regular.svg">
+      </button> -->
+    </main>
+    <footer class="comment-footer">
+      <cite class="text-capitalize footer-color">
+        "{{ review.issuerUsername }}"
+      </cite>
+      <span class="review-date footer-color">
+        {{ review.lastModified | date:'medium' }}
+      </span>
+    </footer>
+</article>

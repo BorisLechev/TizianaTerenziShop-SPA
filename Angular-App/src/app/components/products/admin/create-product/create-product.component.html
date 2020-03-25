@@ -4,7 +4,7 @@
         <span aria-hidden="true">&times;</span>
     </button>
 </div>
-<form [formGroup]="createProductForm" (ngSubmit)="createProduct()">
+<form [formGroup]="createProductForm" (ngSubmit)="createProduct()" enctype="multipart/form-data" action="api/upload">
     <div class="modal-body">
         <div class="container">
             <section class="form-group input-group">

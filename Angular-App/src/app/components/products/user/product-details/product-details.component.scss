@@ -44,7 +44,6 @@
     }
 }
 
-
 .inner-image-wrapper {
     flex-shrink: 0;
     width: 40vw;
@@ -56,7 +55,6 @@
     list-style: none;
     z-index: 1;
 }
-
 
 @media screen and (max-width: 600px) {
     .inner-image-wrapper {
@@ -105,6 +103,16 @@
     margin: 0 0 20px;
 }
 
+.notes-section {
+    width: 50%;
+    margin: 1rem auto;
+    border-bottom: 1px dashed rgb(0, 0 ,0);
+}
+
+.section-title {
+    font-weight: bold;
+}
+
 .product-price-container {
     font-size: 46px;
     margin: 0 0 15px;
@@ -115,4 +123,14 @@
 
 .product-quantity-container {
     margin: 0 0 20px;
+}
+
+.description {
+    text-align: center;
+    padding: 0 15%;
+}
+
+.description-title {
+    font-weight: bold;
+    margin-bottom: 1rem;
 }

@@ -67,7 +67,7 @@ export class CartComponent implements OnInit, OnDestroy {
   decreaseQuantity(pr: ProductInCartModel) {
     const quantity = pr.quantity;
 
-    if (!isNaN(quantity) && quantity >= 1) {
+    if (!isNaN(quantity) && quantity > 1) {
       this.store.dispatch(new SyncCart(pr.id, quantity - 1));
     } else {
       this.store.dispatch(new SyncCart(pr.id, 1));

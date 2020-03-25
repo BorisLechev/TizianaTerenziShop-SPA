@@ -14,7 +14,8 @@ export class NavigationComponent {
 
   constructor(
     public authService: AuthenticationService,
-    private modalService: ModalService) { }
+    private modalService: ModalService,
+    private bootstrapModalService: NgbModal) { }
 
   openSidebar() {
     document.getElementById('menu-drop').style.transform = 'translateX(0%)';
@@ -29,12 +30,12 @@ export class NavigationComponent {
   }
 
   closeModal(id: string) {
-      this.modalService.close(id);
+    this.modalService.close(id);
   }
 
-  // openCreateProductModal() {
-  //   const modalRef = this.modalService.open(CreateProductComponent);
-  // }
+  openCreateProductModal() {
+    const modalRef = this.bootstrapModalService.open(CreateProductComponent);
+  }
 
   logout() {
     this.authService.logout();

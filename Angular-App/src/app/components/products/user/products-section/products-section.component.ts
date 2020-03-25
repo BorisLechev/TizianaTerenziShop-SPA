@@ -19,7 +19,8 @@ export class ProductsSectionComponent implements OnInit, OnDestroy {
   constructor(private productService: ProductService, private store: Store<AppState>) { }
 
   ngOnInit() {
-    this.productService.getAllProducts()
+    this.productService.getAllProducts();
+    
     this.products$ = this.store
       .pipe(select(state => state.products.all))
       .subscribe(products => {

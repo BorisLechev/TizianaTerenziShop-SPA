@@ -51,10 +51,10 @@ export class AuthenticationService {
             const authData = new AuthenticationDataModel(authToken, decoded.unique_name, isAdmin, true);
             this.store.dispatch(new Authenticate(authData));
           } else {
-            this.toastr.error('Invalid token!', 'Please relogin again.');
+            this.toastr.warning('Invalid token!', 'Please relogin again.');
           }
         } catch (err) {
-          this.toastr.error('Invalid token!', 'Please relogin again.');
+          this.toastr.warning('Invalid token!', 'Please relogin again.');
         }
       }
   }

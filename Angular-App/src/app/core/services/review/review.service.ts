@@ -1,0 +1,40 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Review } from 'src/app/components/shared/models/Review';
+import { AppState } from '../../store/app.state';
+import { Store } from '@ngrx/store';
+import { ToastrService } from 'ngx-toastr';
+
+import { GetProductReviews, AddProductReview } from '../../store/products/products.actions';
+import { ResponseDataModel } from 'src/app/components/shared/models/ResponseDataModel';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ReviewService {
+  private readonly baseUrl = 'https://localhost:44301/api/reviews/';
+
+  constructor(
+    private http: HttpClient,
+    private store: Store<AppState>,
+    private toastr: ToastrService
+  ) { }
+
+  createReview(data: object, id: string) {
+    // return this.http.post(this.baseUrl + `create/${id}`, data);
+    this.http
+      .post(this.baseUrl + `create/${id}`, data)
+      .subscribe((res: ResponseDataModel) => {
+        this.store.dispatch(new AddProductReview(res.data, id));
+        this.toastr.success(res.message);
+      });
+  }
+
+  getAllProductReviews(id: string) {
+    // return this.http.get<Review[]>(this.baseUrl + `all/${id}`);
+    this.http.get<Review[]>(this.baseUrl + `all/${id}`)
+    .subscribe(reviews => {
+      this.store.dispatch(new GetProductReviews(reviews, id));
+    });
+  }
+}

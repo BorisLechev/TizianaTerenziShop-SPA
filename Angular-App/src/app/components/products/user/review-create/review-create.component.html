@@ -1,0 +1,40 @@
+<section class="review-container">
+    <form [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+      <legend>Leave a review</legend>
+      <article class="form-group">
+        <section class="form-group input-group">
+          <textarea class="form-control" formControlName="review"></textarea>
+        </section>
+        <section class="alert alert-danger hide" *ngIf="f.review.touched && f.review.errors?.required">
+          Review is required.
+        </section>
+        <section class="alert alert-danger" *ngIf="f.review.errors?.minlength">
+          Review must be at least 10 characters.
+        </section>
+        <section class="alert alert-danger" *ngIf="f.review.errors?.maxlength">
+          Review must be less than 1000 characters.
+        </section>
+      </article>
+      <section class="form-group">
+        <button class="btn btn-secondary" type="submit" [disabled]="!reviewForm.valid">Submit review</button>
+      </section>
+    </form>
+</section>
+<article class="comment-card-container col-md-8 review-style text-black" *ngFor="let review of reviews">
+  <main>
+    <p class="comment">{{ review.reviewText }}</p>
+    <!-- <button class="btn btn-danger float-right btn-sm custom-button"
+      *ngIf="authService.isAdmin() || review.creatorUsername === authService.getUsername()"
+      (click)="deleteReview(review._id)">
+      <img src="../../../../../assets/icons/trash-alt-regular.svg">
+    </button> -->
+  </main>
+  <footer class="comment-footer">
+    <cite class="text-capitalize footer-color">
+      "{{ review.issuerUsername }}"
+    </cite>
+    <span class="review-date footer-color">
+      {{ review.lastModified | date:'medium' }}
+    </span>
+  </footer>
+</article>

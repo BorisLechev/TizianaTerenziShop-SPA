@@ -8,7 +8,8 @@
 }
 
 .site-header.white {
-    background: rgb(255, 255, 255);
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 6px 12px 0 rgba(0, 0, 0, 0.176);
 }
 
 .header-container {
@@ -72,7 +73,7 @@
 }
 
 .menu {
-    margin: 0 -8px 0 0;
+    margin: 1rem -8px 0 0;
 }
 
 .menu-drop {
@@ -141,6 +142,7 @@
     display: flex;
     align-items: center;
     margin: 0;
+    margin-top: 1rem;
 }
 
 .cart {
@@ -184,7 +186,7 @@
     }
 
     .menu {
-        margin: -2px 0 0;
+        margin-top: 0;
     }
 
     .menu-icon {
@@ -295,6 +297,12 @@
 
     .icon-cart .white-cart {
         display: block;
+    }
+}
+
+@media screen and (max-width: 1100px) {
+    .list li {
+        margin: 0 10px;
     }
 }
 
