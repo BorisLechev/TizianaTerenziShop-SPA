@@ -14,12 +14,12 @@
 
         public string Picture { get; set; }
 
-        //public List<NoteServiceModel> Notes { get; set; }
-        public List<NoteServiceModel> TopNotes { get; set; }
+        public List<NoteServiceModel> Notes { get; set; }
+        //public List<TopNoteServiceModel> TopNotes { get; set; }
 
-        public List<NoteServiceModel> MiddleNotes { get; set; }
+        //public List<MiddleNoteServiceModel> MiddleNotes { get; set; }
 
-        public List<NoteServiceModel> BaseNotes { get; set; }
+        //public List<BaseNoteServiceModel> BaseNotes { get; set; }
 
         public int ProductTypeId { get; set; }
 

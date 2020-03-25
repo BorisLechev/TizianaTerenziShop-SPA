@@ -93,34 +93,34 @@
                         Picture = pictureUrl,
                         ProductTypeId = productType.Id,
                         ProductGroupId = productGroup.Id,
-                        //Notes = notes
-                        //    .Select(n => new NoteServiceModel
+                        Notes = notes
+                            .Select(n => new NoteServiceModel
+                            {
+                                Id = n.Id,
+                                Name = n.Name
+                            })
+                            .ToList(),
+                        //TopNotes = notes
+                        //    .Select(n => new TopNoteServiceModel
                         //    {
                         //        Id = n.Id,
                         //        Name = n.Name
                         //    })
                         //    .ToList(),
-                        TopNotes = notes
-                            .Select(n => new NoteServiceModel
-                            {
-                                Id = n.Id,
-                                Name = n.Name
-                            })
-                            .ToList(),
-                        MiddleNotes = notes
-                            .Select(n => new NoteServiceModel
-                            {
-                                Id = n.Id,
-                                Name = n.Name
-                            })
-                            .ToList(),
-                        BaseNotes = notes
-                            .Select(n => new NoteServiceModel
-                            {
-                                Id = n.Id,
-                                Name = n.Name
-                            })
-                            .ToList(),
+                        //MiddleNotes = notes
+                        //    .Select(n => new MiddleNoteServiceModel
+                        //    {
+                        //        Id = n.Id,
+                        //        Name = n.Name
+                        //    })
+                        //    .ToList(),
+                        //BaseNotes = notes
+                        //    .Select(n => new BaseNoteServiceModel
+                        //    {
+                        //        Id = n.Id,
+                        //        Name = n.Name
+                        //    })
+                        //    .ToList(),
                         YearOfManufacture = productBindingModel.YearOfManufacture
                     };
 

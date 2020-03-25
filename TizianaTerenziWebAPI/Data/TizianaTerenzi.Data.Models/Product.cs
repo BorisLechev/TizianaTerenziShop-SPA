@@ -7,10 +7,10 @@
     {
         public Product()
         {
-            //this.Notes = new List<ProductsNotes>();
-            this.TopNotes = new List<ProductsTopNotes>();
-            this.MiddleNotes = new List<ProductsMiddleNotes>();
-            this.BaseNotes = new List<ProductsBaseNotes>();
+            this.Notes = new List<ProductsNotes>();
+            //this.TopNotes = new List<ProductsTopNotes>();
+            //this.MiddleNotes = new List<ProductsMiddleNotes>();
+            //this.BaseNotes = new List<ProductsBaseNotes>();
             this.Reviews = new List<Review>();
         }
 
@@ -30,12 +30,12 @@
 
         public ProductGroup ProductGroup { get; set; }
 
-        //public ICollection<ProductsNotes> Notes { get; set; }
-        public ICollection<ProductsTopNotes> TopNotes { get; set; }
+        public ICollection<ProductsNotes> Notes { get; set; }
+        //public ICollection<ProductsTopNotes> TopNotes { get; set; }
 
-        public ICollection<ProductsMiddleNotes> MiddleNotes { get; set; }
+        //public ICollection<ProductsMiddleNotes> MiddleNotes { get; set; }
 
-        public ICollection<ProductsBaseNotes> BaseNotes { get; set; }
+        //public ICollection<ProductsBaseNotes> BaseNotes { get; set; }
 
         public ICollection<Review> Reviews { get; set; }
 
