@@ -12,6 +12,7 @@
     using TizianaTerenzi.Web.ViewModels.ProductGroups;
     using TizianaTerenzi.Web.ViewModels.Products;
     using TizianaTerenzi.Web.ViewModels.ProductTypes;
+    using TizianaTerenzi.WebAPI.Areas.Admin.Models.Products.BindingModels;
 
     public class MappingConfiguration : Profile
     {
@@ -20,9 +21,10 @@
             this.CreateMap<RegisterBindingModel, ApplicationUser>();
             this.CreateMap<FacebookUserData, ApplicationUser>();
 
-            this.CreateMap<Review, ReviewViewModel>()
-                .ForMember(dest => dest.ReviewText, opt => opt.MapFrom(src => src.Text))
+            this.CreateMap<Review, ReviewServiceModel>()
+                .ForMember(dest => dest.ReviewText, opt => opt.MapFrom(src => src.ReviewText))
                 .ForMember(dest => dest.IssuerUsername, opt => opt.MapFrom(src => src.Issuer.UserName));
+            this.CreateMap<ReviewServiceModel, ReviewViewModel>();
 
             this.CreateMap<Product, ProductServiceModel>()
                 .ForMember(dest => dest.Notes, opt => opt.MapFrom(src => src.Notes.Select(note => note.Note)));

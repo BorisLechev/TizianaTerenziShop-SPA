@@ -1,14 +1,13 @@
 ﻿namespace TizianaTerenzi.Services
 {
     using System.Collections.Generic;
-    using System.Linq;
     using System.Threading.Tasks;
-    using TizianaTerenzi.Data.Models;
+    using TizianaTerenzi.Services.Models;
 
     public interface IReviewsService
     {
-        Task<Review> CreateReviewAsync(string text, string creatorId, string productId);
+        Task<ReviewServiceModel> CreateReviewAsync(string text, string creatorId, string productId);
 
-        IQueryable<Review> GetProductReviews(string productId);
+        IEnumerable<ReviewServiceModel> GetProductReviews(string productId);
     }
 }

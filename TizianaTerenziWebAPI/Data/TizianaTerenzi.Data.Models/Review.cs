@@ -5,7 +5,7 @@
 
     public class Review : BaseModel<string>
     {
-        public string Text { get; set; }
+        public string ReviewText { get; set; }
 
         public string ProductId { get; set; }
 

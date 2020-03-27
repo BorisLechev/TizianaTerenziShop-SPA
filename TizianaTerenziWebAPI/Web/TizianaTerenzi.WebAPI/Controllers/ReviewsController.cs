@@ -13,6 +13,7 @@
     using TizianaTerenzi.Web.BindingModels;
     using TizianaTerenzi.Web.ViewModels;
 
+    [Route("api/[controller]/[action]")]
     public class ReviewsController : ApiController
     {
         private readonly IMapper mapper;
@@ -31,12 +32,12 @@
             this.userManager = userManager;
         }
 
-        [HttpGet]
+        [HttpGet("{productId}")]
         [ProducesDefaultResponseType]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        public ActionResult<IEnumerable<ReviewViewModel>> Get(string productId)
+        public ActionResult<IEnumerable<ReviewViewModel>> All(string productId)
         {
             if (!this.productsService.Exists(productId))
             {
@@ -57,7 +58,7 @@
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [AllowAnonymous]
-        public async Task<ActionResult<SuccessViewModel<ReviewViewModel>>> Post([FromRoute] string productId, [FromBody] CreateReviewBindingModel model)
+        public async Task<ActionResult<SuccessViewModel<ReviewViewModel>>> Create([FromRoute] string productId, [FromBody] CreateReviewBindingModel model)
         {
             if (!this.productsService.Exists(productId))
             {

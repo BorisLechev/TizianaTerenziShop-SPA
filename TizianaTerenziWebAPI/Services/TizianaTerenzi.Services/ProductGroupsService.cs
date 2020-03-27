@@ -14,9 +14,10 @@
 
         private readonly IMapper mapper;
 
-        public ProductGroupsService(IRepository<ProductGroup> productGroupsRepository)
+        public ProductGroupsService(IRepository<ProductGroup> productGroupsRepository, IMapper mapper)
         {
             this.productGroupsRepository = productGroupsRepository;
+            this.mapper = mapper;
         }
 
         public bool Any()

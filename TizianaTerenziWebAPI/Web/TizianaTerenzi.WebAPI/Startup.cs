@@ -127,7 +127,8 @@ namespace TizianaTerenzi.WebAPI
             services.AddScoped<IOrderStatusesService, OrderStatusesService>();
             services.AddScoped<ICloudinaryService, CloudinaryService>();
 
-            services.AddControllers()
+            services
+                .AddControllers()
                 .AddNewtonsoftJson();
         }
 

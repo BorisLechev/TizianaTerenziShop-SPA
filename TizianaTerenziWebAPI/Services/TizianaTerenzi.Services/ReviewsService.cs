@@ -1,25 +1,32 @@
 ﻿namespace TizianaTerenzi.Services
 {
+    using AutoMapper;
+    using Microsoft.EntityFrameworkCore;
     using System;
+    using System.Collections.Generic;
     using System.Linq;
     using System.Threading.Tasks;
     using TizianaTerenzi.Data.Common;
     using TizianaTerenzi.Data.Models;
+    using TizianaTerenzi.Services.Models;
 
     public class ReviewsService : IReviewsService
     {
         private readonly IRepository<Review> reviewsRepository;
 
-        public ReviewsService(IRepository<Review> reviewsRepository)
-        {
+        private readonly IMapper mapper;
+
+        public ReviewsService(IRepository<Review> reviewsRepository, IMapper mapper)
+        { 
             this.reviewsRepository = reviewsRepository;
+            this.mapper = mapper;
         }
 
-        public async Task<Review> CreateReviewAsync(string text, string creatorId, string productId)
+        public async Task<ReviewServiceModel> CreateReviewAsync(string text, string creatorId, string productId)
         {
             var review = new Review()
             {
-                Text = text,
+                ReviewText = text,
                 IssuerId = creatorId,
                 ProductId = productId,
                 LastModified = DateTime.UtcNow
@@ -28,15 +35,19 @@
             await this.reviewsRepository.AddAsync(review);
             await this.reviewsRepository.SaveChangesAsync();
 
-            return review;
+            var reviewServiceModel = this.mapper.Map<ReviewServiceModel>(review);
+
+            return reviewServiceModel;
         }
 
-        public IQueryable<Review> GetProductReviews(string productId)
+        public IEnumerable<ReviewServiceModel> GetProductReviews(string productId)
         {
             return this.reviewsRepository
              .All()
-             //.Include(r => r.Creator)
-             .Where(r => r.ProductId == productId);
+            .Include(r => r.Issuer)
+            .Where(r => r.ProductId == productId)
+            .Select(review => this.mapper.Map<ReviewServiceModel>(review))
+            .ToList();
         }
     }
 }
