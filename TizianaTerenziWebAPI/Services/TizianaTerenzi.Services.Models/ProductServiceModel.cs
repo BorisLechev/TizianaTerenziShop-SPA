@@ -29,8 +29,6 @@
 
         public ProductGroupServiceModel ProductGroup { get; set; }
 
-        public List<ReviewServiceModel> Reviews { get; set; }
-
         public int YearOfManufacture { get; set; }
     }
 }

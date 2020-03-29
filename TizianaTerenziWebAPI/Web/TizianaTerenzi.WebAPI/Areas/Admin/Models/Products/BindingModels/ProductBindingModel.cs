@@ -1,6 +1,5 @@
 ﻿namespace TizianaTerenzi.WebAPI.Areas.Admin.Models.Products.BindingModels
 {
-    using Microsoft.AspNetCore.Http;
     using System;
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
@@ -36,7 +35,7 @@
 
         [Required(ErrorMessage = "Picture URL is required.")]
         //[RegularExpression(pictureRegexPattern, ErrorMessage = pictureErrorMessage)]
-        public IFormFile Picture { get; set; }
+        public string Picture { get; set; }
 
         public IEnumerable<string> Notes { get; set; }
 
@@ -45,8 +44,6 @@
 
         //[Required(ErrorMessage = "Product group is required.")]
         public string ProductGroup { get; set; }
-
-        public IEnumerable<string> Reviews { get; set; }
 
         [Required(ErrorMessage = "Year is required.")]
         [Range(minimumYear, maximumYear, ErrorMessage = yearErrorMessage)]

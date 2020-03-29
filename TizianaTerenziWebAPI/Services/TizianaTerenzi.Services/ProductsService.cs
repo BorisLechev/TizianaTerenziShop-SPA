@@ -43,6 +43,14 @@
             await this.productsRepository.SaveChangesAsync();
         }
 
+        public async Task EditProductAsync(ProductServiceModel productServiceModel)
+        {
+            var product = this.mapper.Map<Product>(productServiceModel);
+
+            this.productsRepository.Update(product);
+            await this.productsRepository.SaveChangesAsync();
+        }
+
         public bool Exists(string productId)
         {
             return this.productsRepository.All().Any(product => product.Id == productId);

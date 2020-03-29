@@ -2,7 +2,6 @@
 {
     using System;
     using System.Collections.Generic;
-    using System.ComponentModel.DataAnnotations;
     using System.Linq;
     using System.Threading.Tasks;
     using AutoMapper;
@@ -10,6 +9,7 @@
     using Microsoft.AspNetCore.Mvc;
     using TizianaTerenzi.Services;
     using TizianaTerenzi.Services.Models;
+    using TizianaTerenzi.Web.ViewModels;
     using TizianaTerenzi.Web.ViewModels.Products;
     using TizianaTerenzi.WebAPI.Areas.Admin.Models.Products.BindingModels;
     using TizianaTerenzi.WebAPI.Controllers;
@@ -28,15 +28,18 @@
 
         private readonly INotesService notesService;
 
+        private readonly IProductsNotesService productsNotesService;
+
         private readonly ICloudinaryService cloudinaryService;
 
-        public ProductsController(IMapper mapper, IProductsService productsService, IProductGroupsService productGroupsService, IProductTypesService productTypesService, INotesService notesService, ICloudinaryService cloudinaryService)
+        public ProductsController(IMapper mapper, IProductsService productsService, IProductGroupsService productGroupsService, IProductTypesService productTypesService, INotesService notesService, IProductsNotesService productsNotesService, ICloudinaryService cloudinaryService)
         {
             this.mapper = mapper;
             this.productsService = productsService;
             this.productTypesService = productTypesService;
             this.productGroupsService = productGroupsService;
             this.notesService = notesService;
+            this.productsNotesService = productsNotesService;
             this.cloudinaryService = cloudinaryService;
         }
 
@@ -83,15 +86,15 @@
                         }
                     }
 
-                    string pictureUrl = await this.cloudinaryService.UploadPictureAsync(productBindingModel.Picture,
-                        productBindingModel.Name);
+                    //string pictureUrl = await this.cloudinaryService.UploadPictureAsync(productBindingModel.Picture,
+                    //    productBindingModel.Name);
 
                     var productServiceModel = new ProductServiceModel
                     {
                         Name = productBindingModel.Name,
                         Description = productBindingModel.Description,
                         Price = productBindingModel.Price,
-                        Picture = pictureUrl,
+                        Picture = productBindingModel.Picture,
                         ProductTypeId = productType.Id,
                         ProductGroupId = productGroup.Id,
                         Notes = notes
@@ -145,6 +148,110 @@
                         throw;
                     }
                 }
+            }
+
+            return Unauthorized();
+        }
+
+        [HttpPut("{productId}")]
+        [ProducesDefaultResponseType]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult<SuccessViewModel<ProductViewModel>>> Put([FromRoute] string productId, [FromBody] ProductBindingModel productBindingModel)
+        {
+            if (this.User.IsInRole("Administrator"))
+            {
+
+                if (!this.productsService.Exists(productId))
+                {
+                    //    //return BadRequest(new BadRequestViewModel
+                    //    //{
+                    //    //    Message = "Product with the given name already exists."
+                    //    //});
+                }
+
+                var productType = this.productTypesService.FindByNameAsync(productBindingModel.ProductType);
+                var productGroup = this.productGroupsService.FindByNameAsync(productBindingModel.ProductGroup);
+
+                if (productType != null && productGroup != null)
+                {
+                    var productServiceModel = this.productsService
+                        .GetAllProducts()
+                        .Single(product => product.Id == productId);
+
+                    if (productServiceModel.Name != productBindingModel.Name && this.productsService.GetAllProducts().Any(product => product.Name == productBindingModel.Name))
+                    {
+                        //return BadRequest(new BadRequestViewModel
+                        //{
+                        //    Message = "Product with the given name already exists."
+                        //});
+                    }
+
+                    var notes = new List<NoteServiceModel>();
+
+                    foreach (var noteName in productBindingModel.Notes)
+                    {
+                        var note = this.notesService.FindByName(noteName);
+
+                        if (note != null)
+                        {
+                            notes.Add(note);
+                        }
+
+                        else
+                        {
+                            //return BadRequest(new BadRequestViewModel
+                            //{
+                            //    Message = $"{noteName} note not found."
+                            //});
+                        }
+                    }
+
+                    await this.productsNotesService
+                       .DeleteProductNotesAsync(productId);
+
+                    productServiceModel.Name = productBindingModel.Name;
+                    productServiceModel.Description = productBindingModel.Description;
+                    productServiceModel.Price = productBindingModel.Price;
+                    productServiceModel.Picture = productBindingModel.Picture;
+                    productServiceModel.ProductTypeId = productType.Id;
+                    productServiceModel.ProductGroupId = productGroup.Id;
+                    productServiceModel.Notes = notes
+                            .Select(n => new NoteServiceModel
+                            {
+                                Id = n.Id,
+                                Name = n.Name
+                            })
+                            .ToList();
+                    productServiceModel.YearOfManufacture = productBindingModel.YearOfManufacture;
+
+                    try
+                    {
+                        await this.productsService.EditProductAsync(productServiceModel);
+                        var editedProductServiceModel = this.productsService
+                            .GetAllProducts()
+                            .Single(product => product.Name == productServiceModel.Name);
+
+                        var createdProductViewModel = this.mapper.Map<ProductViewModel>(editedProductServiceModel);
+
+                        return new SuccessViewModel<ProductViewModel>
+                        {
+                            Data = createdProductViewModel,
+                            Message = "Product edited successfully."
+                        };
+                    }
+                    catch (Exception)
+                    {
+
+                        throw;
+                    }
+                }
+
+                //return BadRequest(new BadRequestViewModel
+                //{
+                //    Message = "Category not found."
+                //});
             }
 
             return Unauthorized();

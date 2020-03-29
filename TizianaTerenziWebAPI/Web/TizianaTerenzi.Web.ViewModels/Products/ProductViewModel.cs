@@ -19,12 +19,9 @@
         //public IEnumerable<string> MiddleNotes { get; set; }
         //public IEnumerable<string> BaseNotes { get; set; }
 
-
         public string ProductType { get; set; }
 
         public string ProductGroup { get; set; }
-
-        public IEnumerable<string> Reviews { get; set; }
 
         public int YearOfManufacture { get; set; } // beshe DateTime
     }

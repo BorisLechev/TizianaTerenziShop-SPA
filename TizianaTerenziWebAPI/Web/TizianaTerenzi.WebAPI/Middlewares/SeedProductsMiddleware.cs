@@ -7,7 +7,6 @@
     using System.Collections.Generic;
     using System.Linq;
     using System.Threading.Tasks;
-    using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.Services;
     using TizianaTerenzi.Services.Models;
 
@@ -41,7 +40,7 @@
                     Name = "Ursa",
                     Description = "The story of this fragrance originates around Lake Como. A body of water in which the changing moon and the Ursa Major lying above the high mountains were reflected.Ursa Major is an oriental fragrance with soft aromatic freshness.A burst of crisp, green elemi contrasts with nutmeg, dried fruits and rhum.This gives way to an intense, woody heart of patchouli, incense and tobacco blended with vetiver and olibanum.Softened by an unexpected base of vanilla with strong oud buaya, leather and agarwood, this contemporary scent comes to life with an invigorating, warm aroma.",
                     Price = 240.00M,
-                    Picture = "https://images.harrods.com/product/tiziana-terenzi/ursa-major-perfume-extract_000000000005359086.jpg?dwn=500px:568px",
+                    Picture = "https://image.harrods.com/tiziana-terenzi-ursa-major-perfume-extract_14865836_23977964_600.jpg",
                     ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
                     ProductGroupId = productGroupsService.FindByNameAsync("Oriental Spicy").Id,
                     Notes = notesService
@@ -79,7 +78,7 @@
                     Name = "Porpora",
                     Description = "The inspiration behind this fragrance goes back to Paolo and Tiziana's childhood memories of time spent with their grandfather at their childhood house, watching Guglielmo pick the roses of their beautiful garden, and use them to make his precious absolutes, with wisdom and patience. It is on one of those nights that they saw a Super Moon, flaming and majestic, burst out from behind the flowery hillside. This creation was inspired by the magnificence of the famous Red Moon which sometimes leaps out, in a sudden fiery ball of light, from behind the horizon.",
                     Price = 280.00M,
-                    Picture = "https://images.harrods.com/product/tiziana-terenzi/porpora-extrait-de-parfum_000000000005690347.jpg?dwn=500px:568px",
+                    Picture = "https://image.harrods.com/tiziana-terenzi-porpora-extrait-de-parfum_14982797_24791429_600.jpg",
                     ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
                     ProductGroupId = productGroupsService.FindByNameAsync("Oriental Floral").Id,
                     Notes = notesService
@@ -155,7 +154,7 @@
                     Name = "Eclix",
                     Description = "At the end of a warm, sun-kissed summer, Paolo and Tiziana encountered a Black Moon for the very first time. This particular eclipse terrified them, making them feel as though the darkness has swallowed their dear friend the Moon. Their grandfather immediately understood how they were feeling and held them in a warm and protective embrace. This unforgettable emotion was the spark that created Eclix, the fragrance of the Black Moon and of reassuring love. A new creation that joins the Luna Collection, where the fairy-tale element of memory explores the lines between magic and reality.",
                     Price = 280.00M,
-                    Picture = "https://images.harrods.com/product/tiziana-terenzi/eclix-extrait-de-parfum_000000000005690346.jpg?dwn=500px:568px",
+                    Picture = "https://image.harrods.com/tiziana-terenzi-eclix-extrait-de-parfum_15131006_25653652_600.jpg",
                     ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
                     ProductGroupId = productGroupsService.FindByNameAsync("Floral Woody Musk").Id,
                     Notes = notesService
@@ -182,6 +181,120 @@
                 };
 
                 products.Add(eclix);
+
+                var halleBoppNotes = new string[] { "Sage", "Sandalwood", "Musk", "Ambergris", "Labdanum", "Geranium", "Patchouli", "Vanilla", "Nutmeg", "Cinnamon", "Lemon" };
+                //var eclixTopNotes = new string[] { "Almond", "Iris", "Vanilla", "Tangerine", "Lemon" };
+                //var eclixMiddleNotes = new string[] { "Lemon", "Violet", "White Lily", "Petitgrain" };
+                //var eclixBaseNotes = new string[] { "Sandalwood", "Cedar", "Orris", "Musk", "Amber" };
+
+                var halleBopp = new ProductServiceModel
+                {
+                    Name = "Halle Bopp",
+                    Description = "A celestial scent inspired by the Hale Bopp comet, this Tiziana Terenzi perfume encapsulates the meteor's supposed lucky qualities. Based upon a strong and warming cashmere, the extrait de parfum is imbued with the delectable qualities of vanilla through to traditional musk and patchouli.",
+                    Price = 360.00M,
+                    Picture = "https://image.harrods.com/tiziana-terenzi-hale-bopp-extrait-de-parfum_15086365_25191931_2048.jpg",
+                    ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
+                    ProductGroupId = productGroupsService.FindByNameAsync("Woody Spicy").Id,
+                    Notes = notesService
+                    .GetAllNotes()
+                    .Where(note => halleBoppNotes.Contains(note.Name))
+                    .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    .ToList(),
+                    //TopNotes = notesService
+                    //.GetAllNotes()
+                    //.Where(note => eclixTopNotes.Contains(note.Name))
+                    //.Select(note => new TopNoteServiceModel { Id = note.Id, Name = note.Name })
+                    //.ToList(),
+                    //MiddleNotes = notesService
+                    //.GetAllNotes()
+                    //.Where(note => eclixMiddleNotes.Contains(note.Name))
+                    //.Select(note => new MiddleNoteServiceModel { Id = note.Id, Name = note.Name })
+                    //.ToList(),
+                    //BaseNotes = notesService
+                    //.GetAllNotes()
+                    //.Where(note => eclixBaseNotes.Contains(note.Name))
+                    //.Select(note => new BaseNoteServiceModel { Id = note.Id, Name = note.Name })
+                    //.ToList(),
+                    YearOfManufacture = 2019
+                };
+
+                products.Add(halleBopp);
+
+                var tempelNotes = new string[] { "Indian Oud", "Ambergris", "Cambodian Oud", "Narcissus", "Lily-of-the-valley", "Magnolia" };
+                //var eclixTopNotes = new string[] { "Almond", "Iris", "Vanilla", "Tangerine", "Lemon" };
+                //var eclixMiddleNotes = new string[] { "Lemon", "Violet", "White Lily", "Petitgrain" };
+                //var eclixBaseNotes = new string[] { "Sandalwood", "Cedar", "Orris", "Musk", "Amber" };
+
+                var tempel = new ProductServiceModel
+                {
+                    Name = "Tempel",
+                    Description = "Inspired by a visiting comet that appears only once every decade, this Tiziana Terenzi perfume encapsulates the mystery and hypnotic power of the Tempel comet. Composed of a multitude of feminine florals and endlessly seductive amber, this perfume is for a powerful woman who wants a fragrance to match.",
+                    Price = 360.00M,
+                    Picture = "https://image.harrods.com/tiziana-terenzi-tempel-comet-extrait-de-parfum_15062359_25080734_600.jpg",
+                    ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
+                    ProductGroupId = productGroupsService.FindByNameAsync("Oriental Floral").Id,
+                    Notes = notesService
+                    .GetAllNotes()
+                    .Where(note => tempelNotes.Contains(note.Name))
+                    .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    .ToList(),
+                    //TopNotes = notesService
+                    //.GetAllNotes()
+                    //.Where(note => eclixTopNotes.Contains(note.Name))
+                    //.Select(note => new TopNoteServiceModel { Id = note.Id, Name = note.Name })
+                    //.ToList(),
+                    //MiddleNotes = notesService
+                    //.GetAllNotes()
+                    //.Where(note => eclixMiddleNotes.Contains(note.Name))
+                    //.Select(note => new MiddleNoteServiceModel { Id = note.Id, Name = note.Name })
+                    //.ToList(),
+                    //BaseNotes = notesService
+                    //.GetAllNotes()
+                    //.Where(note => eclixBaseNotes.Contains(note.Name))
+                    //.Select(note => new BaseNoteServiceModel { Id = note.Id, Name = note.Name })
+                    //.ToList(),
+                    YearOfManufacture = 2019
+                };
+
+                products.Add(tempel);
+
+                var orionNotes = new string[] { "Incense", "Amber", "Agarwood", "Musk", "Cedar", "Patchouli", "Birch", "Jasmine", "Thyme", "Bergamot", "Red currant", "Apple", "Pineapple" };
+                //var eclixTopNotes = new string[] { "Almond", "Iris", "Vanilla", "Tangerine", "Lemon" };
+                //var eclixMiddleNotes = new string[] { "Lemon", "Violet", "White Lily", "Petitgrain" };
+                //var eclixBaseNotes = new string[] { "Sandalwood", "Cedar", "Orris", "Musk", "Amber" };
+
+                var orion = new ProductServiceModel
+                {
+                    Name = "Orion",
+                    Description = "Orion is an intense, spicy Extrait de Parfum. Strong yet delicate, this luxury fragrance blends the sweetness of pineapple and crispy apple with spicy notes of thyme and patchouli. At the base, warm amber, musk and agarwood round out this breathtaking fragrance.",
+                    Price = 240.00M,
+                    Picture = "https://image.harrods.com/tiziana-terenzi-orion-extrait-de-parfum_14865846_23977965_600.jpg",
+                    ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
+                    ProductGroupId = productGroupsService.FindByNameAsync("Floral Woody Musk").Id,
+                    Notes = notesService
+                    .GetAllNotes()
+                    .Where(note => orionNotes.Contains(note.Name))
+                    .Select(note => new NoteServiceModel { Id = note.Id, Name = note.Name })
+                    .ToList(),
+                    //TopNotes = notesService
+                    //.GetAllNotes()
+                    //.Where(note => eclixTopNotes.Contains(note.Name))
+                    //.Select(note => new TopNoteServiceModel { Id = note.Id, Name = note.Name })
+                    //.ToList(),
+                    //MiddleNotes = notesService
+                    //.GetAllNotes()
+                    //.Where(note => eclixMiddleNotes.Contains(note.Name))
+                    //.Select(note => new MiddleNoteServiceModel { Id = note.Id, Name = note.Name })
+                    //.ToList(),
+                    //BaseNotes = notesService
+                    //.GetAllNotes()
+                    //.Where(note => eclixBaseNotes.Contains(note.Name))
+                    //.Select(note => new BaseNoteServiceModel { Id = note.Id, Name = note.Name })
+                    //.ToList(),
+                    YearOfManufacture = 2015
+                };
+
+                products.Add(orion);
 
                 await productsService.CreateProductsRangeAsync(products);
             }

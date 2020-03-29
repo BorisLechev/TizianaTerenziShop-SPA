@@ -12,7 +12,6 @@
     using TizianaTerenzi.Web.ViewModels.ProductGroups;
     using TizianaTerenzi.Web.ViewModels.Products;
     using TizianaTerenzi.Web.ViewModels.ProductTypes;
-    using TizianaTerenzi.WebAPI.Areas.Admin.Models.Products.BindingModels;
 
     public class MappingConfiguration : Profile
     {

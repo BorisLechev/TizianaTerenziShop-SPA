@@ -123,6 +123,7 @@ namespace TizianaTerenzi.WebAPI
             services.AddScoped<INotesService, NotesService>();
             services.AddScoped<IProductsService, ProductsService>();
             services.AddScoped<IReviewsService, ReviewsService>();
+            services.AddScoped<IProductsNotesService, ProductsNotesService>();
             services.AddScoped<IOrdersService, OrdersService>();
             services.AddScoped<IOrderStatusesService, OrderStatusesService>();
             services.AddScoped<ICloudinaryService, CloudinaryService>();
