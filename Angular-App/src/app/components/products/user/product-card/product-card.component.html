@@ -1,31 +1,32 @@
-<a (click)="productDetails()">
-    <section class="wrapper-item">
-        <section class="wrapper-item-inner">
-            <section class="product-image-container">
-                <a class="product-image-link" title="{{ product.name }}">
-                    <img class="product-image front" src="{{ product.picture }}" alt="{{ product.name }}">
-                    <img class="product-image back" src="{{ product.picture }}" alt="{{ product.name }}">
-                    <section class="image-overlay"></section>
-                </a>
-            </section>
-            <section class="actions">
-                <div class="link-actions"></div>
-                <button class="btn-cart">
-                    <span (click)="addToCart()">Add to Cart</span>
-                </button>
-            </section>
+<section class="wrapper-item">
+    <section class="wrapper-item-inner">
+        <section class="product-image-container" (click)="productDetails()">
+            <a class="product-image-link" title="{{ product.name }}">
+                <img class="product-image front" src="{{ product.picture }}" alt="{{ product.name }}">
+                <img class="product-image back" src="{{ product.picture }}" alt="{{ product.name }}">
+                <section class="image-overlay"></section>
+            </a>
         </section>
-        <section class="product-info">
-            <header>
-                <h6 class="product-name">
-                    <a title="{{ product.name }}">
-                        <span>{{ product.name }}</span>
-                    </a>
-                </h6>
-            </header>
-            <footer class="price-box">
-                <span class="price">EUR {{ product.price }}</span>
-            </footer>
+        <section class="actions">
+            <div class="link-actions"></div>
+            <button class="btn-cart" (click)="addToCart()">
+                <span>Add to Cart</span>
+            </button>
+            <button class="btn-edit" *ngIf="authService.isAuthenticated() && authService.isAdmin()" (click)="editProduct()">
+                <span>Edit Product</span>
+            </button>
         </section>
     </section>
-</a>
+    <section class="product-info">
+        <header>
+            <h6 class="product-name">
+                <a title="{{ product.name }}">
+                    <span>{{ product.name }}</span>
+                </a>
+            </h6>
+        </header>
+        <footer class="price-box">
+            <span class="price">EUR {{ product.price }}</span>
+        </footer>
+    </section>
+</section>

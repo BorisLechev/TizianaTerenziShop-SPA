@@ -15,7 +15,8 @@ export class NavigationComponent {
   constructor(
     public authService: AuthenticationService,
     private modalService: ModalService,
-    private bootstrapModalService: NgbModal) { }
+    private bootstrapModalService: NgbModal
+  ) { }
 
   openSidebar() {
     document.getElementById('menu-drop').style.transform = 'translateX(0%)';

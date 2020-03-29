@@ -1,4 +1,4 @@
-<main id="main">
+<main id="main" *ngIf="product; else notFound;">
     <section>
         <section class="section-product-details">
             <section class="container">
@@ -60,3 +60,6 @@
 
     </section>
 </main>
+<ng-template #notFound>
+    <app-not-found [message]="notFoundMessage"></app-not-found>
+</ng-template>  

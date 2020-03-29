@@ -1,7 +1,8 @@
-import { GET_ALL, CREATE_PRODUCT, DELETE_REVIEW, GET_PRODUCT_REVIEWS, ADD_REVIEW } from './products.actions';
+import { GET_ALL, CREATE_PRODUCT, DELETE_REVIEW, GET_PRODUCT_REVIEWS, ADD_REVIEW, EDIT_PRODUCT } from './products.actions';
 import { ProductsState } from './products.state';
 import { ProductModel } from 'src/app/components/shared/models/Product';
 import { Review } from 'src/app/components/shared/models/Review';
+import { EditProductModel } from 'src/app/components/shared/models/EditProduct';
   
 const initialState: ProductsState = {
     all: []
@@ -17,6 +18,12 @@ function addProduct(state: ProductsState, product: ProductModel) {
     return Object.assign({}, state, {
         all: [...state.all, product]
     });
+}
+
+function editProduct(state: ProductsState, product: EditProductModel) {
+  return Object.assign({}, state, {
+    all: [...state.all.filter(p => p.id !== product.id), product]
+  });
 }
 
 function getProductReviews(state: ProductsState, reviews: Review[], productId: string) {
@@ -64,6 +71,8 @@ export function productsReducer (state: ProductsState = initialState, action) {
             return getAllProducts(state, action.payload);
         case CREATE_PRODUCT:
             return addProduct(state, action.payload);
+	      case EDIT_PRODUCT:
+			      return editProduct(state, action.payload);
         case GET_PRODUCT_REVIEWS:
             return getProductReviews(state, action.reviews, action.productId);
         case ADD_REVIEW:

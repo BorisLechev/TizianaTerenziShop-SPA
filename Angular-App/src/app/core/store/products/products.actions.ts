@@ -1,9 +1,11 @@
 import { Action } from '@ngrx/store';
 import { ProductModel } from 'src/app/components/shared/models/Product';
 import { Review } from 'src/app/components/shared/models/Review';
+import { EditProductModel } from 'src/app/components/shared/models/EditProduct';
 
 export const GET_ALL = '[PRODUCTS] GET_ALL';
 export const CREATE_PRODUCT = '[PRODUCTS] CREATE';
+export const EDIT_PRODUCT = '[PRODUCTS] EDIT';
 export const ADD_REVIEW = '[PRODUCTS] ADD_REVIEW';
 export const GET_PRODUCT_REVIEWS = '[PRODUCTS] GET_PRODUCT_REVIEWS';
 export const DELETE_REVIEW = '[PRODUCTS] DELETE_REVIEW';
@@ -18,6 +20,12 @@ export class CreateProduct implements Action {
   readonly type: string = CREATE_PRODUCT;
 
   constructor (public payload: ProductModel) { }
+}
+
+export class EditProduct implements Action {
+  readonly type: string = EDIT_PRODUCT;
+
+  constructor (public payload: EditProductModel) { }
 }
 
 export class AddProductReview implements Action {

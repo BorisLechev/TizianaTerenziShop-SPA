@@ -4,7 +4,7 @@
         <span aria-hidden="true">&times;</span>
     </button>
 </div>
-<form [formGroup]="createProductForm" (ngSubmit)="createProduct()" enctype="multipart/form-data" action="api/upload">
+<form [formGroup]="createProductForm" (ngSubmit)="createProduct()" enctype="multipart/form-data">
     <div class="modal-body">
         <div class="container">
             <section class="form-group input-group">
@@ -82,7 +82,16 @@
             <section class="alert alert-danger" *ngIf="f.price.errors?.max">
                 Must be less than €2M
             </section>
-            <app-file-upload formControlName="picture"></app-file-upload>
+            <!-- <app-file-upload formControlName="picture"></app-file-upload> -->
+            <section class="form-group input-group">	           
+                <section class="input-group-prepend">	               
+                    <span class="input-group-text"><img src="../../../../../assets/icons/link-solid.svg"></span>
+                </section>	     
+                <input class="form-control" placeholder="Image Url" formControlName="picture">
+            </section>
+            <section class="alert alert-danger" *ngIf="f.picture.touched && f.picture.errors?.required">
+                This field is required
+            </section>
             <section class="alert alert-danger" *ngIf="f.picture.touched && f.picture.errors?.required">
                 This field is required
             </section>

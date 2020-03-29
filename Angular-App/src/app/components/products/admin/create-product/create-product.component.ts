@@ -5,7 +5,6 @@ import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { Subscription } from 'rxjs';
 import { Store, select } from '@ngrx/store';
 
-import { FragranceGroupsService } from 'src/app/core/services/fragranceGroups/fragrance-groups.service';
 import { AppState } from 'src/app/core/store/app.state';
 import { FragranceGroupModel } from 'src/app/components/shared/models/FragranceGroupModel';
 import { ProductService } from 'src/app/core/services/product/product.service';
@@ -32,14 +31,13 @@ export class CreateProductComponent implements OnInit, OnDestroy {
   constructor(
     private fb: FormBuilder,
     private router: Router,
-    private fragranceGroupsService: FragranceGroupsService,
     private productsService: ProductService,
     private store: Store<AppState>,
     public activeModal: NgbActiveModal
   ) { }
 
   ngOnInit(): void {
-    this.fragranceGroupsService.getAllFragranceGroups();
+    this.productsService.getAllFragranceGroups();
 
     this.productGroups$ = this.store
       .pipe(select(state => state.fragranceGroups.all))

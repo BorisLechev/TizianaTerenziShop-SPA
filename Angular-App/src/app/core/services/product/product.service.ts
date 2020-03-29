@@ -2,17 +2,21 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Store } from '@ngrx/store';
 import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 import { ProductModel } from 'src/app/components/shared/models/Product';
 import { CreateProductModel } from 'src/app/components/shared/models/CreateProductModel';
 import { AppState } from '../../store/app.state';
 import { GetRequestBegin, GetRequestEnd } from '../../store/http/http.actions';
-import { GetAllProducts } from '../../store/products/products.actions';
+import { GetAllProducts, EditProduct } from '../../store/products/products.actions';
 import { ResponseDataModel } from 'src/app/components/shared/models/ResponseDataModel';
 import { ProductTypesModel } from 'src/app/components/shared/models/ProductTypes';
 import { GetAllProductTypes } from '../../store/productTypes/productTypes.actions';
 import { NoteModel } from 'src/app/components/shared/models/Note';
 import { GetAllNotes } from '../../store/Notes/notes.actions';
+import { EditProductModel } from 'src/app/components/shared/models/EditProduct';
+import { FragranceGroupModel } from 'src/app/components/shared/models/FragranceGroupModel';
+import { GetAllFragranceGroups } from '../../store/fragranceGroups/fragranceGroups.actions';
 
 @Injectable({
   providedIn: 'root'
@@ -23,7 +27,9 @@ export class ProductService {
   constructor(
     private http: HttpClient,
     private store: Store<AppState>,
-    private router: Router) { }
+    private router: Router,
+    private toastr: ToastrService
+  ) { }
 
   getAllProducts() {
     this.store.dispatch(new GetRequestBegin());
@@ -40,7 +46,21 @@ export class ProductService {
       .post(this.baseUrl + 'admin/products', createProductModel)
       .subscribe((res: ResponseDataModel) => {
         this.router.navigate([this.baseUrl + 'all']);
+        this.toastr.success(res.message);
       });
+  }
+
+  editProduct(editProductModel: EditProductModel, productId: string) {
+    this.http
+    .put(this.baseUrl + `admin/products/${productId}`, editProductModel)
+    .subscribe((res: ResponseDataModel) => {
+      const product: EditProductModel = res.data;
+      // product.reviews = [];
+
+      this.store.dispatch(new EditProduct(product));
+      this.router.navigate([this.baseUrl + 'products/all']);
+      this.toastr.success(res.message);
+    });
   }
 
   getAllProductTypes() {
@@ -49,6 +69,14 @@ export class ProductService {
     .subscribe(productTypes => {
       this.store.dispatch(new GetAllProductTypes(productTypes));
     });
+  }
+
+  getAllFragranceGroups() {
+    this.http
+      .get<FragranceGroupModel[]>(this.baseUrl + 'productGroups/getAll')
+      .subscribe(fragranceGroups => {
+        this.store.dispatch(new GetAllFragranceGroups(fragranceGroups));
+      });
   }
 
   getAllNotes() {

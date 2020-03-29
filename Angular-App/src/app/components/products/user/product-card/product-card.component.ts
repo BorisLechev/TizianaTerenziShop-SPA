@@ -40,4 +40,8 @@ export class ProductCardComponent {
     this.store.dispatch(new AddToCart(productToAdd));
     this.router.navigate(['/cart']);
   }
+
+  editProduct() {
+    this.router.navigate([`/admin/product/edit/${this.product.id}`]);
+  }
 }

@@ -84,7 +84,8 @@
         visibility: visible;
     }
 
-    .btn-cart {
+    .btn-cart,
+    .btn-edit {
         display: inline-block;
         position: absolute;
         top: 65%; left: 50%;
@@ -108,6 +109,10 @@
         border-radius: 0;
         box-shadow: none;
         touch-action: manipulation;
+    }
+
+    .btn-edit {
+        padding: 0 15px !important;
     }
 
     .product-info {
@@ -168,7 +173,14 @@
     top: 50%;
 }
 
-.wrapper-item .btn-cart:hover {
+.wrapper-item:hover .btn-edit {
+    visibility: visible;
+    opacity: 1;
+    top: 30%;
+}
+
+.wrapper-item .btn-cart:hover,
+.wrapper-item .btn-edit:hover {
     background: rgb(145, 121, 43);
     color: white;
     border-color: rgb(145, 121, 43);

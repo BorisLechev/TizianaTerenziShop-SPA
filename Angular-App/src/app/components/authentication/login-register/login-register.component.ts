@@ -77,6 +77,7 @@ export class LoginRegisterComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         this.modalService.close('authentication-modal');
         localStorage.setItem('token', data['token']);
+        this.signInForm.reset();
         this.toastr.success('Successful login.');
         this.router.navigate(['/home']);
       });
@@ -124,6 +125,7 @@ export class LoginRegisterComponent implements OnInit, OnDestroy {
       .signUp(this.signUpForm.value)
       .subscribe((data) => {
         localStorage.setItem('token', data['token']);
+        this.signUpForm.reset();
         this.toastr.success('Successful registration.');
         this.modalService.close('authentication-modal');
         this.router.navigate(['/home']);

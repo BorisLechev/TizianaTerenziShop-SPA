@@ -18,6 +18,7 @@ import { Review } from 'src/app/components/shared/models/Review';
   styleUrls: ['./product-details.component.scss']
 })
 export class ProductDetailsComponent implements OnInit, OnDestroy {
+  public notFoundMessage = 'PRODUCT NOT FOUND';
   public productId: string;
   private products$: Subscription;
   public reviews$: Observable<Review[]>;
