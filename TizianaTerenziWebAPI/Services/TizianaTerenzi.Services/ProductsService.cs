@@ -51,9 +51,21 @@
             await this.productsRepository.SaveChangesAsync();
         }
 
+        public async Task DeleteProductAsync(string productId)
+        {
+            var product = this.productsRepository
+                .All()
+                .Single(product => product.Id == productId);
+
+            this.productsRepository.Delete(product);
+            await this.productsRepository.SaveChangesAsync();
+        }
+
         public bool Exists(string productId)
         {
-            return this.productsRepository.All().Any(product => product.Id == productId);
+            return this.productsRepository
+                .All()
+                .Any(product => product.Id == productId);
         }
 
         public IEnumerable<ProductServiceModel> GetAllProducts(string criteria = null)

@@ -16,11 +16,17 @@ namespace TizianaTerenzi.Services
 
         private readonly IRepository<Order> ordersRepository;
 
+        private readonly IRepository<OrderProduct> orderProductsRepository;
+
         private readonly IMapper mapper;
 
-        public OrdersService(IRepository<Order> ordersRepository, IMapper mapper, IOrderStatusesService orderStatusesService)
+        public OrdersService(
+            IRepository<Order> ordersRepository,
+            IRepository<OrderProduct> orderProductsRepository,
+            IMapper mapper, IOrderStatusesService orderStatusesService)
         {
             this.ordersRepository = ordersRepository;
+            this.orderProductsRepository = orderProductsRepository;
             this.mapper = mapper;
             this.orderStatusesService = orderStatusesService;
         }
@@ -48,6 +54,17 @@ namespace TizianaTerenzi.Services
                 .FirstAsync(o => o.Id == order.Id);
 
             return this.mapper.Map<OrderServiceModel>(createdOrder);
+        }
+
+        public async Task DeleteProductOrdersAsync(string productId)
+        {
+            var productOrders = this.orderProductsRepository
+                .All()
+                .Where(product => product.ProductId == productId)
+                .ToList();
+
+            this.orderProductsRepository.DeleteRange(productOrders);
+            await this.orderProductsRepository.SaveChangesAsync();
         }
 
         public bool Exists(string orderId)

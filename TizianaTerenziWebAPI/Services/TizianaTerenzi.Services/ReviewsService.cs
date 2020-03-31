@@ -49,5 +49,16 @@
             .Select(review => this.mapper.Map<ReviewServiceModel>(review))
             .ToList();
         }
+
+        public async Task DeleteProductReviewsAsync(string productId)
+        {
+            var reviews = this.reviewsRepository
+                .All()
+                .Where(product => product.ProductId == productId)
+                .ToList();
+
+            this.reviewsRepository.DeleteRange(reviews);
+            await this.reviewsRepository.SaveChangesAsync();
+        }
     }
 }

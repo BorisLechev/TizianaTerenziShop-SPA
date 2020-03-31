@@ -12,6 +12,8 @@
 
         Task EditProductAsync(ProductServiceModel product);
 
+        Task DeleteProductAsync(string productId);
+
         IEnumerable<ProductServiceModel> GetAllProducts(string criteria = null); // Product
 
         bool Any();

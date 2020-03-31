@@ -8,6 +8,8 @@
     {
         Task<ReviewServiceModel> CreateReviewAsync(string text, string creatorId, string productId);
 
+        Task DeleteProductReviewsAsync(string productId);
+
         IEnumerable<ReviewServiceModel> GetProductReviews(string productId);
     }
 }

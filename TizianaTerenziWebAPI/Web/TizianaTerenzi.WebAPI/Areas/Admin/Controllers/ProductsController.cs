@@ -30,9 +30,24 @@
 
         private readonly IProductsNotesService productsNotesService;
 
+        private readonly IReviewsService reviewsService;
+
+        private readonly IOrdersService ordersService;
+
+        private readonly IProductsNotesService productNotesService;
+
         private readonly ICloudinaryService cloudinaryService;
 
-        public ProductsController(IMapper mapper, IProductsService productsService, IProductGroupsService productGroupsService, IProductTypesService productTypesService, INotesService notesService, IProductsNotesService productsNotesService, ICloudinaryService cloudinaryService)
+        public ProductsController(
+            IMapper mapper,
+            IProductsService productsService,
+            IProductGroupsService productGroupsService,
+            IProductTypesService productTypesService,
+            INotesService notesService,
+            IProductsNotesService productsNotesService,
+            IReviewsService reviewsService,
+            IOrdersService ordersService,
+            ICloudinaryService cloudinaryService)
         {
             this.mapper = mapper;
             this.productsService = productsService;
@@ -40,6 +55,8 @@
             this.productGroupsService = productGroupsService;
             this.notesService = notesService;
             this.productsNotesService = productsNotesService;
+            this.reviewsService = reviewsService;
+            this.ordersService = ordersService;
             this.cloudinaryService = cloudinaryService;
         }
 
@@ -144,8 +161,11 @@
                     }
                     catch (Exception)
                     {
-
                         throw;
+                        //return BadRequest(new BadRequestViewModel
+                        //{
+                        //    Message = "Something went wrong."
+                        //});
                     }
                 }
             }
@@ -243,8 +263,11 @@
                     }
                     catch (Exception)
                     {
-
                         throw;
+                        //return BadRequest(new BadRequestViewModel
+                        //{
+                        //    Message = "Something went wrong."
+                        //});
                     }
                 }
 
@@ -252,6 +275,49 @@
                 //{
                 //    Message = "Category not found."
                 //});
+            }
+
+            return Unauthorized();
+        }
+
+        [HttpDelete("{productId}")]
+        [ProducesDefaultResponseType]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult> Delete(string productId)
+        {
+            if (this.User.IsInRole("Administrator"))
+            {
+
+                if (!this.productsService.Exists(productId))
+                {
+                    //    //return BadRequest(new BadRequestViewModel
+                    //    //{
+                    //    //    Message = "Product with the given id does not exist."
+                    //    //});
+                }
+
+                try
+                {
+                    await this.reviewsService.DeleteProductReviewsAsync(productId);
+                    await this.ordersService.DeleteProductOrdersAsync(productId);
+                    await this.productsNotesService.DeleteProductNotesAsync(productId);
+                    await this.productsService.DeleteProductAsync(productId);
+
+                    return Ok(new
+                    {
+                        Message = "Product deleted successfully."
+                    });
+                }
+                catch (Exception)
+                {
+                    throw;
+                    //return BadRequest(new BadRequestViewModel
+                    //{
+                    //    Message = "Something went wrong."
+                    //});
+                }
             }
 
             return Unauthorized();
