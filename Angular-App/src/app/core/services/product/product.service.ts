@@ -8,7 +8,7 @@ import { ProductModel } from 'src/app/components/shared/models/Product';
 import { CreateProductModel } from 'src/app/components/shared/models/CreateProductModel';
 import { AppState } from '../../store/app.state';
 import { GetRequestBegin, GetRequestEnd } from '../../store/http/http.actions';
-import { GetAllProducts, EditProduct } from '../../store/products/products.actions';
+import { GetAllProducts, EditProduct, DeleteProduct } from '../../store/products/products.actions';
 import { ResponseDataModel } from 'src/app/components/shared/models/ResponseDataModel';
 import { ProductTypesModel } from 'src/app/components/shared/models/ProductTypes';
 import { GetAllProductTypes } from '../../store/productTypes/productTypes.actions';
@@ -61,6 +61,16 @@ export class ProductService {
       this.router.navigate([this.baseUrl + 'products/all']);
       this.toastr.success(res.message);
     });
+  }
+
+  deleteProduct(productId: string, activeModal) {
+    this.http
+      .delete(this.baseUrl + `admin/products/${productId}`)
+      .subscribe((res: ResponseDataModel) => {
+        this.store.dispatch(new DeleteProduct(productId));
+        activeModal.close();
+        this.toastr.success(res.message);
+      });
   }
 
   getAllProductTypes() {

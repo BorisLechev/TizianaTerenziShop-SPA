@@ -15,6 +15,9 @@
             <button class="btn-edit" *ngIf="authService.isAuthenticated() && authService.isAdmin()" (click)="editProduct()">
                 <span>Edit Product</span>
             </button>
+            <button class="btn-delete" *ngIf="authService.isAuthenticated() && authService.isAdmin()" (click)="deleteProduct()">
+                <span>Delete Product</span>
+            </button>
         </section>
     </section>
     <section class="product-info">

@@ -6,6 +6,7 @@ import { EditProductModel } from 'src/app/components/shared/models/EditProduct';
 export const GET_ALL = '[PRODUCTS] GET_ALL';
 export const CREATE_PRODUCT = '[PRODUCTS] CREATE';
 export const EDIT_PRODUCT = '[PRODUCTS] EDIT';
+export const DELETE_PRODUCT = '[PRODUCTS] DELETE';
 export const ADD_REVIEW = '[PRODUCTS] ADD_REVIEW';
 export const GET_PRODUCT_REVIEWS = '[PRODUCTS] GET_PRODUCT_REVIEWS';
 export const DELETE_REVIEW = '[PRODUCTS] DELETE_REVIEW';
@@ -26,6 +27,12 @@ export class EditProduct implements Action {
   readonly type: string = EDIT_PRODUCT;
 
   constructor (public payload: EditProductModel) { }
+}
+
+export class DeleteProduct implements Action {
+  readonly type: string = DELETE_PRODUCT;
+
+  constructor (public productId: string) { }
 }
 
 export class AddProductReview implements Action {

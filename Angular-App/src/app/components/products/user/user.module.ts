@@ -8,12 +8,14 @@ import { ReviewCreateComponent } from './review-create/review-create.component';
 import { ProductReviewsComponent } from './product-reviews/product-reviews.component';
 import { AdminModule } from '../admin/admin.module';
 import { SharedModule } from '../../shared/shared.module';
+import { DeleteProductModalComponent } from './delete-product-modal/delete-product-modal.component';
 
 @NgModule({
   declarations: [
     ProductDetailsComponent,
     ReviewCreateComponent,
-    ProductReviewsComponent
+    ProductReviewsComponent,
+    DeleteProductModalComponent
   ],
   imports: [
     CommonModule,

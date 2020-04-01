@@ -1,4 +1,4 @@
-import { GET_ALL, CREATE_PRODUCT, DELETE_REVIEW, GET_PRODUCT_REVIEWS, ADD_REVIEW, EDIT_PRODUCT } from './products.actions';
+import { GET_ALL, CREATE_PRODUCT, DELETE_REVIEW, GET_PRODUCT_REVIEWS, ADD_REVIEW, EDIT_PRODUCT, DELETE_PRODUCT } from './products.actions';
 import { ProductsState } from './products.state';
 import { ProductModel } from 'src/app/components/shared/models/Product';
 import { Review } from 'src/app/components/shared/models/Review';
@@ -23,6 +23,12 @@ function addProduct(state: ProductsState, product: ProductModel) {
 function editProduct(state: ProductsState, product: EditProductModel) {
   return Object.assign({}, state, {
     all: [...state.all.filter(p => p.id !== product.id), product]
+  });
+}
+
+function deleteProduct(state: ProductsState, productId: string) {
+  return Object.assign({}, state, {
+    all: state.all.filter(p => p.id !== productId)
   });
 }
 
@@ -68,19 +74,21 @@ function getProductReviews(state: ProductsState, reviews: Review[], productId: s
 export function productsReducer (state: ProductsState = initialState, action) {
     switch (action.type) {
         case GET_ALL:
-            return getAllProducts(state, action.payload);
+          return getAllProducts(state, action.payload);
         case CREATE_PRODUCT:
-            return addProduct(state, action.payload);
+          return addProduct(state, action.payload);
 	      case EDIT_PRODUCT:
-			      return editProduct(state, action.payload);
+          return editProduct(state, action.payload);
+        case DELETE_PRODUCT:
+          return deleteProduct(state, action.productId);
         case GET_PRODUCT_REVIEWS:
-            return getProductReviews(state, action.reviews, action.productId);
+          return getProductReviews(state, action.reviews, action.productId);
         case ADD_REVIEW:
-            return addProductReview(state, action.review, action.productId);
+          return addProductReview(state, action.review, action.productId);
         case DELETE_REVIEW:
-            return deleteProductReview(state, action.reviewId, action.productId);
+          return deleteProductReview(state, action.reviewId, action.productId);
         default:
-        return state;
+          return state;
     }
 }
   

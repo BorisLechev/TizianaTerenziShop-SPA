@@ -85,7 +85,8 @@
     }
 
     .btn-cart,
-    .btn-edit {
+    .btn-edit,
+    .btn-delete {
         display: inline-block;
         position: absolute;
         top: 65%; left: 50%;
@@ -113,6 +114,10 @@
 
     .btn-edit {
         padding: 0 15px !important;
+    }
+
+    .btn-delete {
+        padding: 0 5px !important;
     }
 
     .product-info {
@@ -167,23 +172,33 @@
     }
 }
 
-.wrapper-item:hover .btn-cart {
+.wrapper-item:hover .btn-cart,
+.wrapper-item:hover .btn-edit,
+.wrapper-item:hover .btn-delete {
     visibility: visible;
     opacity: 1;
     top: 50%;
 }
 
 .wrapper-item:hover .btn-edit {
-    visibility: visible;
-    opacity: 1;
-    top: 30%;
+    top: 30% !important;
+}
+
+.wrapper-item:hover .btn-delete {
+    top: 10% !important;
 }
 
 .wrapper-item .btn-cart:hover,
 .wrapper-item .btn-edit:hover {
     background: rgb(145, 121, 43);
-    color: white;
+    color: rgb(255, 255, 255);
     border-color: rgb(145, 121, 43);
+}
+
+.wrapper-item .btn-delete:hover {
+    background: rgb(255, 0, 0);
+    color: rgb(255, 255, 255);
+    border-color: rgb(255, 0, 0);
 }
 
 .wrapper-item-inner,
