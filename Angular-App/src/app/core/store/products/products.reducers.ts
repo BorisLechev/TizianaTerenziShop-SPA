@@ -43,52 +43,52 @@ function getProductReviews(state: ProductsState, reviews: Review[], productId: s
     return Object.assign({}, state, {
       all: allProductsCopy
     });
-  }
+}
   
-  function addProductReview(state: ProductsState, review: Review, productId: string) {
-    const allProductsCopy = state.all.slice();
-    const product = allProductsCopy.find(p => p.id === productId);
+function addProductReview(state: ProductsState, review: Review, productId: string) {
+  const allProductsCopy = state.all.slice();
+  const product = allProductsCopy.find(p => p.id === productId);
 
-    if (product) {
-      product.reviews.push(review);
-    }
-  
-    return Object.assign({}, state, {
-      all: allProductsCopy
-    });
+  if (product) {
+    product.reviews.push(review);
   }
-  
-  function deleteProductReview(state: ProductsState, reviewId: string, productId: string) {
-    const allProductsCopy = state.all.slice();
-    const product = allProductsCopy.find(p => p.id === productId);
 
-    if (product) {
-      product.reviews = product.reviews.filter(r => r.id !== reviewId);
-    }
+  return Object.assign({}, state, {
+    all: allProductsCopy
+  });
+}
   
-    return Object.assign({}, state, {
-      all: allProductsCopy
-    });
+function deleteProductReview(state: ProductsState, reviewId: string, productId: string) {
+  const allProductsCopy = state.all.slice();
+  const product = allProductsCopy.find(p => p.id === productId);
+
+  if (product) {
+    product.reviews = product.reviews.filter(r => r.id !== reviewId);
   }
+
+  return Object.assign({}, state, {
+    all: allProductsCopy
+  });
+}
   
 export function productsReducer (state: ProductsState = initialState, action) {
-    switch (action.type) {
-        case GET_ALL:
-          return getAllProducts(state, action.payload);
-        case CREATE_PRODUCT:
-          return addProduct(state, action.payload);
-	      case EDIT_PRODUCT:
-          return editProduct(state, action.payload);
-        case DELETE_PRODUCT:
-          return deleteProduct(state, action.productId);
-        case GET_PRODUCT_REVIEWS:
-          return getProductReviews(state, action.reviews, action.productId);
-        case ADD_REVIEW:
-          return addProductReview(state, action.review, action.productId);
-        case DELETE_REVIEW:
-          return deleteProductReview(state, action.reviewId, action.productId);
-        default:
-          return state;
-    }
+  switch (action.type) {
+      case GET_ALL:
+        return getAllProducts(state, action.payload);
+      case CREATE_PRODUCT:
+        return addProduct(state, action.payload);
+      case EDIT_PRODUCT:
+        return editProduct(state, action.payload);
+      case DELETE_PRODUCT:
+        return deleteProduct(state, action.productId);
+      case GET_PRODUCT_REVIEWS:
+        return getProductReviews(state, action.reviews, action.productId);
+      case ADD_REVIEW:
+        return addProductReview(state, action.review, action.productId);
+      case DELETE_REVIEW:
+        return deleteProductReview(state, action.reviewId, action.productId);
+      default:
+        return state;
+  }
 }
   

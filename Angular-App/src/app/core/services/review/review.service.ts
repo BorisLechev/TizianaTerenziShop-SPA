@@ -30,11 +30,12 @@ export class ReviewService {
       });
   }
 
-  getAllProductReviews(id: string) {
+  getAllProductReviews(productId: string) {
     // return this.http.get<Review[]>(this.baseUrl + `all/${id}`);
-    this.http.get<Review[]>(this.baseUrl + `all/${id}`)
+    this.http
+    .get<Review[]>(this.baseUrl + `all/${productId}`)
     .subscribe(reviews => {
-      this.store.dispatch(new GetProductReviews(reviews, id));
+      this.store.dispatch(new GetProductReviews(reviews, productId));
     });
   }
 }

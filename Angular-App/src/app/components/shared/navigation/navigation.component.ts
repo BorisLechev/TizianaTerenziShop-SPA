@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
+import { Router } from '@angular/router';
 
 import { CreateProductComponent } from '../../products/admin/create-product/create-product.component';
 import { AuthenticationService } from 'src/app/core/services/authentication/authentication.service';
@@ -15,7 +15,7 @@ export class NavigationComponent {
   constructor(
     public authService: AuthenticationService,
     private modalService: ModalService,
-    private bootstrapModalService: NgbModal
+    private router: Router
   ) { }
 
   openSidebar() {
@@ -34,8 +34,8 @@ export class NavigationComponent {
     this.modalService.close(id);
   }
 
-  openCreateProductModal() {
-    const modalRef = this.bootstrapModalService.open(CreateProductComponent);
+  createProduct() {
+    this.router.navigate(['/admin/product/create']);
   }
 
   logout() {

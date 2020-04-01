@@ -5,7 +5,6 @@ import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 
-import { faCoffee } from '@fortawesome/free-solid-svg-icons';
 import { FacebookLoginModel } from '../../shared/models/FacebookLoginModel';
 import { GoogleLoginModel } from '../../shared/models/GoogleLoginModel';
 import { ModalService } from 'src/app/core/services/modal/modal.service';
@@ -19,7 +18,6 @@ import { AuthenticationService } from 'src/app/core/services/authentication/auth
 export class LoginRegisterComponent implements OnInit, OnDestroy {
   signInForm;
   signUpForm;
-  faCoffee = faCoffee;
   private signIn$: Subscription;
   private signUp$: Subscription;
   private googleUserData: any[] = [];
