@@ -5,7 +5,7 @@ export class ProductModel {
     name: string;
     description: string;
     productType: string;
-    productGroup: string;
+    fragranceGroup: string;
     notes: string[];
     price: number;
     quantity: number;

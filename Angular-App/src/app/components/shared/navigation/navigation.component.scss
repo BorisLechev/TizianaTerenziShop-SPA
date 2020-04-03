@@ -62,6 +62,10 @@
     border-style: none;
 }
 
+.black {
+    filter: invert(1) !important;
+}
+
 .links-container {
     flex: 0 0 66.66667%;
     max-width: 66.66667%;
@@ -159,10 +163,6 @@
     display: block;
 }
 
-.icon-cart .white-cart {
-    display: none;
-}
-
 .icon-cart .black-cart {
     max-width: 100%;
     height: auto;
@@ -197,7 +197,6 @@
         font-weight: 500;
         letter-spacing: 1.5px;
         text-transform: uppercase;
-        color: rgb(255, 255, 255);
     }
 
     .menu-drop {
@@ -289,14 +288,6 @@
 
     .cart {
         transition: opacity 0.3s ease;
-    }
-
-    .icon-cart .black-cart {
-        display: none;
-    }
-
-    .icon-cart .white-cart {
-        display: block;
     }
 }
 

@@ -28,13 +28,15 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
     this.orders$ = this.store
       .pipe(select(state => state))
       .subscribe(state => {
-        this.orders = state.orders
-          .userOrders.sort((a: OrderModel, b: OrderModel) => +new Date(b.issuedOn) - +new Date(a.issuedOn));
+          this.orders = state.orders.userOrders
+            .sort((a: OrderModel, b: OrderModel) => +new Date(b.issuedOn) - +new Date(a.issuedOn));
       });
   }
 
   ngOnDestroy() {
-    this.orders$.unsubscribe();
+    if (this.orders$) {
+      this.orders$.unsubscribe();
+    }
   }
 
   toLocaleString(date) {

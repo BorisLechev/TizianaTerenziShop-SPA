@@ -3,6 +3,7 @@ import { Subscription } from 'rxjs';
 import { Store, select } from '@ngrx/store';
 import { AppState } from 'src/app/core/store/app.state';
 import { ProductInCartModel } from '../shared/models/ProductInTheCart';
+import { OrdersService } from 'src/app/core/services/orders/orders.service';
 
 @Component({
   selector: 'app-payment',
@@ -15,7 +16,8 @@ export class PaymentComponent implements OnInit {
   products$: Subscription;
   
   constructor(
-    private store: Store<AppState>
+    private store: Store<AppState>,
+    private orderService: OrdersService
   ) { }
 
   ngOnInit(): void {
@@ -46,4 +48,19 @@ export class PaymentComponent implements OnInit {
         this.totalSum = total;
       });
   }
+
+  // checkOut() {
+  //   const productList = [];
+
+  //   for (const pr of this.products) {
+  //     productList.push({
+  //       id: pr.id,
+  //       name: pr.name,
+  //       quantity: pr.quantity,
+  //       price: pr.price
+  //     });
+  //   }
+
+  //   this.orderService.submitOrder(productList);
+  // }
 }

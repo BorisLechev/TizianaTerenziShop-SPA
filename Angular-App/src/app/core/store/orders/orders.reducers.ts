@@ -3,8 +3,8 @@ import { OrderModel } from 'src/app/components/shared/models/Order';
 import { SUBMIT_ORDER, GET_USER_ORDERS } from './orders.actions';
 
 const initialState: OrdersState = {
-    userOrders: [],
-}
+  userOrders: []
+};
 
 function getUserOrders(state: OrdersState, orders: OrderModel[]) {
   return Object.assign({}, state, {
@@ -13,9 +13,9 @@ function getUserOrders(state: OrdersState, orders: OrderModel[]) {
 }
 
 function submitOrder(state: OrdersState, order: OrderModel) {
-    return Object.assign({}, state, {
-      userOrders: [...state.userOrders, order]
-    });
+  return Object.assign({}, state, {
+    userOrders: [...state.userOrders, order]
+  });
 }
 
 export function ordersReducer(state: OrdersState = initialState, action) {

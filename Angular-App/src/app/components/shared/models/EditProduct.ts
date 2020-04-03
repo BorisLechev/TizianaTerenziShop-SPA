@@ -5,7 +5,7 @@ export class EditProductModel {
         public description: string,
         public price: number,
         public productType: string,
-        public productGroup: string,
+        public fragranceGroup: string,
         public picture: string,
         public notes: string[],
         public yearOfManufacture: number

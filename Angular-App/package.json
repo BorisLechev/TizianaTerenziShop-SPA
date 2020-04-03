@@ -25,9 +25,9 @@
     "@ng-select/ng-select": "^3.7.3",
     "@ngrx/store": "^8.6.0",
     "@types/jquery": "^3.3.33",
+    "angular-bootstrap-md": "^9.0.0",
     "angularx-social-login": "^2.2.1",
     "bootstrap": "^4.4.1",
-    "font-awesome": "^4.7.0",
     "i": "^0.3.6",
     "jquery": "^3.4.1",
     "jwt-decode": "^2.2.0",
@@ -39,8 +39,8 @@
     "zone.js": "~0.10.2"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "~0.900.7",
-    "@angular/cli": "~9.0.7",
+    "@angular-devkit/build-angular": "~0.901.0",
+    "@angular/cli": "~9.1.0",
     "@angular/compiler-cli": "~9.1.0",
     "@angular/language-service": "~9.1.0",
     "@types/jasmine": "~3.3.8",

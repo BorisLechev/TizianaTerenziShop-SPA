@@ -4,7 +4,7 @@ export class CreateProductModel {
         public description: string,
         public price: number,
         public productType: string,
-        public productGroup: string,
+        public fragranceGroup: string,
         public picture: File,
         public notes: string[],
         public yearOfManufacture: number

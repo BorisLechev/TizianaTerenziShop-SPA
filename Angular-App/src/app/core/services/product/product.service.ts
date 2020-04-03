@@ -34,7 +34,8 @@ export class ProductService {
   getAllProducts() {
     this.store.dispatch(new GetRequestBegin());
 
-    return this.http.get<ProductModel[]>(this.baseUrl + 'products/all')
+    return this.http
+      .get<ProductModel[]>(this.baseUrl + 'products/all')
       .subscribe(products => {
         this.store.dispatch(new GetAllProducts(products));
         this.store.dispatch(new GetRequestEnd());
@@ -43,7 +44,7 @@ export class ProductService {
 
   createProduct(createProductModel: CreateProductModel) {
     this.http
-      .post(this.baseUrl + 'admin/products', createProductModel)
+      .post(this.baseUrl + 'admin/products/create', createProductModel)
       .subscribe((res: ResponseDataModel) => {
         this.router.navigate([this.baseUrl + 'all']);
         this.toastr.success(res.message);
@@ -52,7 +53,7 @@ export class ProductService {
 
   editProduct(editProductModel: EditProductModel, productId: string) {
     this.http
-    .put(this.baseUrl + `admin/products/${productId}`, editProductModel)
+    .put(this.baseUrl + `admin/products/edit/${productId}`, editProductModel)
     .subscribe((res: ResponseDataModel) => {
       const product: EditProductModel = res.data;
       // product.reviews = [];
@@ -65,7 +66,7 @@ export class ProductService {
 
   deleteProduct(productId: string, activeModal) {
     this.http
-      .delete(this.baseUrl + `admin/products/${productId}`)
+      .delete(this.baseUrl + `admin/products/delete/${productId}`)
       .subscribe((res: ResponseDataModel) => {
         this.store.dispatch(new DeleteProduct(productId));
         activeModal.close();
@@ -75,7 +76,7 @@ export class ProductService {
 
   getAllProductTypes() {
     this.http
-    .get<ProductTypesModel[]>(this.baseUrl + 'productTypes/getAll')
+    .get<ProductTypesModel[]>(this.baseUrl + 'productTypes/all')
     .subscribe(productTypes => {
       this.store.dispatch(new GetAllProductTypes(productTypes));
     });
@@ -83,7 +84,7 @@ export class ProductService {
 
   getAllFragranceGroups() {
     this.http
-      .get<FragranceGroupModel[]>(this.baseUrl + 'productGroups/getAll')
+      .get<FragranceGroupModel[]>(this.baseUrl + 'fragranceGroups/all')
       .subscribe(fragranceGroups => {
         this.store.dispatch(new GetAllFragranceGroups(fragranceGroups));
       });
@@ -91,7 +92,7 @@ export class ProductService {
 
   getAllNotes() {
     this.http
-    .get<NoteModel[]>(this.baseUrl + 'notes/getAll')
+    .get<NoteModel[]>(this.baseUrl + 'notes/all')
     .subscribe(notes => {
       this.store.dispatch(new GetAllNotes(notes));
     });

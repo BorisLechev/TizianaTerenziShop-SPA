@@ -1,5 +1,4 @@
 <section>
-
     <section class="container">
         <header>
             <h3 class="title">My Orders</h3>
@@ -22,7 +21,7 @@
                                 <td>{{ i + 1 }}</td>
                                 <td>{{ order.orderProducts[index].name }}</td>
                                 <td>{{ toLocaleString(order.issuedOn) }} UTC</td>
-                                <td>€ {{ order.orderProducts[index].price.toFixed(2) }}</td>
+                                <td>€ {{ (order.orderProducts[index].price * order.orderProducts[index].quantity).toFixed(2) }}</td>
                                 <td><a routerLink="/orders/details/{{order.id}}" class="btn btn-outline-warning btn-sm">View</a></td>
                             </tr>
                         </tbody>

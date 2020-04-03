@@ -8,7 +8,7 @@ import { CartProductModel } from 'src/app/components/shared/models/CartProduct';
 import { Store } from '@ngrx/store';
 import { AppState } from 'src/app/core/store/app.state';
 import { AddToCart } from 'src/app/core/store/cart/cart.actions';
-import { DeleteProductModalComponent } from '../delete-product-modal/delete-product-modal.component';
+import { DeleteProductModalComponent } from '../../admin/delete-product-modal/delete-product-modal.component';
 
 @Component({
   selector: 'app-product-card',
@@ -26,12 +26,6 @@ export class ProductCardComponent {
     private modalService: NgbModal
   ) { }
 
-  productDetails() {
-    // if (this.authService.isAuthenticated()) {
-      this.router.navigate([`/user/fragrance/details/${this.product.id}`]);
-    // }
-  }
-
   addToCart() {
     const productToAdd = new CartProductModel (
       this.product.id,
@@ -42,10 +36,6 @@ export class ProductCardComponent {
       
     this.store.dispatch(new AddToCart(productToAdd));
     this.router.navigate(['/cart']);
-  }
-
-  editProduct() {
-    this.router.navigate([`/admin/product/edit/${this.product.id}`]);
   }
 
   deleteProduct() {

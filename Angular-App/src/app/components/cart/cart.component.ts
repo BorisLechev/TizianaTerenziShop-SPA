@@ -78,37 +78,37 @@ export class CartComponent implements OnInit, OnDestroy {
     this.store.dispatch(new RemoveFromCart(id));
   }
 
-  // checkOut() {
-  //   const productList = [];
-
-  //   for (const pr of this.products) {
-  //     productList.push({
-  //       id: pr.id,
-  //       name: pr.name,
-  //       quantity: pr.quantity,
-  //       price: pr.price
-  //     });
-  //   }
-
-  //   this.orderService.submitOrder(productList);
-  // }
   checkOut() {
-    // const productList = [];
+    const productList = [];
 
-    // for (const pr of this.products) {
-    //   productList.push(new PaymentModel(
-    //     pr.id,
-    //     pr.name,
-    //     pr.picture,
-    //     pr.quantity,
-    //     pr.price,
-    //     this.totalSum
-    //   ));
-    // }
-      
-    // this.store.dispatch(new AddToPaymentPage(productList));
-    this.router.navigate(['/payment']);
+    for (const pr of this.products) {
+      productList.push({
+        id: pr.id,
+        name: pr.name,
+        quantity: pr.quantity,
+        price: pr.price
+      });
+    }
+
+    this.orderService.submitOrder(productList);
   }
+  // checkOut() {
+  //   // const productList = [];
+
+  //   // for (const pr of this.products) {
+  //   //   productList.push(new PaymentModel(
+  //   //     pr.id,
+  //   //     pr.name,
+  //   //     pr.picture,
+  //   //     pr.quantity,
+  //   //     pr.price,
+  //   //     this.totalSum
+  //   //   ));
+  //   // }
+      
+  //   // this.store.dispatch(new AddToPaymentPage(productList));
+  //   // this.router.navigate(['/payment']);
+  // }
 
   ngOnDestroy() {
     if (this.products$) {

@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { CreateProductComponent } from '../../products/admin/create-product/create-product.component';
 import { AuthenticationService } from 'src/app/core/services/authentication/authentication.service';
 import { ModalService } from 'src/app/core/services/modal/modal.service';
 
@@ -32,10 +31,6 @@ export class NavigationComponent {
 
   closeModal(id: string) {
     this.modalService.close(id);
-  }
-
-  createProduct() {
-    this.router.navigate(['/admin/product/create']);
   }
 
   logout() {

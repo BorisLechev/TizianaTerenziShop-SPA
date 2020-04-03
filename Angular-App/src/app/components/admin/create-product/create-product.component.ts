@@ -20,7 +20,6 @@ import { NotesService } from 'src/app/core/services/notes/notes.service';
 export class CreateProductComponent implements OnInit, OnDestroy {
   createProductForm;
   public fragranceGroups: FragranceGroupModel[];
-  // public productGroups: FragranceGroupModel[];
   public productTypes: ProductTypesModel[];
   public notes: NoteModel[];
   private fragranceGroups$: Subscription;
@@ -62,7 +61,7 @@ export class CreateProductComponent implements OnInit, OnDestroy {
       // какво има в полето и валидатори required, че е зад. полето във втори масив, защото иначе 3-я аргумент е асинхронен валидатор
       name: ['', [Validators.required, Validators.pattern(/^[A-Z][\s\S]{2,25}$/)]], // отива в formControlName на input fullName
       productType: [null],
-      productGroup: [null],
+      fragranceGroup: [null],
       notes: this.fb.array([]),
       description: ['', [Validators.required, Validators.minLength(20), Validators.maxLength(1000)]],
       price: ['', [Validators.required, Validators.min(10), Validators.max(2000000)]],

@@ -7,13 +7,15 @@ import { CreateProductComponent } from './create-product/create-product.componen
 import { EditProductComponent } from './edit-product/edit-product.component';
 import { AdminRoutingModule } from './admin-routing.module';
 import { FileUploadComponent } from './file-upload/file-upload.component';
-import { SharedModule } from '../../shared/shared.module';
+import { SharedModule } from '../shared/shared.module';
+import { CreateNoteComponent } from './create-note/create-note.component';
 
 @NgModule({
   declarations: [
     CreateProductComponent,
     EditProductComponent,
-    FileUploadComponent
+    FileUploadComponent,
+    CreateNoteComponent
   ],
   imports: [
     CommonModule,

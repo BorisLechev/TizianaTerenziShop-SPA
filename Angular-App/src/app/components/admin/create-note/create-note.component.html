@@ -1,0 +1,38 @@
+<div class="container">
+    <div class="row space-top">
+      <div class="col-md-12">
+        <h1 class="title">Create Note</h1>
+      </div>
+    </div>
+    <form [formGroup]="createNoteForm" (ngSubmit)="createNote()">
+      <div class="row space-top">
+        <div class="col-md-12">
+          <div class="form-group">
+            <label class="form-control-label" for="name">Name</label>
+            <input
+              type="text"
+              class="form-control" 
+              id="name" 
+              formControlName="name"
+              [ngClass]="{ 'is-invalid': f.name.touched && f.name.errors }" />
+            <div *ngIf="f.name.errors" class="invalid-feedback">
+              <div *ngIf="f.name.errors.required">
+                Name is required.
+              </div>
+              <div *ngIf="f.name.errors.minlength">
+                Name must be at least 3 characters long.
+              </div>
+              <div *ngIf="f.name.errors.maxlength">
+                Name must not be more than 20 characters long.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-md-12">
+          <input type="submit" class="btn btn-primary btn-block" value="Add" [disabled]="createNoteForm.invalid" />
+        </div>
+      </div>
+    </form>
+</div>

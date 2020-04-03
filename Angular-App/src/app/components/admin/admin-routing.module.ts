@@ -3,11 +3,13 @@ import { RouterModule, Routes } from '@angular/router';
 
 import { CreateProductComponent } from './create-product/create-product.component';
 import { EditProductComponent } from './edit-product/edit-product.component';
+import { CreateNoteComponent } from './create-note/create-note.component';
 
 const fragranceRoutes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'product/create', component: CreateProductComponent },
   { path: 'product/edit/:id', component: EditProductComponent },
+  { path: 'note/create', component: CreateNoteComponent },
   { path: '**', redirectTo: '/home' }
 ];
 

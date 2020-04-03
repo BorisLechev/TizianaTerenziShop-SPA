@@ -4,7 +4,6 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Store, select } from '@ngrx/store';
 
-import { ProductModel } from 'src/app/components/shared/models/Product';
 import { FragranceGroupModel } from 'src/app/components/shared/models/FragranceGroupModel';
 import { ProductTypesModel } from 'src/app/components/shared/models/ProductTypes';
 import { NoteModel } from 'src/app/components/shared/models/Note';
@@ -79,7 +78,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
       // какво има в полето и валидатори required, че е зад. полето във втори масив, защото иначе 3-я аргумент е асинхронен валидатор
       name: [this.product.name, [Validators.required, Validators.pattern(/^[A-Z][\s\S]{2,25}$/)]], // отива в formControlName на input fullName
       productType: [this.product.productType, Validators.required],
-      productGroup: [this.product.productGroup, Validators.required],
+      fragranceGroup: [this.product.fragranceGroup, Validators.required],
       notes: this.fb.array(this.product.notes),
       description: [this.product.description, [Validators.required, Validators.minLength(20), Validators.maxLength(1000)]],
       price: [this.product.price, [Validators.required, Validators.min(10), Validators.max(2000000)]],

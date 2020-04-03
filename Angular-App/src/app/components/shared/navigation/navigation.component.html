@@ -18,10 +18,11 @@
                             </section>
                             <ul class="list">
                                 <li><a routerLink="/home">home</a></li>
-                                <li><a routerLink="/fragrances">fragrances</a></li>
+                                <li><a routerLink="/fragrances" appClick>fragrances</a></li>
                                 <li><a>brand story</a></li>
-                                <li *ngIf="authService.isAuthenticated() && authService.isAdmin()"><a (click)="createProduct()">Create Product</a></li>
+                                <li *ngIf="authService.isAuthenticated() && authService.isAdmin()"><a routerLink="/admin/product/create">Create Product</a></li>
                                 <li *ngIf="!authService.isAuthenticated()"><a (click)="openModal('authentication-modal')">Log in / Sign up</a></li>
+                                <li *ngIf="authService.isAuthenticated()"><a routerLink="/orders/my">My Orders</a></li>
                                 <li *ngIf="authService.isAuthenticated()"><a (click)="logout()">Logout</a></li>
                                 <li><a>contacts</a></li>
                             </ul>
@@ -43,7 +44,7 @@
                             <span class="icon-cart">
                                 <picture>
                                     <img src="../../../../assets/images/black-cart.png" class="black-cart" alt="black-cart">
-                                    <img src="../../../../assets/images/icon-cart-white.png" class="white-cart" id="cart" alt="white-cart">
+                                    <!-- <img src="../../../../assets/images/icon-cart-white.png" class="white-cart" id="cart" alt="white-cart"> -->
                                 </picture>
                             </span>
                         </a>

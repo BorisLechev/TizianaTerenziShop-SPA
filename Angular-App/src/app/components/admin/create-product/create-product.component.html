@@ -1,10 +1,10 @@
-<div class="container" *ngIf="product; else notFound;">
+<div class="container">
     <div class="row space-top">
       <div class="col-md-12">
-        <h1 class="title">Edit Product</h1>
+        <h1 class="title">Create Product</h1>
       </div>
     </div>
-    <form [formGroup]="editProductForm" (ngSubmit)="editProduct()">
+    <form [formGroup]="createProductForm" (ngSubmit)="createProduct()">
         <section class="field mb-4">
             <input class="form-control" placeholder="Name" formControlName="name" [ngClass]="{ 'is-invalid': f.name.touched && f.name.errors, 'is-valid': !f.name.errors }" type="text" />
             <div *ngIf="f.name.errors" class="invalid-feedback">
@@ -18,16 +18,16 @@
                 bindValue="name"
                 formControlName="productType"
                 id="productType"
-                placeholder="Select one of the Product groups below">
+                placeholder="Select one of the Product types below">
             </ng-select>
         </section>
         <section class="field mb-4">
             <ng-select [items]="fragranceGroups"
                 bindLabel="name"
                 bindValue="name"
-                formControlName="productGroup"
+                formControlName="fragranceGroup"
                 id="fragranceGroup"
-                placeholder="Select one of the Product groups below">
+                placeholder="Select one of the Fragrance groups below">
           </ng-select>
         </section>
         <section class="form-group mt-4">
@@ -41,9 +41,7 @@
             bindLabel="name"
             placeholder="Select notes"
             (add)="addNote($event.name)"
-            (remove)="removeNote($event.label)"
-            [(ngModel)]="selectedNotes"
-            [ngModelOptions]="{standalone: true}">
+            (remove)="removeNote($event.label)">
           <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
             <input id="item-{{index}}" type="checkbox" [ngModel]="item$.selected" [ngModelOptions]="{standalone: true}"/> {{item.name}}
           </ng-template>
@@ -77,9 +75,6 @@
                 <div *ngIf="f.yearOfManufacture.errors.pattern || f.yearOfManufacture.errors.required">Please enter an year of manufacture.</div>
             </div>
         </section>
-        <button [disabled]="invalid" type="submit" class="btn btn-primary btn-block">Edit</button>
+        <button [disabled]="invalid" type="submit" class="btn btn-primary btn-block">Create</button>
     </form>
-</div>
-<ng-template #notFound>
-    <app-not-found [message]="notFoundMessage"></app-not-found>
-</ng-template>  
+</div> 

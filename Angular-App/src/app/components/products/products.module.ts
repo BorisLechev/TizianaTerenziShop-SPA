@@ -3,15 +3,19 @@ import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 
 import { ProductDetailsComponent } from './product-details/product-details.component';
-import { UserRoutingModule } from './user-routing.module';
+import { ProductsRoutingModule } from './products-routing.module';
 import { ReviewCreateComponent } from './review-create/review-create.component';
 import { ProductReviewsComponent } from './product-reviews/product-reviews.component';
 import { AdminModule } from '../admin/admin.module';
-import { SharedModule } from '../../shared/shared.module';
-import { DeleteProductModalComponent } from './delete-product-modal/delete-product-modal.component';
+import { SharedModule } from '../shared/shared.module';
+import { DeleteProductModalComponent } from '../admin/delete-product-modal/delete-product-modal.component';
+import { ProductsSectionComponent } from './products-section/products-section.component';
+import { ProductCardComponent } from './product-card/product-card.component';
 
 @NgModule({
   declarations: [
+    ProductsSectionComponent,
+    ProductCardComponent,
     ProductDetailsComponent,
     ReviewCreateComponent,
     ProductReviewsComponent,
@@ -20,7 +24,7 @@ import { DeleteProductModalComponent } from './delete-product-modal/delete-produ
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    UserRoutingModule,
+    ProductsRoutingModule,
     AdminModule,
     SharedModule
   ],
@@ -30,4 +34,4 @@ import { DeleteProductModalComponent } from './delete-product-modal/delete-produ
     ProductReviewsComponent
   ]
 })
-export class UserModule { }
+export class ProductsModule { }
