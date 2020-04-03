@@ -26,9 +26,9 @@
 
         public ProductType ProductType { get; set; }
 
-        public int ProductGroupId { get; set; }
+        public int FragranceGroupId { get; set; }
 
-        public ProductGroup ProductGroup { get; set; }
+        public FragranceGroup FragranceGroup { get; set; }
 
         public ICollection<ProductsNotes> Notes { get; set; }
         //public ICollection<ProductsTopNotes> TopNotes { get; set; }

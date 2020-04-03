@@ -18,7 +18,7 @@
 
         public DbSet<ProductType> ProductTypes { get; set; }
 
-        public DbSet<ProductGroup> ProductGroups { get; set; }
+        public DbSet<FragranceGroup> FragranceGroups { get; set; }
 
         public DbSet<Note> Notes { get; set; }
 

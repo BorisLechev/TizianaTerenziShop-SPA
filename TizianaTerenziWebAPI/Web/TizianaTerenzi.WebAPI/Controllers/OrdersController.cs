@@ -41,7 +41,7 @@
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public async Task<ActionResult<SuccessViewModel<OrderViewModel>>> Submit([FromBody] OrderBindingModel model)
+        public async Task<ActionResult<SuccessViewModel<OrderViewModel>>> Create([FromBody] OrderBindingModel model)
         {
             foreach (var product in model.OrderProducts)
             {

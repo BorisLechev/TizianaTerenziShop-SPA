@@ -33,7 +33,7 @@ namespace TizianaTerenzi.Tests
         [Fact]
         public async Task AnyMethodShouldReturnTrue()
         {
-            await this.noteService.CreateNoteAsync(new NoteServiceModel { Name = "Rose" });
+            await this.noteService.CreateNoteAsync("Rose");
 
             Assert.True(this.noteService.Any());
         }
@@ -47,7 +47,7 @@ namespace TizianaTerenzi.Tests
         [Fact]
         public async Task CreateAsyncMethodShouldCreateNoteSuccessfully()
         {
-            await this.noteService.CreateNoteAsync(new NoteServiceModel { Name = "Ambergris" });
+            await this.noteService.CreateNoteAsync("Ambergris");
 
             Assert.Equal(1, this.notesRepository.All().Count());
             Assert.Equal("Ambergris", this.notesRepository.All().First().Name);

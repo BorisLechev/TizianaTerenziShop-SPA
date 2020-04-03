@@ -51,7 +51,7 @@ namespace TizianaTerenzi.Services
                 .All()
                 .Include(order => order.Products)
                 .ThenInclude(product => product.Product)
-                .FirstAsync(o => o.Id == order.Id);
+                .First(o => o.Id == order.Id);
 
             return this.mapper.Map<OrderServiceModel>(createdOrder);
         }
@@ -82,7 +82,8 @@ namespace TizianaTerenzi.Services
                 .Include(order => order.Products)
                 .ThenInclude(product => product.Product)
                 .Where(order => order.IssuerId == userId)
-                .Select(order => this.mapper.Map<OrderServiceModel>(order));
+                .Select(order => this.mapper.Map<OrderServiceModel>(order))
+                .ToList();
         }
     }
 }

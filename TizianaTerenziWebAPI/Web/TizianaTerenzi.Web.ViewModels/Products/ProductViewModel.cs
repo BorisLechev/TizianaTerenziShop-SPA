@@ -21,7 +21,7 @@
 
         public string ProductType { get; set; }
 
-        public string ProductGroup { get; set; }
+        public string FragranceGroup { get; set; }
 
         public int YearOfManufacture { get; set; } // beshe DateTime
     }

@@ -43,7 +43,7 @@
         public string ProductType { get; set; }
 
         //[Required(ErrorMessage = "Product group is required.")]
-        public string ProductGroup { get; set; }
+        public string FragranceGroup { get; set; }
 
         [Required(ErrorMessage = "Year is required.")]
         [Range(minimumYear, maximumYear, ErrorMessage = yearErrorMessage)]

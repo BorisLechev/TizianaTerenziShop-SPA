@@ -26,7 +26,7 @@
         [AllowAnonymous]
         [ProducesDefaultResponseType]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public ActionResult<IEnumerable<ProductTypesViewModel>> GetAll()
+        public ActionResult<IEnumerable<ProductTypesViewModel>> All()
         {
             return this.productTypesService
                 .GetAllProductTypes()

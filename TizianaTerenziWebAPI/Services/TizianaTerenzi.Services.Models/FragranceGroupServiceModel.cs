@@ -2,7 +2,7 @@
 {
     using System.Collections.Generic;
 
-    public class ProductGroupServiceModel
+    public class FragranceGroupServiceModel
     {
         public int Id { get; set; }
 

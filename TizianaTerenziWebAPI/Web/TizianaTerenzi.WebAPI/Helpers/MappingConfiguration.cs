@@ -9,7 +9,7 @@
     using TizianaTerenzi.Web.ViewModels.Account.FacebookModels;
     using TizianaTerenzi.Web.ViewModels.Notes;
     using TizianaTerenzi.Web.ViewModels.Orders;
-    using TizianaTerenzi.Web.ViewModels.ProductGroups;
+    using TizianaTerenzi.Web.ViewModels.FragranceGroups;
     using TizianaTerenzi.Web.ViewModels.Products;
     using TizianaTerenzi.Web.ViewModels.ProductTypes;
 
@@ -46,17 +46,17 @@
                 //    NoteId = n.Id
                 //})))
                 .ForMember(dest => dest.ProductType, opt => opt.Ignore())
-                .ForMember(dest => dest.ProductGroup, opt => opt.Ignore());
+                .ForMember(dest => dest.FragranceGroup, opt => opt.Ignore());
             this.CreateMap<ProductServiceModel, ProductViewModel>()
                 .ForMember(dest => dest.ProductType, opt => opt.MapFrom(src => src.ProductType.Name))
-                .ForMember(dest => dest.ProductGroup, opt => opt.MapFrom(src => src.ProductGroup.Name))
+                .ForMember(dest => dest.FragranceGroup, opt => opt.MapFrom(src => src.FragranceGroup.Name))
                 .ForMember(dest => dest.Notes, opt => opt.MapFrom(src => src.Notes.Select(note => note.Name)));
             //.ForMember(dest => dest.TopNotes, opt => opt.MapFrom(src => src.TopNotes.Select(note => note.Name)));
             //.ForMember(dest => dest.MiddleNotes, opt => opt.MapFrom(src => src.MiddleNotes.Select(note => note.Name)))
             //.ForMember(dest => dest.BaseNotes, opt => opt.MapFrom(src => src.BaseNotes.Select(note => note.Name)));
 
             this.CreateMap<ProductType, ProductTypeServiceModel>();
-            this.CreateMap<ProductGroup, ProductGroupServiceModel>();
+            this.CreateMap<FragranceGroup, FragranceGroupServiceModel>();
 
             this.CreateMap<Note, NoteServiceModel>();
             this.CreateMap<NoteServiceModel, NoteViewModel>();
@@ -69,7 +69,7 @@
             //this.CreateMap<ProductsNotes, ProductsMiddleNotes>();
             //this.CreateMap<ProductsNotes, ProductsBaseNotes>();
 
-            this.CreateMap<ProductGroup, ProductGroupsViewModel>();
+            this.CreateMap<FragranceGroup, FragranceGroupsViewModel>();
             this.CreateMap<ProductType, ProductTypesViewModel>();
 
             this.CreateMap<OrderProductBindingModel, OrderProductServiceModel>();
@@ -84,6 +84,8 @@
                 .ForMember(dest => dest.IssuerEmail, opt => opt.MapFrom(src => src.Issuer.Email))
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status))
                 .ForMember(dest => dest.OrderProducts, opt => opt.MapFrom(src => src.Products));
+            this.CreateMap<OrderStatus, OrderStatusServiceModel>()
+                .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name));
             this.CreateMap<OrderServiceModel, OrderViewModel>()
                 .ForMember(dest => dest.IssuedOn, opt => opt.MapFrom(src => src.IssuedOn));
             this.CreateMap<Order, OrderStatus>()

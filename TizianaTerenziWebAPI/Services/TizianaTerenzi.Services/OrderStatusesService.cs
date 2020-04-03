@@ -18,7 +18,9 @@
 
         public bool Any()
         {
-            return this.orderStatusesRepository.All().Any();
+            return this.orderStatusesRepository
+                .All()
+                .Any();
         }
 
         public async Task<bool> CreateOrderStatusAsync(OrderStatusServiceModel orderStatusServiceModel)

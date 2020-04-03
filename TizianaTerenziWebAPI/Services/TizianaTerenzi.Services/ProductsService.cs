@@ -23,7 +23,9 @@
 
         public bool Any()
         {
-            return this.productsRepository.All().Any();
+            return this.productsRepository
+                .All()
+                .Any();
         }
 
         public async Task CreateProductAsync(ProductServiceModel productServiceModel)
@@ -70,19 +72,22 @@
 
         public IEnumerable<ProductServiceModel> GetAllProducts(string criteria = null)
         {
-            return this.productsRepository
+            var products = this.productsRepository
                 .All()
                 .AsNoTracking()
                 .Include(p => p.ProductType)
-                .Include(p => p.ProductGroup)
+                .Include(p => p.FragranceGroup)
                 .Include(p => p.Notes)
                 //.Include(p => p.TopNotes)
                 //.Include(p => p.MiddleNotes)
                 //.Include(p => p.BaseNotes)
                 .ThenInclude(pi => pi.Note)
                 .Include(p => p.Reviews)
-                .AsEnumerable() // Entity Framework Core >= 3.0.0
-                .Select(p => this.mapper.Map<ProductServiceModel>(p));
+                //.AsEnumerable() // Entity Framework Core >= 3.0.0
+                .Select(p => this.mapper.Map<ProductServiceModel>(p))
+                .ToList();
+
+            return products;
         }
     }
 }

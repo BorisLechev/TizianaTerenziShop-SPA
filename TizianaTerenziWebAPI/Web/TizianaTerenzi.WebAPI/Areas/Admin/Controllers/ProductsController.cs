@@ -14,7 +14,7 @@
     using TizianaTerenzi.WebAPI.Areas.Admin.Models.Products.BindingModels;
     using TizianaTerenzi.WebAPI.Controllers;
 
-    [Route("api/admin/[controller]")]
+    [Route("api/admin/[controller]/[action]")]
     [ApiController]
     public class ProductsController : ApiController
     {
@@ -24,7 +24,7 @@
 
         private readonly IProductTypesService productTypesService;
 
-        private readonly IProductGroupsService productGroupsService;
+        private readonly IFragranceGroupsService fragranceGroupsService;
 
         private readonly INotesService notesService;
 
@@ -41,7 +41,7 @@
         public ProductsController(
             IMapper mapper,
             IProductsService productsService,
-            IProductGroupsService productGroupsService,
+            IFragranceGroupsService fragranceGroupsService,
             IProductTypesService productTypesService,
             INotesService notesService,
             IProductsNotesService productsNotesService,
@@ -52,7 +52,7 @@
             this.mapper = mapper;
             this.productsService = productsService;
             this.productTypesService = productTypesService;
-            this.productGroupsService = productGroupsService;
+            this.fragranceGroupsService = fragranceGroupsService;
             this.notesService = notesService;
             this.productsNotesService = productsNotesService;
             this.reviewsService = reviewsService;
@@ -65,7 +65,7 @@
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public async Task<ActionResult> Post([FromBody] ProductBindingModel productBindingModel)
+        public async Task<ActionResult> Create([FromBody] ProductBindingModel productBindingModel)
         {
             if (this.User.IsInRole("Administrator"))
             {
@@ -79,9 +79,9 @@
                 }
 
                 var productType = this.productTypesService.FindByNameAsync(productBindingModel.ProductType);
-                var productGroup = this.productGroupsService.FindByNameAsync(productBindingModel.ProductGroup);
+                var fragranceGroup = this.fragranceGroupsService.FindByNameAsync(productBindingModel.FragranceGroup);
 
-                if (productType != null && productGroup != null)
+                if (productType != null && fragranceGroup != null)
                 {
                     var notes = new List<NoteServiceModel>();
 
@@ -113,7 +113,7 @@
                         Price = productBindingModel.Price,
                         Picture = productBindingModel.Picture,
                         ProductTypeId = productType.Id,
-                        ProductGroupId = productGroup.Id,
+                        FragranceGroupId = fragranceGroup.Id,
                         Notes = notes
                             .Select(n => new NoteServiceModel
                             {
@@ -178,7 +178,7 @@
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        public async Task<ActionResult<SuccessViewModel<ProductViewModel>>> Put([FromRoute] string productId, [FromBody] ProductBindingModel productBindingModel)
+        public async Task<ActionResult<SuccessViewModel<ProductViewModel>>> Edit([FromRoute] string productId, [FromBody] ProductBindingModel productBindingModel)
         {
             if (this.User.IsInRole("Administrator"))
             {
@@ -192,9 +192,9 @@
                 }
 
                 var productType = this.productTypesService.FindByNameAsync(productBindingModel.ProductType);
-                var productGroup = this.productGroupsService.FindByNameAsync(productBindingModel.ProductGroup);
+                var fragranceGroup = this.fragranceGroupsService.FindByNameAsync(productBindingModel.FragranceGroup);
 
-                if (productType != null && productGroup != null)
+                if (productType != null && fragranceGroup != null)
                 {
                     var productServiceModel = this.productsService
                         .GetAllProducts()
@@ -236,7 +236,7 @@
                     productServiceModel.Price = productBindingModel.Price;
                     productServiceModel.Picture = productBindingModel.Picture;
                     productServiceModel.ProductTypeId = productType.Id;
-                    productServiceModel.ProductGroupId = productGroup.Id;
+                    productServiceModel.FragranceGroupId = fragranceGroup.Id;
                     productServiceModel.Notes = notes
                             .Select(n => new NoteServiceModel
                             {

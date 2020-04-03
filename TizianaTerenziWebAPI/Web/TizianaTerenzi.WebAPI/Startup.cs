@@ -119,7 +119,7 @@ namespace TizianaTerenzi.WebAPI
 
             services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
             services.AddScoped<IProductTypesService, ProductTypesService>();
-            services.AddScoped<IProductGroupsService, ProductGroupsService>();
+            services.AddScoped<IFragranceGroupsService, FragranceGroupsService>();
             services.AddScoped<INotesService, NotesService>();
             services.AddScoped<IProductsService, ProductsService>();
             services.AddScoped<IReviewsService, ReviewsService>();

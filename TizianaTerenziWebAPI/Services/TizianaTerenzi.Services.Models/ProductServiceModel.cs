@@ -25,9 +25,9 @@
 
         public ProductTypeServiceModel ProductType { get; set; }
 
-        public int ProductGroupId { get; set; }
+        public int FragranceGroupId { get; set; }
 
-        public ProductGroupServiceModel ProductGroup { get; set; }
+        public FragranceGroupServiceModel FragranceGroup { get; set; }
 
         public int YearOfManufacture { get; set; }
     }

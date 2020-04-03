@@ -3,9 +3,9 @@
     using System.Collections.Generic;
     using TizianaTerenzi.Data.Common;
 
-    public class ProductGroup : BaseModel<int>
+    public class FragranceGroup : BaseModel<int>
     {
-        public ProductGroup()
+        public FragranceGroup()
         {
             this.Products = new List<Product>();
         }

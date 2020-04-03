@@ -22,14 +22,16 @@
 
         public bool Any()
         {
-            return this.notesRepository.All().Any();
+            return this.notesRepository
+                .All()
+                .Any();
         }
 
-        public async Task<bool> CreateNoteAsync(NoteServiceModel noteServiceModel)
+        public async Task<bool> CreateNoteAsync(string noteName)
         {
             Note note = new Note
             {
-                Name = noteServiceModel.Name
+                Name = noteName
             };
 
             await this.notesRepository.AddAsync(note);

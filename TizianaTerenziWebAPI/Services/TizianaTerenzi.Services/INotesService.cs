@@ -6,7 +6,7 @@
 
     public interface INotesService
     {
-        Task<bool> CreateNoteAsync(NoteServiceModel noteServiceModel);
+        Task<bool> CreateNoteAsync(string noteName);
 
         Task CreateNotesRangeAsync(IEnumerable<NoteServiceModel> notesServiceModels);
 

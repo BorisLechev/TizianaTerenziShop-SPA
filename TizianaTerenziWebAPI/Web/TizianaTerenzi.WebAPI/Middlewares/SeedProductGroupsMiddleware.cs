@@ -19,40 +19,40 @@
 
         public async Task InvokeAsync(HttpContext context, IServiceProvider provider)
         {
-            var productGroupesService = provider.GetService<IProductGroupsService>();
+            var productGroupesService = provider.GetService<IFragranceGroupsService>();
 
             if (!productGroupesService.Any())
             {
-                var productGroups = new List<ProductGroupServiceModel>();
+                var productGroups = new List<FragranceGroupServiceModel>();
 
-                productGroups.Add(new ProductGroupServiceModel { Name = "Aromatic Aquatic" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Aromatic Fruity" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Aromatic Green" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Aromatic Spicy" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Chypre Floral" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Chypre Fruity" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Citrus Aromatic" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Citrus Gourmand" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Floral Aldehyde" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Floral Aquatic" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Floral Fruity" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Floral Fruity Gourmand" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Floral Green" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Floral Woody Musk" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Leather" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Oriental Floral" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Oriental Fougere" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Oriental Spicy" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Oriental Vanilla" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Oriental Woody" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Woody" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Woody Aquatic" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Woody Aromatic" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Woody Chypre" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Woody Floral Musk" });
-                productGroups.Add(new ProductGroupServiceModel { Name = "Woody Spicy" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Aromatic Aquatic" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Aromatic Fruity" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Aromatic Green" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Aromatic Spicy" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Chypre Floral" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Chypre Fruity" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Citrus Aromatic" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Citrus Gourmand" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Floral Aldehyde" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Floral Aquatic" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Floral Fruity" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Floral Fruity Gourmand" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Floral Green" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Floral Woody Musk" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Leather" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Oriental Floral" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Oriental Fougere" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Oriental Spicy" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Oriental Vanilla" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Oriental Woody" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Woody" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Woody Aquatic" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Woody Aromatic" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Woody Chypre" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Woody Floral Musk" });
+                productGroups.Add(new FragranceGroupServiceModel { Name = "Woody Spicy" });
 
-                await productGroupesService.CreateProductGroupsRangeAsync(productGroups);
+                await productGroupesService.CreateFragranceGroupsRangeAsync(productGroups);
             }
 
             await this._next(context);

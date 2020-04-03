@@ -19,7 +19,7 @@
 
         private readonly ProductTypesService productTypesService;
 
-        private readonly ProductGroupsService productGroupsService;
+        private readonly FragranceGroupsService fragranceGroupsService;
 
         public ProductsServiceTests()
         {
@@ -87,7 +87,7 @@
                 Description = "bla-bla-bla.",
                 Price = 280.00M,
                 ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
-                ProductGroupId = productGroupsService.FindByNameAsync("Oriental Spicy").Id,
+                FragranceGroupId = fragranceGroupsService.FindByNameAsync("Oriental Spicy").Id,
                 Picture = "https://images.harrods.com/product/tiziana-terenzi/ursa-major-perfume-extract_000000000005359086.jpg?dwn=500px:568px",
                 YearOfManufacture = 2015
             };
@@ -100,7 +100,7 @@
                 Description = "bla-bla-bla.",
                 Price = 140.00M,
                 ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
-                ProductGroupId = productGroupsService.FindByNameAsync("Oriental Spicy").Id,
+                FragranceGroupId = fragranceGroupsService.FindByNameAsync("Oriental Spicy").Id,
                 Picture = "https://images.harrods.com/product/tiziana-terenzi/ursa-major-perfume-extract_000000000005359086.jpg?dwn=500px:568px",
                 YearOfManufacture = 2013
             };
@@ -117,7 +117,7 @@
             Assert.Equal("bla-bla-bla.", firstProduct.Description);
             Assert.Equal(280.00M, firstProduct.Price);
             Assert.Equal(1, firstProduct.ProductTypeId);
-            Assert.Equal(8, firstProduct.ProductGroupId);
+            Assert.Equal(8, firstProduct.FragranceGroupId);
             Assert.Equal("https://images.harrods.com/product/tiziana-terenzi/ursa-major-perfume-extract_000000000005359086.jpg?dwn=500px:568px", firstProduct.Picture);
             Assert.Equal(2015, firstProduct.YearOfManufacture);
 
@@ -127,7 +127,7 @@
             Assert.Equal("bla-bla-bla.", secondProduct.Description);
             Assert.Equal(140.00M, secondProduct.Price);
             Assert.Equal(1, secondProduct.ProductTypeId);
-            Assert.Equal(8, secondProduct.ProductGroupId);
+            Assert.Equal(8, secondProduct.FragranceGroupId);
             Assert.Equal("https://images.harrods.com/product/tiziana-terenzi/ursa-major-perfume-extract_000000000005359086.jpg?dwn=500px:568px", secondProduct.Picture);
             Assert.Equal(2013, secondProduct.YearOfManufacture);
         }
