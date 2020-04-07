@@ -19,7 +19,7 @@
                             <ul class="list">
                                 <li><a routerLink="/home">home</a></li>
                                 <li><a routerLink="/fragrances" appClick>fragrances</a></li>
-                                <li><a>brand story</a></li>
+                                <li><a routerLink="/about-us">about us</a></li>
                                 <li *ngIf="authService.isAuthenticated() && authService.isAdmin()"><a routerLink="/admin/product/create">Create Product</a></li>
                                 <li *ngIf="!authService.isAuthenticated()"><a (click)="openModal('authentication-modal')">Log in / Sign up</a></li>
                                 <li *ngIf="authService.isAuthenticated()"><a routerLink="/orders/my">My Orders</a></li>

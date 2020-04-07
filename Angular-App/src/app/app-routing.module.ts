@@ -5,10 +5,12 @@ import { ProductsSectionComponent } from './components/products/products-section
 import { CartComponent } from './components/cart/cart.component';
 import { PaymentComponent } from './components/payment/payment.component';
 import { AdminGuard } from './core/guards/authentication/admin.guard';
+import { AboutUsComponent } from './components/about-us/about-us.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
+  { path: 'about-us', component: AboutUsComponent },
   { path: 'fragrances', component: ProductsSectionComponent },
   { path: 'cart', component: CartComponent },
   { path: 'payment', component: PaymentComponent },

@@ -21,7 +21,8 @@ export class ProductDetailsComponent implements OnInit, OnDestroy {
   public notFoundMessage = 'PRODUCT NOT FOUND';
   public productId: string;
   private products$: Subscription;
-  public reviews$: Observable<Review[]>;
+  // public reviews$: Observable<Review[]>;
+  public reviews$: Subscription;
   public review$: Subscription;
   public product: ProductModel;
   public quantity = 1;
@@ -47,6 +48,7 @@ export class ProductDetailsComponent implements OnInit, OnDestroy {
       .pipe(select(state => state.products.all))
       .subscribe(products => {
         this.product = products.find(product => product.id === this.productId);
+        // this.reviews = this.product.reviews;
       });
   }
 

@@ -115,6 +115,7 @@
 .list li {
     margin: 0 15px;
     list-style: none;
+    outline: none;
 }
 
 .list li > a {
@@ -122,12 +123,13 @@
     padding: 0;
     text-align: center;
     color: rgb(0, 0, 0);
+    outline: none;
     transition: color .3s ease,background .3s ease,border-color .3s ease,box-shadow .3s ease,opacity .3s ease;;
 }
 
-.list li > a:hover,
-.list li > a:focus {
+.list li > a:hover {
     color: rgb(116, 135, 143);
+    outline: none;
 }
 
 .cart-container {
