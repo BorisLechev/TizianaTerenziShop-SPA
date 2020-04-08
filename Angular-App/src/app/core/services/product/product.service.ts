@@ -37,6 +37,8 @@ export class ProductService {
     return this.http
       .get<ProductModel[]>(this.baseUrl + 'products/all')
       .subscribe(products => {
+        products.forEach(p => p.reviews = []);
+
         this.store.dispatch(new GetAllProducts(products));
         this.store.dispatch(new GetRequestEnd());
       });

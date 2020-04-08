@@ -33,16 +33,16 @@ function deleteProduct(state: ProductsState, productId: string) {
 }
 
 function getProductReviews(state: ProductsState, reviews: Review[], productId: string) {
-    const allProductsCopy = state.all.slice();
-    const product = allProductsCopy.find(p => p.id === productId);
+  const allProductsCopy = state.all.slice();
+  const product = allProductsCopy.find(p => p.id === productId);
 
-    if (product) {
-      product.reviews = reviews;
-    }
-  
-    return Object.assign({}, state, {
-      all: allProductsCopy
-    });
+  if (product) {
+    product.reviews = reviews;
+  }
+
+  return Object.assign({}, state, {
+    all: allProductsCopy
+  });
 }
   
 function addProductReview(state: ProductsState, review: Review, productId: string) {

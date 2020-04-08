@@ -5,7 +5,7 @@ import { AppState } from '../../store/app.state';
 import { Store } from '@ngrx/store';
 import { ToastrService } from 'ngx-toastr';
 
-import { GetProductReviews, AddProductReview } from '../../store/products/products.actions';
+import { GetProductReviews, AddProductReview, DeleteProductReview } from '../../store/products/products.actions';
 import { ResponseDataModel } from 'src/app/components/shared/models/ResponseDataModel';
 
 @Injectable({
@@ -21,7 +21,6 @@ export class ReviewService {
   ) { }
 
   createReview(data: object, id: string) {
-    // return this.http.post(this.baseUrl + `create/${id}`, data);
     this.http
       .post(this.baseUrl + `create/${id}`, data)
       .subscribe((res: ResponseDataModel) => {
@@ -31,11 +30,20 @@ export class ReviewService {
   }
 
   getAllProductReviews(productId: string) {
-    // return this.http.get<Review[]>(this.baseUrl + `all/${id}`);
     this.http
     .get<Review[]>(this.baseUrl + `all/${productId}`)
     .subscribe(reviews => {
       this.store.dispatch(new GetProductReviews(reviews, productId));
     });
+  }
+
+  deleteReview(reviewId: string, productId: string, activeModal) {
+    this.http
+      .delete(this.baseUrl + `delete/${reviewId}`)
+      .subscribe((res: ResponseDataModel) => {
+        this.store.dispatch(new DeleteProductReview(reviewId, productId));
+        activeModal.close();
+        this.toastr.success(res.message);
+      });
   }
 }

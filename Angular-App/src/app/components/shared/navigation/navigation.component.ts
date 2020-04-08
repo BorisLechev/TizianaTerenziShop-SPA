@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
 
 import { AuthenticationService } from 'src/app/core/services/authentication/authentication.service';
 import { ModalService } from 'src/app/core/services/modal/modal.service';
@@ -13,8 +12,7 @@ export class NavigationComponent {
 
   constructor(
     public authService: AuthenticationService,
-    private modalService: ModalService,
-    private router: Router
+    private modalService: ModalService
   ) { }
 
   openSidebar() {

@@ -1,7 +1,6 @@
-export class Review {
-    constructor(
-    public id: string,
-    public reviewText: string,
-    public issuerUsername: string,
-    public lastModified: Date) {}
+export interface Review {
+    id: string;
+    reviewText: string;
+    issuerUsername: string;
+    lastModified: Date;
 }

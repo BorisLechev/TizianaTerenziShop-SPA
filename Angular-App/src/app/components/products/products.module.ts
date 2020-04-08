@@ -11,6 +11,7 @@ import { SharedModule } from '../shared/shared.module';
 import { DeleteProductModalComponent } from '../admin/delete-product-modal/delete-product-modal.component';
 import { ProductsSectionComponent } from './products-section/products-section.component';
 import { ProductCardComponent } from './product-card/product-card.component';
+import { DeleteReviewModalComponent } from './delete-review-modal/delete-review-modal.component';
 
 @NgModule({
   declarations: [
@@ -19,7 +20,8 @@ import { ProductCardComponent } from './product-card/product-card.component';
     ProductDetailsComponent,
     ReviewCreateComponent,
     ProductReviewsComponent,
-    DeleteProductModalComponent
+    DeleteProductModalComponent,
+    DeleteReviewModalComponent
   ],
   imports: [
     CommonModule,

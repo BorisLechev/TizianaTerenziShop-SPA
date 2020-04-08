@@ -1,4 +1,4 @@
-import { Directive, ElementRef, Renderer2, HostListener } from '@angular/core';
+import { Directive, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Directive({
@@ -7,8 +7,6 @@ import { Router } from '@angular/router';
 export class ClickDirective {
   
   constructor(
-    private element: ElementRef,
-    private renderer: Renderer2,
     private router: Router,
   ) { }
 
