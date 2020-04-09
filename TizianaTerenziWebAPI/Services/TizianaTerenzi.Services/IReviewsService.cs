@@ -10,6 +10,12 @@
 
         Task DeleteProductReviewsAsync(string productId);
 
+        Task DeleteReviewAsync(string reviewId);
+
         IEnumerable<ReviewServiceModel> GetProductReviews(string productId);
+
+        bool Exists(string reviewId);
+
+        string FindReviewIssuerById(string reviewId);
     }
 }

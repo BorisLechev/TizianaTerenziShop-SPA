@@ -1,5 +1,6 @@
 ﻿namespace TizianaTerenzi.WebAPI.Controllers
 {
+    using System;
     using System.Collections.Generic;
     using System.Linq;
     using System.Threading.Tasks;
@@ -14,6 +15,7 @@
     using TizianaTerenzi.Web.ViewModels;
 
     [Route("api/[controller]/[action]")]
+    [ApiController]
     public class ReviewsController : ApiController
     {
         private readonly IMapper mapper;
@@ -33,10 +35,9 @@
         }
 
         [HttpGet("{productId}")]
+        [AllowAnonymous]
         [ProducesDefaultResponseType]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public ActionResult<IEnumerable<ReviewViewModel>> All(string productId)
         {
             if (!this.productsService.Exists(productId))
@@ -76,6 +77,43 @@
                 Message = "Review added successfully.",
                 Data = this.mapper.Map<ReviewViewModel>(review)
             };
+        }
+
+        [HttpDelete("{reviewId}")]
+        [ProducesDefaultResponseType]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult> Delete(string reviewId)
+        {
+            if (!this.reviewsService.Exists(reviewId))
+            {
+                //return BadRequest(new BadRequestViewModel
+                //{
+                //    Message = "Product not found."
+                //});
+            }
+
+            var reviewIssuerName = this.reviewsService.FindReviewIssuerById(reviewId);
+
+            if (!this.User.IsInRole("Administrator") && this.User.Identity.Name != reviewIssuerName)
+            {
+                return this.Unauthorized();
+            }
+
+            try
+            {
+                await this.reviewsService.DeleteReviewAsync(reviewId);
+
+                return this.Ok(new
+                {
+                    Message = "Review deleted successfully."
+                });
+            }
+            catch (Exception)
+            {
+                throw;
+            }
         }
     }
 }

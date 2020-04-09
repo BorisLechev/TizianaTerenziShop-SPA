@@ -60,5 +60,32 @@
             this.reviewsRepository.DeleteRange(reviews);
             await this.reviewsRepository.SaveChangesAsync();
         }
+
+        public async Task DeleteReviewAsync(string reviewId)
+        {
+            var review = this.reviewsRepository
+                .All()
+                .Single(review => review.Id == reviewId);
+
+            this.reviewsRepository.Delete(review);
+            await this.reviewsRepository.SaveChangesAsync();
+        }
+
+        public bool Exists(string reviewId)
+        {
+            return this.reviewsRepository
+                .All()
+                .Any(review => review.Id == reviewId);
+        }
+
+        public string FindReviewIssuerById(string reviewId)
+        {
+            return this.reviewsRepository
+                .All()
+                .Include(review => review.Issuer)
+                .Single(review => review.Id == reviewId)
+                .Issuer
+                .UserName;
+        }
     }
 }
