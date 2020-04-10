@@ -1,18 +1,22 @@
-<article class="comment-card-container col-md-8 review-style text-black">
-    <main>
-      <p class="comment">{{ review.reviewText }}</p>
-      <button class="btn btn-danger float-right btn-sm custom-button"
-        *ngIf="authService.isAdmin() || review.issuerUsername === authService.getUsername()"
-        (click)="deleteReview(review.id)">
-        <img src="../../../../assets/images/trash-alt-regular.svg">
-      </button>
-    </main>
-    <footer class="comment-footer">
-      <cite class="text-capitalize footer-color">
-        "{{ review.issuerUsername }}"
-      </cite>
-      <span class="review-date footer-color">
-        {{ review.lastModified | date:'medium' }}
-      </span>
-    </footer>
+<article class="review-container" *ngFor="let review of this.reviews">
+  <section class="review-inner-container">
+      <section class="card-body">
+          <blockquote class="card-blockquote">
+              <p class="content">{{ review.reviewText }}</p>
+              <button class="btn btn-danger float-right btn-sm custom-button ng-star-inserted"
+                *ngIf="authService.isAdmin() || review.issuerUsername === authService.getUsername()"
+                (click)="deleteReview(review.id)">
+                <img src="../../../../assets/images/trash-alt-regular.svg">
+              </button>
+              <footer class="review-footer">
+                  <cite class="footer-colour">
+                      "{{ review.issuerUsername }}"
+                  </cite>
+                  <span class="review-date footer-colour">
+                      {{ review.lastModified | date:'medium' }}
+                  </span>
+              </footer>
+          </blockquote>
+      </section>
+  </section>
 </article>

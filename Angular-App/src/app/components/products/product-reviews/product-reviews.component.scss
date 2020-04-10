@@ -1,21 +1,71 @@
-.comment-card-container {
-    width: 70%;
-    margin: 1.5rem 0;
-    margin-left: 1.5rem * 3 + 1.5rem / 3;
-    background: rgb(241, 241, 241);
-    padding: 0.5rem 1rem 0.5rem 1rem;
-    border-radius: 0.4rem;
-  
-    img {
-      width: 0.8rem;
-      height: 0.8rem;
-    }
-  
-    footer{
-      margin-top: 0.5rem;
-    
-      .footer-color{
-        color: rgb(100, 149, 237);
-      }
-    }
+.review-container {
+  display: block;
+  margin: 1.5rem 0;
+  margin-left: 1.5rem * 3 + 1.5rem / 3;
+  position: relative;
+  width: 70%;
+  height: auto;
+}
+
+.review-inner-container {
+  display: flex;
+  flex-direction: column;
+  word-wrap: break-word;
+  background-color: rgb(241, 241, 241) !important;
+  border: 1px solid rgba(0,0,0,.125);
+  box-shadow: 0 0 1rem 0 rgba(0, 0, 0, 0.3);
+  border-radius: 0.3rem;
+}
+
+.card-body {
+  flex: 1 1 auto;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+.card-blockquote {
+  padding-left: 0;
+  text-align: left !important;
+}
+
+.content {
+  width: 95%;
+  margin-bottom: 0;
+  padding-bottom: 0;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+}
+
+img {
+  width: 0.8rem;
+  height: 0.8rem;
+  margin: auto 0;
+}
+
+.review-footer {
+  display: block;
+  margin-top: 1.5rem;
+  margin-bottom: -0.5rem;
+  float: left;
+}
+
+.footer-colour {
+  color: rgb(100, 149, 237);
+  text-transform: capitalize;
+}
+
+.review-date {
+  margin-left: 0.5rem;
+}
+
+@media screen and (min-width: 768px) {
+  .review-container {
+    flex: 0 0 66.666667%;
+    max-width: 66.666667%;
+  }
+
+  .card-body {
+    font-size: 1rem;
+  }
 }

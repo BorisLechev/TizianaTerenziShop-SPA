@@ -11,12 +11,13 @@ import { Authenticate, Deauthenticate } from '../../store/authentication/authent
 import AuthenticationDataModel from 'src/app/components/shared/models/AuthenticationDataModel';
 import { FacebookLoginModel } from 'src/app/components/shared/models/FacebookLoginModel';
 import { GoogleLoginModel } from 'src/app/components/shared/models/GoogleLoginModel';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthenticationService {
-  private readonly baseUrl = 'https://localhost:44301/api/account/';
+  private readonly baseUrl = `${environment.apiBaseUrl}account/`;
   private username: string;
   private isUserAdmin: boolean;
   private isUserAuthenticated: boolean;

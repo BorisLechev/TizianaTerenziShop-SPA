@@ -17,12 +17,17 @@ import { GetAllNotes } from '../../store/Notes/notes.actions';
 import { EditProductModel } from 'src/app/components/shared/models/EditProduct';
 import { FragranceGroupModel } from 'src/app/components/shared/models/FragranceGroupModel';
 import { GetAllFragranceGroups } from '../../store/fragranceGroups/fragranceGroups.actions';
+import { environment } from 'src/environments/environment';
+
+const fiveMinutes = 1000 * 60;
 
 @Injectable({
   providedIn: 'root'
 })
 export class ProductService {
-  private readonly baseUrl = 'https://localhost:44301/api/';
+  private readonly baseUrl = environment.apiBaseUrl;
+  private productsCached: boolean = false;
+  private cacheTime: number;
 
   constructor(
     private http: HttpClient,
@@ -32,6 +37,13 @@ export class ProductService {
   ) { }
 
   getAllProducts() {
+    if (this.productsCached && (new Date().getTime() - this.cacheTime) < fiveMinutes) {
+      return;
+    }
+
+    this.productsCached = true;
+    this.cacheTime = new Date().getTime();
+
     this.store.dispatch(new GetRequestBegin());
 
     return this.http

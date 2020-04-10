@@ -88,41 +88,7 @@ hr {
 blockquote {
     padding-left: 2rem;
     line-height: 1.8;
-    display: inline-block;
     font-style: italic;
-    text-align: right;
-}
-
-
-blockquote p.author {
-    float: right;
-}
-
-/* all but last paragraph (author) will have font-style: italic */
-blockquote p:not(:last-child) {
-    font-style: italic;
-}
-
-/* paste quote before paragraph */
-blockquote p:first-child:before {
-    display: inline-block;
-    content: '"';
-    font-size: 2rem;
-    line-height: 1;
-    padding-right: 1rem;
-}
-
-/* paste quote in the last but one line after text */
-blockquote p:nth-child(2):after {
-    display: inline-block;
-    content: '"';
-    font-size: 2rem;
-    line-height: 0;
-    padding-left: 1rem;
-}
-
-blockquote p:last-child {
-    font-weight: bold;
     text-align: right;
 }
 

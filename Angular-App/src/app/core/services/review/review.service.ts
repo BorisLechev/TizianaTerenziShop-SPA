@@ -7,12 +7,13 @@ import { ToastrService } from 'ngx-toastr';
 
 import { GetProductReviews, AddProductReview, DeleteProductReview } from '../../store/products/products.actions';
 import { ResponseDataModel } from 'src/app/components/shared/models/ResponseDataModel';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class ReviewService {
-  private readonly baseUrl = 'https://localhost:44301/api/reviews/';
+  private readonly baseUrl = `${environment.apiBaseUrl}reviews/`;
 
   constructor(
     private http: HttpClient,
@@ -30,7 +31,7 @@ export class ReviewService {
   }
 
   getAllProductReviews(productId: string) {
-    this.http
+    return this.http
     .get<Review[]>(this.baseUrl + `all/${productId}`)
     .subscribe(reviews => {
       this.store.dispatch(new GetProductReviews(reviews, productId));

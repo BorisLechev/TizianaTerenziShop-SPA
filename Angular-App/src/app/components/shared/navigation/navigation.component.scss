@@ -77,7 +77,13 @@
 }
 
 .menu {
-    margin: 1rem -8px 0 0;
+    margin: 0.5rem -8px 0 0;
+}
+
+.navbar {
+    display: block !important;
+    padding-top: 0;
+    padding-left: 0;
 }
 
 .menu-drop {
@@ -91,7 +97,6 @@
     background: 0;
     transform: none;
     transition: none;
-    overflow: hidden;
     z-index: 9999;
 }
 
@@ -148,7 +153,6 @@
     display: flex;
     align-items: center;
     margin: 0;
-    margin-top: 1rem;
 }
 
 .cart {
@@ -169,6 +173,19 @@
     max-width: 100%;
     height: auto;
     border-style: none;
+}
+
+.dropdown-menu {
+    font-size: 12px;
+
+    a {
+        display: block;
+        padding: 0 0.5rem;
+
+        &:not(:last-of-type) {
+            margin-bottom: 1rem;
+        }
+    }
 }
 
 @media screen and (max-width: 1023px) {

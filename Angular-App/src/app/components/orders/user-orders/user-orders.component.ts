@@ -32,14 +32,14 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
             .sort((a: OrderModel, b: OrderModel) => +new Date(b.issuedOn) - +new Date(a.issuedOn));
       });
   }
+  
+  toLocaleString(date) {
+    return new Date(date).toLocaleString();
+  }
 
   ngOnDestroy() {
     if (this.orders$) {
       this.orders$.unsubscribe();
     }
-  }
-
-  toLocaleString(date) {
-    return new Date(date).toLocaleString();
   }
 }

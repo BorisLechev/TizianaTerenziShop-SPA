@@ -9,13 +9,13 @@ import { AppState } from '../../store/app.state';
 import { ClearCart } from '../../store/cart/cart.actions';
 import { SubmitOrder, GetUserOrders } from '../../store/orders/orders.actions';
 import { OrderModel } from 'src/app/components/shared/models/Order';
-import { GetRequestBegin, GetRequestEnd } from '../../store/http/http.actions';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OrdersService {
-  private readonly baseUrl = 'https://localhost:44301/api/orders/';
+  private readonly baseUrl = `${environment.apiBaseUrl}orders/`;
 
   constructor(
     private http: HttpClient,
@@ -34,7 +34,7 @@ export class OrdersService {
   }
 
   getUserOrders() {
-    return this.http
+    this.http
     .get<OrderModel[]>(this.baseUrl + 'my')
     .subscribe(orders => {
       this.store.dispatch(new GetUserOrders(orders));

@@ -5,7 +5,6 @@ import { Router } from '@angular/router';
   selector: '[appClick]'
 })
 export class ClickDirective {
-  
   constructor(
     private router: Router,
   ) { }
@@ -13,7 +12,7 @@ export class ClickDirective {
   @HostListener('click')
   onChange() {
     this.router.events.subscribe((val) => {
-      if (window.location.href.endsWith('/fragrances')) {
+      if (window.location.href.endsWith('/fragrances') || window.location.href.endsWith('/orders/my')) {
         document.getElementById('logo').classList.add('black');
       } else {
         document.getElementById('logo').classList.remove('black');

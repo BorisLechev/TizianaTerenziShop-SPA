@@ -3,26 +3,34 @@
         <section class="header-block">
             <section class="header-inner-block">
                 <section class="links-container">
-                    <nav class="menu">
+                    <nav class="menu navbar navbar-expand-lg">
                         <a class="menu-icon opener" id="menu" (click)="openSidebar()">menu</a>
                         <section class="menu-drop" id="menu-drop">
                             <section class="menu-drop-holder">
                                 <a class="menu-icon closer" (click)="closeSidebar()">close</a>
                                 <section class="logo">
-                                    <a href="/">
+                                    <a routerLink="/home">
                                         <picture>
                                             <img src="../../../../assets/images//logo-tiziana-terenzi.png" class="sidebar-logo" alt="Fragrance One logo">
                                         </picture>
                                     </a>
                                 </section>
                             </section>
-                            <ul class="list">
+                            <ul class="list navbar-nav">
                                 <li><a routerLink="/home">home</a></li>
                                 <li><a routerLink="/fragrances" appClick>fragrances</a></li>
+                                <li *ngIf="authService.isAuthenticated() && authService.isAdmin()" class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        Create
+                                    </a>
+                                    <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                                        <a routerLink="/admin/product/create">create product</a>
+                                        <a routerLink="/admin/note/create">create note</a>
+                                    </div>
+                                </li>
                                 <li><a routerLink="/about-us">about us</a></li>
-                                <li *ngIf="authService.isAuthenticated() && authService.isAdmin()"><a routerLink="/admin/product/create">Create Product</a></li>
                                 <li *ngIf="!authService.isAuthenticated()"><a (click)="openModal('authentication-modal')">Log in / Sign up</a></li>
-                                <li *ngIf="authService.isAuthenticated()"><a routerLink="/orders/my">My Orders</a></li>
+                                <li *ngIf="authService.isAuthenticated() && !authService.isAdmin()"><a routerLink="/orders/my" appClick>My Orders</a></li>
                                 <li *ngIf="authService.isAuthenticated()"><a (click)="logout()">Logout</a></li>
                                 <li><a>contacts</a></li>
                             </ul>
@@ -38,7 +46,7 @@
                         </a>
                     </section>
                 </section>
-                <section class="cart-container">
+                <section class="cart-container my-2 my-lg-0">
                     <section class="cart-inner-container">
                         <a routerLink="/cart" class="cart">
                             <span class="icon-cart">

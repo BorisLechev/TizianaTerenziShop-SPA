@@ -22,8 +22,7 @@ export class ProductDetailsComponent implements OnInit, OnDestroy {
   public productId: string;
   private products$: Subscription;
   // public reviews$: Observable<Review[]>;
-  public reviews$: Subscription;
-  public review$: Subscription;
+  // public reviews$: Subscription;
   public product: ProductModel;
   public quantity = 1;
   public reviews: Review[];
@@ -89,10 +88,6 @@ export class ProductDetailsComponent implements OnInit, OnDestroy {
   ngOnDestroy() {
     if (this.products$) {
       this.products$.unsubscribe();
-    }
-
-    if (this.review$) {
-      this.review$.unsubscribe();
     }
   }
 }

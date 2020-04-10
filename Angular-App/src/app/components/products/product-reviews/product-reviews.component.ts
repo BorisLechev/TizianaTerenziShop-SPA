@@ -11,7 +11,7 @@ import { DeleteReviewModalComponent } from '../delete-review-modal/delete-review
   styleUrls: ['./product-reviews.component.scss']
 })
 export class ProductReviewsComponent {
-  @Input() review: Review;
+  @Input() reviews: Review[];
   @Input() productId: string;
 
   constructor(

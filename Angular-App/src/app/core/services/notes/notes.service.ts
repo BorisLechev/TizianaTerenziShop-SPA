@@ -8,12 +8,13 @@ import { AppState } from '../../store/app.state';
 import { NoteModel } from 'src/app/components/shared/models/Note';
 import { GetAllNotes, CreateNote } from '../../store/Notes/notes.actions';
 import { ResponseDataModel } from 'src/app/components/shared/models/ResponseDataModel';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class NotesService {
-  private readonly baseUrl = 'https://localhost:44301/api/';
+  private readonly baseUrl = environment.apiBaseUrl;
 
   constructor(
     private http: HttpClient,

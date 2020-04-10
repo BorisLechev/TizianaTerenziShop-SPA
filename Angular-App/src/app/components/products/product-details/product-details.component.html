@@ -57,8 +57,8 @@
             [review]="review"
             [id]="product.id">
         </app-product-reviews> -->
-        <app-product-reviews *ngFor="let review of product.reviews"
-            [review]="review"
+        <app-product-reviews
+            [reviews]="product?.reviews"
             [productId]="product.id">
         </app-product-reviews>
 

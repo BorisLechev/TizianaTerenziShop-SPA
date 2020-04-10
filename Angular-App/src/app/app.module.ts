@@ -22,6 +22,7 @@ import { AdminModule } from './components/admin/admin.module';
 import { FormsModule } from '@angular/forms';
 import { PaymentComponent } from './components/payment/payment.component';
 import { AboutUsComponent } from './components/about-us/about-us.component';
+import { MDBBootstrapModule } from 'angular-bootstrap-md';
 
 export function logger(reducer: ActionReducer<AppState>): any {
   return storeLogger()(reducer);
@@ -43,6 +44,7 @@ export const metaReducers = environment.production ? [] : [logger];
     AppRoutingModule,
     NgbModule,
     ToastrModule.forRoot(),
+    MDBBootstrapModule.forRoot(),
     AuthenticateModule,
     SharedModule,
     HomeModule,

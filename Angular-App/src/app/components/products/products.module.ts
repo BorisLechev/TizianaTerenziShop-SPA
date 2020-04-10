@@ -12,6 +12,7 @@ import { DeleteProductModalComponent } from '../admin/delete-product-modal/delet
 import { ProductsSectionComponent } from './products-section/products-section.component';
 import { ProductCardComponent } from './product-card/product-card.component';
 import { DeleteReviewModalComponent } from './delete-review-modal/delete-review-modal.component';
+import { ClickDirective } from './click-directive/click.directive';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,8 @@ import { DeleteReviewModalComponent } from './delete-review-modal/delete-review-
     ReviewCreateComponent,
     ProductReviewsComponent,
     DeleteProductModalComponent,
-    DeleteReviewModalComponent
+    DeleteReviewModalComponent,
+    ClickDirective
   ],
   imports: [
     CommonModule,

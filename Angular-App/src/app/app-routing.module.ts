@@ -6,6 +6,7 @@ import { CartComponent } from './components/cart/cart.component';
 import { PaymentComponent } from './components/payment/payment.component';
 import { AdminGuard } from './core/guards/authentication/admin.guard';
 import { AboutUsComponent } from './components/about-us/about-us.component';
+import { AuthenticationGuard } from './core/guards/authentication/authentication.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -16,7 +17,7 @@ const routes: Routes = [
   { path: 'payment', component: PaymentComponent },
   { path: 'user', loadChildren: () => import('./components/products/products.module').then(m => m.ProductsModule) },
   { path: 'admin', loadChildren: () => import('./components/admin/admin.module').then(m => m.AdminModule), canLoad: [AdminGuard] },
-  { path: 'orders', loadChildren: () => import('./components/orders/orders.module').then(m => m.OrdersModule) },
+  { path: 'orders', loadChildren: () => import('./components/orders/orders.module').then(m => m.OrdersModule), canLoad:[AuthenticationGuard] },
   { path: '**', redirectTo: 'home' }
 ];
 
