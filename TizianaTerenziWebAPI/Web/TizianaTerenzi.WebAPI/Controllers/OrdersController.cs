@@ -17,7 +17,6 @@
     using TizianaTerenzi.Web.ViewModels.Orders;
 
     [Route("api/[controller]/[action]")]
-    [ApiController]
     public class OrdersController : ApiController
     {
         private readonly IProductsService productsService;

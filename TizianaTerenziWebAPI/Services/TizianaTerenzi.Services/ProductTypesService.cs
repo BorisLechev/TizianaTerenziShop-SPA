@@ -1,5 +1,6 @@
 ﻿namespace TizianaTerenzi.Services
 {
+    using Microsoft.EntityFrameworkCore;
     using System.Collections.Generic;
     using System.Linq;
     using System.Threading.Tasks;
@@ -18,7 +19,9 @@
 
         public bool Any()
         {
-            return this.productsTypesRepository.All().Any();
+            return this.productsTypesRepository
+                .All()
+                .Any();
         }
 
         public async Task<bool> CreateProductTypeAsync(ProductTypeServiceModel productTypeServiceModel)

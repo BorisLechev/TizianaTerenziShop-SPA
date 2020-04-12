@@ -15,7 +15,6 @@
     using TizianaTerenzi.Web.ViewModels;
 
     [Route("api/[controller]/[action]")]
-    [ApiController]
     public class ReviewsController : ApiController
     {
         private readonly IMapper mapper;

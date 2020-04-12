@@ -7,12 +7,14 @@
     using AutoMapper;
     using Microsoft.AspNetCore.Http;
     using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.SignalR;
     using TizianaTerenzi.Services;
     using TizianaTerenzi.Services.Models;
     using TizianaTerenzi.Web.ViewModels;
     using TizianaTerenzi.Web.ViewModels.Products;
     using TizianaTerenzi.WebAPI.Areas.Admin.Models.Products.BindingModels;
     using TizianaTerenzi.WebAPI.Controllers;
+    using TizianaTerenzi.WebAPI.Hubs;
 
     [Route("api/admin/[controller]/[action]")]
     [ApiController]
@@ -36,6 +38,8 @@
 
         private readonly IProductsNotesService productNotesService;
 
+        private readonly IHubContext<ProductsHub, IProductsHub> productsHubContext;
+
         private readonly ICloudinaryService cloudinaryService;
 
         public ProductsController(
@@ -47,6 +51,7 @@
             IProductsNotesService productsNotesService,
             IReviewsService reviewsService,
             IOrdersService ordersService,
+            IHubContext<ProductsHub, IProductsHub> productsHubContext,
             ICloudinaryService cloudinaryService)
         {
             this.mapper = mapper;
@@ -57,6 +62,7 @@
             this.productsNotesService = productsNotesService;
             this.reviewsService = reviewsService;
             this.ordersService = ordersService;
+            this.productsHubContext = productsHubContext;
             this.cloudinaryService = cloudinaryService;
         }
 
@@ -150,9 +156,11 @@
                         await this.productsService.CreateProductAsync(productServiceModel);
                         var createdProductServiceModel = this.productsService
                             .GetAllProducts()
-                            .First(product => product.Name == productServiceModel.Name);
+                            .Single(product => product.Name == productServiceModel.Name);
 
                         var createdProductViewModel = this.mapper.Map<ProductViewModel>(createdProductServiceModel);
+
+                        await this.productsHubContext.Clients.All.BroadcastProduct(createdProductViewModel);
 
                         return Ok(new
                         {

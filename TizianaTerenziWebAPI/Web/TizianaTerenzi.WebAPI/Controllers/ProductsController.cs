@@ -28,10 +28,12 @@
         [ProducesResponseType(StatusCodes.Status200OK)]
         public ActionResult<IEnumerable<ProductViewModel>> All()
         {
-            return this.productsService
+            var products = this.productsService
                 .GetAllProducts()
                 .Select(p => this.mapper.Map<ProductViewModel>(p))
                 .ToList();
+
+            return products;
         }
     }
 }

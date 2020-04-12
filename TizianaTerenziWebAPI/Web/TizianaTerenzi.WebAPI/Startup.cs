@@ -21,6 +21,7 @@ namespace TizianaTerenzi.WebAPI
     using AutoMapper;
     using TizianaTerenzi.Services;
     using CloudinaryDotNet;
+    using TizianaTerenzi.WebAPI.Hubs;
 
     public class Startup
     {
@@ -112,22 +113,25 @@ namespace TizianaTerenzi.WebAPI
                     builder
                     .WithOrigins("http://localhost:4200", "https://localhost:4200")
                     .AllowAnyHeader()
-                    .AllowAnyMethod();
+                    .AllowAnyMethod()
+                    .AllowCredentials();
                 });
             });
 
+            services.AddSignalR();
+
             services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
 
-            services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
-            services.AddScoped<IProductTypesService, ProductTypesService>();
-            services.AddScoped<IFragranceGroupsService, FragranceGroupsService>();
-            services.AddScoped<INotesService, NotesService>();
-            services.AddScoped<IProductsService, ProductsService>();
-            services.AddScoped<IReviewsService, ReviewsService>();
-            services.AddScoped<IProductsNotesService, ProductsNotesService>();
-            services.AddScoped<IOrdersService, OrdersService>();
-            services.AddScoped<IOrderStatusesService, OrderStatusesService>();
-            services.AddScoped<ICloudinaryService, CloudinaryService>();
+            services.AddTransient(typeof(IRepository<>), typeof(EfRepository<>));
+            services.AddTransient<IProductTypesService, ProductTypesService>();
+            services.AddTransient<IFragranceGroupsService, FragranceGroupsService>();
+            services.AddTransient<INotesService, NotesService>();
+            services.AddTransient<IProductsService, ProductsService>();
+            services.AddTransient<IReviewsService, ReviewsService>();
+            services.AddTransient<IProductsNotesService, ProductsNotesService>();
+            services.AddTransient<IOrdersService, OrdersService>();
+            services.AddTransient<IOrderStatusesService, OrderStatusesService>();
+            services.AddTransient<ICloudinaryService, CloudinaryService>();
 
             services
                 .AddControllers()
@@ -156,6 +160,15 @@ namespace TizianaTerenzi.WebAPI
 
             loggerFactory.AddContext(LogLevel.Error, app);
 
+            app.Use(async (ctx, next) =>
+            {
+                await next();
+                if (ctx.Response.StatusCode == 204)
+                {
+                    ctx.Response.ContentLength = 0;
+                }
+            });
+
             app.UseDefaultFiles();
             app.UseStaticFiles();
 
@@ -174,7 +187,7 @@ namespace TizianaTerenzi.WebAPI
 
             app.UseEndpoints(endpoints =>
             {
-                //endpoints.MapHub<ChatHub>("/chat");
+                endpoints.MapHub<ProductsHub>("/api/notify");
                 endpoints.MapControllerRoute("default", "{controller=Home}/{action=Index}/{id?}");
             });
         }

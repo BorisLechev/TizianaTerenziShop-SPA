@@ -83,7 +83,6 @@
                 //.Include(p => p.BaseNotes)
                 .ThenInclude(pi => pi.Note)
                 .Include(p => p.Reviews)
-                //.AsEnumerable() // Entity Framework Core >= 3.0.0
                 .Select(p => this.mapper.Map<ProductServiceModel>(p))
                 .ToList();
 

@@ -27,7 +27,7 @@
             {
                 var notesService = provider.GetService<INotesService>();
                 var productTypesService = provider.GetService<IProductTypesService>();
-                var productGroupsService = provider.GetService<IFragranceGroupsService>();
+                var fragranceGroupsService = provider.GetService<IFragranceGroupsService>();
                 var products = new List<ProductServiceModel>();
 
                 var ursaNotes = new string[] { "Nutmeg", "Elemi", "Dried Fruits", "Rum", "Patchouli", "Olibanum", "Incense", "Tobacco", "Vetiver", "Vanilla", "Leather", "Oud" };
@@ -42,7 +42,7 @@
                     Price = 240.00M,
                     Picture = "https://image.harrods.com/tiziana-terenzi-ursa-major-perfume-extract_14865836_23977964_600.jpg",
                     ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
-                    FragranceGroupId = productGroupsService.FindByNameAsync("Oriental Spicy").Id,
+                    FragranceGroupId = fragranceGroupsService.FindByNameAsync("Oriental Spicy").Id,
                     Notes = notesService
                     .GetAllNotes()
                     .Where(note => ursaNotes.Contains(note.Name))
@@ -80,7 +80,7 @@
                     Price = 280.00M,
                     Picture = "https://image.harrods.com/tiziana-terenzi-porpora-extrait-de-parfum_14982797_24791429_600.jpg",
                     ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
-                    FragranceGroupId = productGroupsService.FindByNameAsync("Oriental Floral").Id,
+                    FragranceGroupId = fragranceGroupsService.FindByNameAsync("Oriental Floral").Id,
                     Notes = notesService
                     .GetAllNotes()
                     .Where(note => porporaNotes.Contains(note.Name))
@@ -118,7 +118,7 @@
                     Price = 280.00M,
                     Picture = "https://images.neimanmarcus.com/ca/1/product_assets/C/5/2/6/P/NMC526P_mz.jpg",
                     ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
-                    FragranceGroupId = productGroupsService.FindByNameAsync("Woody").Id,
+                    FragranceGroupId = fragranceGroupsService.FindByNameAsync("Woody").Id,
                     Notes = notesService
                     .GetAllNotes()
                     .Where(note => caputMundiNotes.Contains(note.Name))
@@ -156,7 +156,7 @@
                     Price = 280.00M,
                     Picture = "https://image.harrods.com/tiziana-terenzi-eclix-extrait-de-parfum_15131006_25653652_600.jpg",
                     ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
-                    FragranceGroupId = productGroupsService.FindByNameAsync("Floral Woody Musk").Id,
+                    FragranceGroupId = fragranceGroupsService.FindByNameAsync("Floral Woody Musk").Id,
                     Notes = notesService
                     .GetAllNotes()
                     .Where(note => eclixNotes.Contains(note.Name))
@@ -194,7 +194,7 @@
                     Price = 360.00M,
                     Picture = "https://image.harrods.com/tiziana-terenzi-hale-bopp-extrait-de-parfum_15086365_25191931_2048.jpg",
                     ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
-                    FragranceGroupId = productGroupsService.FindByNameAsync("Woody Spicy").Id,
+                    FragranceGroupId = fragranceGroupsService.FindByNameAsync("Woody Spicy").Id,
                     Notes = notesService
                     .GetAllNotes()
                     .Where(note => halleBoppNotes.Contains(note.Name))
@@ -232,7 +232,7 @@
                     Price = 360.00M,
                     Picture = "https://image.harrods.com/tiziana-terenzi-tempel-comet-extrait-de-parfum_15062359_25080734_600.jpg",
                     ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
-                    FragranceGroupId = productGroupsService.FindByNameAsync("Oriental Floral").Id,
+                    FragranceGroupId = fragranceGroupsService.FindByNameAsync("Oriental Floral").Id,
                     Notes = notesService
                     .GetAllNotes()
                     .Where(note => tempelNotes.Contains(note.Name))
@@ -270,7 +270,7 @@
                     Price = 240.00M,
                     Picture = "https://image.harrods.com/tiziana-terenzi-orion-extrait-de-parfum_14865846_23977965_600.jpg",
                     ProductTypeId = productTypesService.FindByNameAsync("Fragrance").Id,
-                    FragranceGroupId = productGroupsService.FindByNameAsync("Floral Woody Musk").Id,
+                    FragranceGroupId = fragranceGroupsService.FindByNameAsync("Floral Woody Musk").Id,
                     Notes = notesService
                     .GetAllNotes()
                     .Where(note => orionNotes.Contains(note.Name))
