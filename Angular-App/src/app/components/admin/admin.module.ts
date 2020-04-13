@@ -9,13 +9,18 @@ import { AdminRoutingModule } from './admin-routing.module';
 import { FileUploadComponent } from './file-upload/file-upload.component';
 import { SharedModule } from '../shared/shared.module';
 import { CreateNoteComponent } from './create-note/create-note.component';
+import { PendingOrdersComponent } from './pending-orders/pending-orders.component';
+import { OrdersModule } from '../orders/orders.module';
+import { ApprovedOrdersComponent } from './approved-orders/approved-orders.component';
 
 @NgModule({
   declarations: [
     CreateProductComponent,
     EditProductComponent,
     FileUploadComponent,
-    CreateNoteComponent
+    CreateNoteComponent,
+    PendingOrdersComponent,
+    ApprovedOrdersComponent
   ],
   imports: [
     CommonModule,

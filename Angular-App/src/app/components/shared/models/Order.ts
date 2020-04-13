@@ -1,6 +1,6 @@
 import { OrderProduct } from './OrderProduct';
 
-export class OrderModel {
+export interface OrderModel {
   id: string;
   issuerId: string;
   issuerEmail: string;

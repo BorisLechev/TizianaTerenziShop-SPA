@@ -6,6 +6,7 @@ import { Subscription } from 'rxjs';
 import { AuthenticationService } from 'src/app/core/services/authentication/authentication.service';
 import { AppState } from 'src/app/core/store/app.state';
 import { OrderModel } from '../../shared/models/Order';
+import { OrderProduct } from '../../shared/models/OrderProduct';
 
 @Component({
   selector: 'app-order-details',
@@ -32,23 +33,26 @@ export class OrderDetailsComponent implements OnInit, OnDestroy {
       .subscribe(orders => {
         if (orders.userOrders.length > 0) {
           this.order = orders.userOrders.find(o => o.id === this.orderId);
+        } else {
+          if (orders.pendingOrders.length > 0) {
+            this.order = orders.pendingOrders.find(o => o.id === this.orderId);
+          }
+
+          if (!this.order && orders.approvedOrders.length > 0) {
+            this.order = orders.approvedOrders.find(o => o.id === this.orderId);
+          }
         }
       });
   }
 
-  toLocaleString(date) {
-    return new Date(date).toLocaleString();
-  }
-
-  getTotalSum(products) {
+  getTotalSum(orderedProducts: OrderProduct[]) {
     let total = 0;
-    for (const pr of products) {
-      total += pr.price * pr.quantity;
-    }
 
-    total.toFixed(2);
+    orderedProducts.forEach(product => {
+      total += product.price * product.quantity;
+    });
 
-    return total;
+    return total.toFixed(2);
   }
 
   ngOnDestroy() {
@@ -56,5 +60,4 @@ export class OrderDetailsComponent implements OnInit, OnDestroy {
       this.orders$.unsubscribe();
     }
   }
-
 }

@@ -1,0 +1,38 @@
+<section>
+    <section class="container">
+        <header>
+            <h3 class="title">Pending Orders</h3>
+        </header>
+        <main class="row">
+            <section class="inner-row">
+                <section class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Order</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>View</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody *ngIf="pendingOrders.length > 0; else notFound;">
+                            <tr *ngFor="let order of pendingOrders; let i = index;">
+                                <td>{{ i + 1 }}</td>
+                                <td>{{ order.issuedOn | date:'medium' }} UTC</td>
+                                <td>€ {{ getTotalSum(order.orderProducts) }}</td>
+                                <td><span class="label label-info">{{ order.status }}</span></td>
+                                <td><a routerLink="/orders/details/{{ order.id }}" class="btn btn-outline-warning btn-sm">View</a></td>
+                                <td><a class="btn btn-outline-success btn-sm" (click)="approve(order.id)">Approve</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+            </section>
+        </main>
+    </section>
+    <ng-template #notFound>
+        <h3 class="text-warning">{{ notFoundMessage }}</h3>
+    </ng-template>
+</section>

@@ -2,6 +2,7 @@ import { ADD_TO_CART, SYNC_CART, REMOVE_FROM_CART, CLEAR_CART } from './cart.act
 // import { DEAUTHENTICATE } from '../authentication/authentication.actions';
 import { CartProductModel } from 'src/app/components/shared/models/CartProduct';
 import { CartState } from './cart.state';
+import { DEAUTHENTICATE } from '../authentication/authentication.actions';
 
 const initialState: CartState = {
   products: []
@@ -54,8 +55,8 @@ export function cartReducer (state: CartState = initialState, action) {
     case REMOVE_FROM_CART:
       return removeFromCart(state, action.id);
     case CLEAR_CART:
-    // case DEAUTHENTICATE:
-    //   return clearCart(state);
+    case DEAUTHENTICATE:
+      return clearCart(state);
     default:
       return state;
   }

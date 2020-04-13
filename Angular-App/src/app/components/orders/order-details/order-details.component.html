@@ -14,7 +14,7 @@
             </p>
             <p>
                 <span class="font-weight-bold lead text-warning">Date:</span>
-                <span class="value">{{ toLocaleString(order.issuedOn) }}</span>
+                <span class="value">{{ order.issuedOn | date:'medium' }} UTC</span>
             </p>
             <p>
                 <span class="font-weight-bold lead text-warning">Total Price:</span>

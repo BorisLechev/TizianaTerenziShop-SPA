@@ -17,7 +17,7 @@ const routes: Routes = [
   { path: 'payment', component: PaymentComponent },
   { path: 'user', loadChildren: () => import('./components/products/products.module').then(m => m.ProductsModule) },
   { path: 'admin', loadChildren: () => import('./components/admin/admin.module').then(m => m.AdminModule), canLoad: [AdminGuard] },
-  { path: 'orders', loadChildren: () => import('./components/orders/orders.module').then(m => m.OrdersModule), canLoad:[AuthenticationGuard] },
+  { path: 'orders', loadChildren: () => import('./components/orders/orders.module').then(m => m.OrdersModule) },
   { path: '**', redirectTo: 'home' }
 ];
 

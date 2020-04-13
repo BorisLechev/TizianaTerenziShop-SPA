@@ -37,7 +37,7 @@ export class CreateProductComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.productsService.getAllFragranceGroups();
     this.productsService.getAllProductTypes();
-    this.productsService.getAllNotes();
+    this.notesService.getAllNotes();
 
     this.fragranceGroups$ = this.store
       .pipe(select(state => state.fragranceGroups.all))

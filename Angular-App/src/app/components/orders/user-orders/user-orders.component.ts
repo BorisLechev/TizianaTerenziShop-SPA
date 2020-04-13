@@ -5,6 +5,7 @@ import { Subscription } from 'rxjs';
 import { AppState } from 'src/app/core/store/app.state';
 import { OrdersService } from 'src/app/core/services/orders/orders.service';
 import { OrderModel } from '../../shared/models/Order';
+import { OrderProduct } from '../../shared/models/OrderProduct';
 
 @Component({
   selector: 'app-user-orders',
@@ -32,9 +33,15 @@ export class UserOrdersComponent implements OnInit, OnDestroy {
             .sort((a: OrderModel, b: OrderModel) => +new Date(b.issuedOn) - +new Date(a.issuedOn));
       });
   }
-  
-  toLocaleString(date) {
-    return new Date(date).toLocaleString();
+
+  getTotalSum(orderedProducts: OrderProduct[]) {
+    let total = 0;
+
+    orderedProducts.forEach(product => {
+      total += product.price * product.quantity;
+    });
+
+    return total.toFixed(2);
   }
 
   ngOnDestroy() {

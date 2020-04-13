@@ -37,10 +37,10 @@ export class AppComponent implements OnInit {
       this.ordersService.getUserOrders();
     }
 
-    // if (this.authService.isAdmin()) {
-    //   this.ordersService.getPendingOrders()
-    //   this.ordersService.getApprovedOrders()
-    // }
+    if (this.authenticationService.isAdmin()) {
+      this.ordersService.getPendingOrders();
+      this.ordersService.getApprovedOrders();
+    }
 
     this.hubConnection = new HubConnectionBuilder()
       .withUrl(this.signalREndpoint)

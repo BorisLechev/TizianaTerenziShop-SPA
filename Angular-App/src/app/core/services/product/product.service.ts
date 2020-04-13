@@ -103,12 +103,4 @@ export class ProductService {
         this.store.dispatch(new GetAllFragranceGroups(fragranceGroups));
       });
   }
-
-  getAllNotes() {
-    this.http
-    .get<NoteModel[]>(this.baseUrl + 'notes/all')
-    .subscribe(notes => {
-      this.store.dispatch(new GetAllNotes(notes));
-    });
-  }
 }

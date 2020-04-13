@@ -24,10 +24,11 @@ export class NotesService {
   ) { }
 
   getAllNotes() {
-    this.http.get<NoteModel[]>(this.baseUrl + 'notes/getAll')
-      .subscribe(notes => {
-        this.store.dispatch(new GetAllNotes(notes));
-      });
+    this.http
+    .get<NoteModel[]>(this.baseUrl + 'notes/all')
+    .subscribe(notes => {
+      this.store.dispatch(new GetAllNotes(notes));
+    });
   }
 
   createNote(noteModel: NoteModel) {
