@@ -1,5 +1,6 @@
 ﻿namespace TizianaTerenzi.Services
 {
+    using AutoMapper;
     using System.Collections.Generic;
     using System.Linq;
     using System.Threading.Tasks;
@@ -9,10 +10,13 @@
 
     public class OrderStatusesService : IOrderStatusesService
     {
+        private readonly IMapper mapper;
+
         private readonly IRepository<OrderStatus> orderStatusesRepository;
 
-        public OrderStatusesService(IRepository<OrderStatus> orderStatusesRepository)
+        public OrderStatusesService(IRepository<OrderStatus> orderStatusesRepository, IMapper mapper)
         {
+            this.mapper = mapper;
             this.orderStatusesRepository = orderStatusesRepository;
         }
 
@@ -49,11 +53,13 @@
             await this.orderStatusesRepository.SaveChangesAsync();
         }
 
-        public OrderStatus FindByNameAsync(string orderStatusName)
+        public OrderStatusServiceModel FindByNameAsync(string orderStatusName)
         {
             return this.orderStatusesRepository
                 .All()
-                .SingleOrDefault(group => group.Name == orderStatusName);
+                .AsEnumerable()
+                .Select(orderStatus => this.mapper.Map<OrderStatusServiceModel>(orderStatus))
+                .SingleOrDefault(orderStatus => orderStatus.Name == orderStatusName);
         }
 
         public IQueryable<OrderStatus> GetAllOrderStatuses()

@@ -56,6 +56,16 @@ namespace TizianaTerenzi.Services
             return this.mapper.Map<OrderServiceModel>(createdOrder);
         }
 
+        public async Task ApproveOrderAsync(string orderId)
+        {
+            var order = await this.ordersRepository
+                .All()
+                .SingleAsync(or => or.Id == orderId);
+
+            order.StatusId = this.orderStatusesService.FindByNameAsync("Completed").Id;
+            await this.ordersRepository.SaveChangesAsync();
+        }
+
         public async Task DeleteProductOrdersAsync(string productId)
         {
             var productOrders = this.orderProductsRepository
@@ -81,9 +91,34 @@ namespace TizianaTerenzi.Services
                 .Include(order => order.Issuer)
                 .Include(order => order.Products)
                 .ThenInclude(product => product.Product)
+                .Include(order => order.Status)
                 .Where(order => order.IssuerId == userId)
                 .Select(order => this.mapper.Map<OrderServiceModel>(order))
                 .ToList();
+        }
+
+        public IEnumerable<OrderServiceModel> GetApprovedOrders()
+        {
+            return this.ordersRepository
+                .All()
+                .Include(order => order.Issuer)
+                .Include(order => order.Products)
+                .ThenInclude(product => product.Product)
+                .Include(order => order.Status)
+                .Where(order => order.Status.Name == "Completed")
+                .Select(order => this.mapper.Map<OrderServiceModel>(order));
+        }
+
+        public IEnumerable<OrderServiceModel> GetPendingOrders()
+        {
+            return this.ordersRepository
+                .All()
+                .Include(order => order.Issuer)
+                .Include(order => order.Products)
+                .ThenInclude(product => product.Product)
+                .Include(order => order.Status)
+                .Where(order => order.Status.Name == "Pending")
+                .Select(order => this.mapper.Map<OrderServiceModel>(order));
         }
     }
 }

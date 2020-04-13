@@ -87,9 +87,10 @@
             this.CreateMap<OrderStatus, OrderStatusServiceModel>()
                 .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name));
             this.CreateMap<OrderServiceModel, OrderViewModel>()
-                .ForMember(dest => dest.IssuedOn, opt => opt.MapFrom(src => src.IssuedOn));
+                .ForMember(dest => dest.IssuedOn, opt => opt.MapFrom(src => src.IssuedOn))
+                .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.Name));
             this.CreateMap<Order, OrderStatus>()
-                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Status));
+                .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Status.Id));
         }
     }
 }

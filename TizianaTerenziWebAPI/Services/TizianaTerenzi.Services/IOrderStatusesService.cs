@@ -14,7 +14,7 @@
 
         IQueryable<OrderStatus> GetAllOrderStatuses(); // vzema vsichki Product types ot bazata
 
-        OrderStatus FindByNameAsync(string orderStatusName);
+        OrderStatusServiceModel FindByNameAsync(string orderStatusName);
 
         bool Any();
     }

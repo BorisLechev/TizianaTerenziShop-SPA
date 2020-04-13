@@ -6,12 +6,17 @@
 
     public interface IOrdersService
     {
-        //Task CreateOrderAsync(string userId, IEnumerable<OrderProductServiceModel> orderProducts);
         Task<OrderServiceModel> CreateOrderAsync(string userId, IEnumerable<OrderProductServiceModel> orderProducts);
+
+        Task ApproveOrderAsync(string orderId);
 
         Task DeleteProductOrdersAsync(string productId);
 
         IEnumerable<OrderServiceModel> GetUserOrders(string userId);
+
+        IEnumerable<OrderServiceModel> GetApprovedOrders();
+
+        IEnumerable<OrderServiceModel> GetPendingOrders();
 
         bool Exists(string orderId);
     }
