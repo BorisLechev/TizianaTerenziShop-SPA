@@ -1,7 +1,7 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Review } from 'src/app/components/shared/models/Review';
-import { ReviewService } from 'src/app/core/services/review/review.service';
+import { ReviewsService } from 'src/app/core/services/reviews/reviews.service';
 
 @Component({
   selector: 'app-review-create',
@@ -15,7 +15,7 @@ export class ReviewCreateComponent implements OnInit {
   
   constructor(
     private fb: FormBuilder,
-    private reviewService: ReviewService,
+    private reviewService: ReviewsService,
   ) { }
 
   ngOnInit(): void {

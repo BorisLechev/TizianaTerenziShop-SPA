@@ -9,7 +9,7 @@ const initialState: NotesState = {
 function addNote(state: NotesState, note: NoteModel) {
   return Object.assign({}, state, {
     all: [...state.all, note]
-  })
+  });
 }
   
 function getAllNotes(state: NotesState, notes: NoteModel[]) {

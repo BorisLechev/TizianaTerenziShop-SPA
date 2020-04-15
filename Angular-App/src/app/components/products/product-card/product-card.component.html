@@ -1,6 +1,6 @@
 <section class="wrapper-item">
     <section class="wrapper-item-inner">
-        <section class="product-image-container" routerLink="/user/product/details/{{ product.id }}" appClick>
+        <section class="product-image-container" routerLink="/product/details/{{ product.id }}" appClick>
             <a class="product-image-link" title="{{ product.name }}">
                 <img class="product-image front" src="{{ product.picture }}" alt="{{ product.name }}">
                 <img class="product-image back" src="{{ product.picture }}" alt="{{ product.name }}">
@@ -15,7 +15,7 @@
             <button class="btn-edit" *ngIf="authService.isAuthenticated() && authService.isAdmin()" routerLink="/admin/product/edit/{{ product.id }}">
                 <span>Edit Product</span>
             </button>
-            <button class="btn-delete" *ngIf="authService.isAuthenticated() && authService.isAdmin()" (click)="deleteProduct()">
+            <button class="button-delete" *ngIf="authService.isAuthenticated() && authService.isAdmin()" (click)="deleteProduct()">
                 <span>Delete Product</span>
             </button>
         </section>

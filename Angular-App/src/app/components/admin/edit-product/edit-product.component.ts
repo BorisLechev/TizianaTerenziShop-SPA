@@ -7,7 +7,7 @@ import { Store, select } from '@ngrx/store';
 import { FragranceGroupModel } from 'src/app/components/shared/models/FragranceGroupModel';
 import { ProductTypesModel } from 'src/app/components/shared/models/ProductTypes';
 import { NoteModel } from 'src/app/components/shared/models/Note';
-import { ProductService } from 'src/app/core/services/product/product.service';
+import { ProductsService } from 'src/app/core/services/products/products.service';
 import { AppState } from 'src/app/core/store/app.state';
 import { NotesService } from 'src/app/core/services/notes/notes.service';
 import { EditProductModel } from 'src/app/components/shared/models/EditProduct';
@@ -35,7 +35,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
     private fb: FormBuilder,
     private router: Router,
     private notesService: NotesService,
-    private productsService: ProductService,
+    private productsService: ProductsService,
     private store: Store<AppState>,
     private route: ActivatedRoute
   ) { }

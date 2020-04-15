@@ -15,9 +15,9 @@ const routes: Routes = [
   { path: 'fragrances', component: ProductsSectionComponent },
   { path: 'cart', component: CartComponent },
   { path: 'payment', component: PaymentComponent },
-  { path: 'user', loadChildren: () => import('./components/products/products.module').then(m => m.ProductsModule) },
+  { path: 'product', loadChildren: () => import('./components/products/products.module').then(m => m.ProductsModule) },
   { path: 'admin', loadChildren: () => import('./components/admin/admin.module').then(m => m.AdminModule), canLoad: [AdminGuard] },
-  { path: 'orders', loadChildren: () => import('./components/orders/orders.module').then(m => m.OrdersModule) },
+  { path: 'orders', loadChildren: () => import('./components/orders/orders.module').then(m => m.OrdersModule), canLoad: [AuthenticationGuard] },
   { path: '**', redirectTo: 'home' }
 ];
 

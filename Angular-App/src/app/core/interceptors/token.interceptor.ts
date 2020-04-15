@@ -1,7 +1,6 @@
-import * as jwt_decode from 'jwt-decode'
+import * as jwt_decode from 'jwt-decode';
 import { Injectable } from '@angular/core';
 import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent, HttpResponse } from '@angular/common/http';
-import { AuthenticationService } from '../services/authentication/authentication.service';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import { Authenticate } from '../store/authentication/authentication.actions';
@@ -16,7 +15,6 @@ export class TokenInterceptor implements HttpInterceptor {
   private token: string;
 
   constructor(
-    private authService: AuthenticationService,
     private store: Store<AppState>) {
       this.store.pipe(select(state => state.authentication.token))
         .subscribe(data => this.token = data);

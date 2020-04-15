@@ -3,13 +3,13 @@ import { Subscription, Observable } from 'rxjs';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Store, select } from '@ngrx/store';
 
-import { ProductService } from 'src/app/core/services/product/product.service';
+import { ProductsService } from 'src/app/core/services/products/products.service';
 import { ProductModel } from 'src/app/components/shared/models/Product';
 import { OrdersService } from 'src/app/core/services/orders/orders.service';
 import { AppState } from 'src/app/core/store/app.state';
 import { CartProductModel } from 'src/app/components/shared/models/CartProduct';
 import { AddToCart } from 'src/app/core/store/cart/cart.actions';
-import { ReviewService } from 'src/app/core/services/review/review.service';
+import { ReviewsService } from 'src/app/core/services/reviews/reviews.service';
 import { Review } from 'src/app/components/shared/models/Review';
 
 @Component({
@@ -30,9 +30,9 @@ export class ProductDetailsComponent implements OnInit, OnDestroy {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private productService: ProductService,
+    private productService: ProductsService,
     private orderService: OrdersService,
-    private reviewsService: ReviewService,
+    private reviewsService: ReviewsService,
     private store: Store<AppState>
   ) { }
 

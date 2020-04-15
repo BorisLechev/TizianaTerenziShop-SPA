@@ -12,7 +12,7 @@ import { environment } from 'src/environments/environment';
 @Injectable({
   providedIn: 'root'
 })
-export class ReviewService {
+export class ReviewsService {
   private readonly baseUrl = `${environment.apiBaseUrl}reviews/`;
 
   constructor(

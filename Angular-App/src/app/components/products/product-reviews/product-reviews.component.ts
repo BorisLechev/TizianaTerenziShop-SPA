@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Review } from 'src/app/components/shared/models/Review';
 import { AuthenticationService } from 'src/app/core/services/authentication/authentication.service';
-import { ReviewService } from 'src/app/core/services/review/review.service';
+import { ReviewsService } from 'src/app/core/services/reviews/reviews.service';
 import { DeleteReviewModalComponent } from '../delete-review-modal/delete-review-modal.component';
 
 @Component({
@@ -16,7 +16,7 @@ export class ProductReviewsComponent {
 
   constructor(
     public authService: AuthenticationService,
-    private reviewService: ReviewService,
+    private reviewService: ReviewsService,
     private modalService: NgbModal
   ) { }
 
@@ -31,5 +31,4 @@ export class ProductReviewsComponent {
       .catch((error) => {
       });
   }
-
 }

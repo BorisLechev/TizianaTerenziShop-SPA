@@ -5,7 +5,7 @@ import { Store } from '@ngrx/store';
 import { ToastrService } from 'ngx-toastr';
 
 import { environment } from 'src/environments/environment';
-import { ProductService } from './core/services/product/product.service';
+import { ProductsService } from './core/services/products/products.service';
 import { AuthenticationService } from './core/services/authentication/authentication.service';
 import { OrdersService } from './core/services/orders/orders.service';
 import { AppState } from './core/store/app.state';
@@ -23,7 +23,7 @@ export class AppComponent implements OnInit {
   title = 'TizianaTerenzi-Angular-App';
 
   constructor(
-    private productsService: ProductService,
+    private productsService: ProductsService,
     private authenticationService: AuthenticationService,
     private ordersService: OrdersService,
     private store: Store<AppState>,

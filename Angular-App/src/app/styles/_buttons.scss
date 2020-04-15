@@ -92,3 +92,34 @@
 .decrease-btn {
     left: 0;
 }
+
+.btn-delete {
+    display: block;
+    position: relative;
+    padding: 0;
+    width: 1rem;
+    height: 1rem;
+    min-height: 0;
+    min-width: auto;
+    margin: 0 0 0 auto;
+    border: none;
+    background: none;
+}
+
+.btn-delete::before,
+.btn-delete::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: rgb(179, 179, 179);
+    transform: rotate(45deg);
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.btn-delete::after {
+    transform: rotate(-45deg);
+}

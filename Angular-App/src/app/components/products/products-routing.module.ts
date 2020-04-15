@@ -5,7 +5,7 @@ import { ProductDetailsComponent } from './product-details/product-details.compo
 
 const productRoutes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
-  { path: 'product/details/:id', component: ProductDetailsComponent },
+  { path: 'details/:id', component: ProductDetailsComponent },
   { path: '**', redirectTo: '/home' }
 ];
 

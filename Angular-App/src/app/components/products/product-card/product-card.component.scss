@@ -86,7 +86,7 @@
 
     .btn-cart,
     .btn-edit,
-    .btn-delete {
+    .button-delete {
         display: inline-block;
         position: absolute;
         top: 65%; left: 50%;
@@ -116,7 +116,7 @@
         padding: 0 15px !important;
     }
 
-    .btn-delete {
+    .button-delete {
         padding: 0 5px !important;
     }
 
@@ -174,7 +174,7 @@
 
 .wrapper-item:hover .btn-cart,
 .wrapper-item:hover .btn-edit,
-.wrapper-item:hover .btn-delete {
+.wrapper-item:hover .button-delete {
     visibility: visible;
     opacity: 1;
     top: 50%;
@@ -184,7 +184,7 @@
     top: 30% !important;
 }
 
-.wrapper-item:hover .btn-delete {
+.wrapper-item:hover .button-delete {
     top: 10% !important;
 }
 
@@ -195,7 +195,7 @@
     border-color: rgb(145, 121, 43);
 }
 
-.wrapper-item .btn-delete:hover {
+.wrapper-item .button-delete:hover {
     background: rgb(255, 0, 0);
     color: rgb(255, 255, 255);
     border-color: rgb(255, 0, 0);

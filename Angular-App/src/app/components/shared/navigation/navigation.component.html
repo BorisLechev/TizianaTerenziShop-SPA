@@ -21,20 +21,14 @@
                                 <li><a routerLink="/fragrances" appClick>fragrances</a></li>
                                 <li *ngIf="authService.isAuthenticated() && authService.isAdmin()" class="nav-item dropdown">
                                     <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        Create
+                                        Admin
                                     </a>
                                     <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
                                         <a routerLink="/admin/product/create">create product</a>
                                         <a routerLink="/admin/note/create">create note</a>
-                                    </div>
-                                </li>
-                                <li *ngIf="authService.isAuthenticated() && authService.isAdmin()" class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle" id="navbarDropdownMenuLink" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        Orders
-                                    </a>
-                                    <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
                                         <a routerLink="/admin/orders/pending">pending orders</a>
                                         <a routerLink="/admin/orders/approved">approved orders</a>
+                                        <a routerLink="/admin/discount/codes">discount codes</a>
                                     </div>
                                 </li>
                                 <li><a routerLink="/about-us">about us</a></li>

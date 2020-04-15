@@ -33,5 +33,6 @@ export class NavigationComponent {
 
   logout() {
     this.authService.logout();
+    this.closeSidebar();
   }
 }

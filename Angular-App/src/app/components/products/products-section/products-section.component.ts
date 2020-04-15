@@ -2,7 +2,7 @@ import { Component, OnInit, Input, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 
 import { ProductModel } from 'src/app/components/shared/models/Product';
-import { ProductService } from 'src/app/core/services/product/product.service';
+import { ProductsService } from 'src/app/core/services/products/products.service';
 import { Store, select } from '@ngrx/store';
 import { AppState } from 'src/app/core/store/app.state';
 
@@ -16,7 +16,7 @@ export class ProductsSectionComponent implements OnInit, OnDestroy {
   public products: ProductModel[];
   private products$: Subscription;
 
-  constructor(private productService: ProductService, private store: Store<AppState>) { }
+  constructor(private productService: ProductsService, private store: Store<AppState>) { }
 
   ngOnInit(): void {
     this.productService.getAllProducts();

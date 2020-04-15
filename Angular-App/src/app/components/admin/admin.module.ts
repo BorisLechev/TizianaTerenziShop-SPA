@@ -10,8 +10,9 @@ import { FileUploadComponent } from './file-upload/file-upload.component';
 import { SharedModule } from '../shared/shared.module';
 import { CreateNoteComponent } from './create-note/create-note.component';
 import { PendingOrdersComponent } from './pending-orders/pending-orders.component';
-import { OrdersModule } from '../orders/orders.module';
 import { ApprovedOrdersComponent } from './approved-orders/approved-orders.component';
+import { DiscountCodesComponent } from './discount-codes/discount-codes.component';
+import { DeleteDiscountCodeModalComponent } from './delete-discount-code-modal/delete-discount-code-modal.component';
 
 @NgModule({
   declarations: [
@@ -20,7 +21,9 @@ import { ApprovedOrdersComponent } from './approved-orders/approved-orders.compo
     FileUploadComponent,
     CreateNoteComponent,
     PendingOrdersComponent,
-    ApprovedOrdersComponent
+    ApprovedOrdersComponent,
+    DiscountCodesComponent,
+    DeleteDiscountCodeModalComponent
   ],
   imports: [
     CommonModule,

@@ -6,6 +6,7 @@ import { OrdersState } from './orders/orders.state';
 import { FragranceGroupsState } from './fragranceGroups/fragranceGroups.state';
 import { ProductTypesState } from './productTypes/productTypes.state';
 import { NotesState } from './Notes/notes.state';
+import { DiscountCodesState } from './discountCodes/discountCodes.state';
 
 export interface AppState {
     authentication: AuthenticationState;
@@ -16,4 +17,5 @@ export interface AppState {
     fragranceGroups: FragranceGroupsState;
     productTypes: ProductTypesState;
     notes: NotesState;
+    discountCodes: DiscountCodesState;
 }

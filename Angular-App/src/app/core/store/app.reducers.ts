@@ -6,6 +6,7 @@ import { ordersReducer } from './orders/orders.reducers';
 import { fragranceGroupsReducer } from './fragranceGroups/fragranceGroups.reducers';
 import { productTypesReducer } from './productTypes/productTypes.reducers';
 import { notesReducer } from './Notes/notes.reducers';
+import { discountCodesReducer } from './discountCodes/discountCodes.reducers';
 
 export const appReducers = {
     authentication: authenticationReducer,
@@ -15,5 +16,6 @@ export const appReducers = {
     orders: ordersReducer,
     fragranceGroups: fragranceGroupsReducer,
     productTypes: productTypesReducer,
-    notes: notesReducer
+    notes: notesReducer,
+    discountCodes: discountCodesReducer
 }

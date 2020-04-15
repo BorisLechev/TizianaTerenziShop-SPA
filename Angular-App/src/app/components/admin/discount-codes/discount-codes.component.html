@@ -1,0 +1,87 @@
+<div class="container">
+  <div class="row space-top">
+    <div class="col-md-12">
+      <h1 class="title">Create Discount Code</h1>
+    </div>
+  </div>
+  <form [formGroup]="createDiscountCodeForm" (ngSubmit)="createDiscountCode()">
+    <div class="row space-top">
+      <div class="col-md-12">
+        <div class="form-group">
+          <input
+            type="text"
+            class="form-control" 
+            id="name" 
+            formControlName="name"
+            placeholder="Enter Discount Code"
+            [ngClass]="{ 'is-invalid': f.name.touched && f.name.errors }" />
+          <div *ngIf="f.name.errors" class="invalid-feedback">
+            <div *ngIf="f.name.errors.required">
+              Name is required.
+            </div>
+            <div *ngIf="f.name.errors.minlength">
+              Name must be at least 3 characters long.
+            </div>
+            <div *ngIf="f.name.errors.maxlength">
+              Name must not be more than 30 characters long.
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <input
+            type="number"
+            class="form-control" 
+            id="discount" 
+            formControlName="discount"
+            placeholder="Enter Discount percent"
+            [ngClass]="{ 'is-invalid': f.discount.touched && f.discount.errors }" />
+          <div *ngIf="f.discount.errors" class="invalid-feedback">
+            <div *ngIf="f.discount.errors.required">
+              Discount percent is required.
+            </div>
+            <div *ngIf="f.discount.errors?.min">
+              Discount must be at least 1%.
+            </div>
+            <div *ngIf="f.discount.errors?.max">
+              Discount must not be more than 100%.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12">
+        <input type="submit" class="btn btn-primary btn-block" value="Add" [disabled]="createDiscountCodeForm.invalid" />
+      </div>
+    </div>
+  </form>
+  <section class="container">
+    <main class="row">
+      <section class="inner-row">
+          <section class="table-responsive">
+              <table class="table table-hover">
+                  <thead>
+                      <tr>
+                          <th>Id</th>
+                          <th>Name</th>
+                          <th>Discount</th>
+                          <th>Delete</th>
+                      </tr>
+                  </thead>
+                  <tbody *ngIf="discountCodes.length > 0; else notFound;">
+                      <tr *ngFor="let discountCode of discountCodes; let i = index;">
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ discountCode.name }}</td>
+                        <td>{{ discountCode.discount }} %</td>
+                        <td><a class="btn btn-outline-danger btn-sm" (click)="deleteDiscountCode(discountCode.id)">Delete</a></td>
+                      </tr>
+                  </tbody>
+              </table>
+          </section>
+      </section>
+    </main>
+  </section>
+  <ng-template #notFound>
+    <h3 class="text-warning">{{ notFoundMessage }}</h3>
+  </ng-template>
+</div>

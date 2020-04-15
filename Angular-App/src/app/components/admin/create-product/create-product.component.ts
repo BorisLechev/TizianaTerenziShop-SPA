@@ -6,7 +6,7 @@ import { Store, select } from '@ngrx/store';
 
 import { AppState } from 'src/app/core/store/app.state';
 import { FragranceGroupModel } from 'src/app/components/shared/models/FragranceGroupModel';
-import { ProductService } from 'src/app/core/services/product/product.service';
+import { ProductsService } from 'src/app/core/services/products/products.service';
 import { ProductTypesModel } from 'src/app/components/shared/models/ProductTypes';
 import { CreateProductModel } from 'src/app/components/shared/models/CreateProductModel';
 import { NoteModel } from 'src/app/components/shared/models/Note';
@@ -29,7 +29,7 @@ export class CreateProductComponent implements OnInit, OnDestroy {
   constructor(
     private fb: FormBuilder,
     private router: Router,
-    private productsService: ProductService,
+    private productsService: ProductsService,
     private notesService: NotesService,
     private store: Store<AppState>
   ) { }

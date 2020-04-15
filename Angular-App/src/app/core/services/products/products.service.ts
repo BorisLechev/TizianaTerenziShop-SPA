@@ -12,8 +12,6 @@ import { GetAllProducts, EditProduct, DeleteProduct } from '../../store/products
 import { ResponseDataModel } from 'src/app/components/shared/models/ResponseDataModel';
 import { ProductTypesModel } from 'src/app/components/shared/models/ProductTypes';
 import { GetAllProductTypes } from '../../store/productTypes/productTypes.actions';
-import { NoteModel } from 'src/app/components/shared/models/Note';
-import { GetAllNotes } from '../../store/Notes/notes.actions';
 import { EditProductModel } from 'src/app/components/shared/models/EditProduct';
 import { FragranceGroupModel } from 'src/app/components/shared/models/FragranceGroupModel';
 import { GetAllFragranceGroups } from '../../store/fragranceGroups/fragranceGroups.actions';
@@ -24,7 +22,7 @@ const fiveMinutes = 1000 * 60;
 @Injectable({
   providedIn: 'root'
 })
-export class ProductService {
+export class ProductsService {
   private readonly baseUrl = environment.apiBaseUrl;
   private productsCached: boolean = false;
   private cacheTime: number;
@@ -70,7 +68,6 @@ export class ProductService {
     .put(this.baseUrl + `admin/products/edit/${productId}`, editProductModel)
     .subscribe((res: ResponseDataModel) => {
       const product: EditProductModel = res.data;
-      // product.reviews = [];
 
       this.store.dispatch(new EditProduct(product));
       this.router.navigate([this.baseUrl + 'products/all']);

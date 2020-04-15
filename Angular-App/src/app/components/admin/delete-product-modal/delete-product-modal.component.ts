@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { ProductService } from 'src/app/core/services/product/product.service';
+import { ProductsService } from 'src/app/core/services/products/products.service';
 
 @Component({
   selector: 'app-delete-product-modal',
@@ -12,7 +12,7 @@ export class DeleteProductModalComponent {
 
   constructor(
     public activeModal: NgbActiveModal,
-    private productsService: ProductService
+    private productsService: ProductsService
   ) { }
 
   delete() {

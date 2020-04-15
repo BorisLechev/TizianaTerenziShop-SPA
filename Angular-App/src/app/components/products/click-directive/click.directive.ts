@@ -12,7 +12,7 @@ export class ClickDirective {
   @HostListener('click')
   onChange() {
     this.router.events.subscribe((val) => {
-      if (window.location.href.includes('/user/product/details/')) {
+      if (window.location.href.includes('/product/details/')) {
         document.getElementById('logo').classList.add('black');
       } else {
         document.getElementById('logo').classList.remove('black');

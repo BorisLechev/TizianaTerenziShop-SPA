@@ -1,8 +1,7 @@
 import { ADD_TO_CART, SYNC_CART, REMOVE_FROM_CART, CLEAR_CART } from './cart.actions';
-// import { DEAUTHENTICATE } from '../authentication/authentication.actions';
+import { DEAUTHENTICATE } from '../authentication/authentication.actions';
 import { CartProductModel } from 'src/app/components/shared/models/CartProduct';
 import { CartState } from './cart.state';
-import { DEAUTHENTICATE } from '../authentication/authentication.actions';
 
 const initialState: CartState = {
   products: []

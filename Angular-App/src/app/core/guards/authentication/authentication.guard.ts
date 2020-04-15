@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { CanLoad, Route, UrlSegment, Router } from '@angular/router';
+import { CanLoad, Route, UrlSegment } from '@angular/router';
 import { Observable } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { AuthenticationService } from '../../services/authentication/authentication.service';
@@ -10,7 +10,6 @@ import { AuthenticationService } from '../../services/authentication/authenticat
 export class AuthenticationGuard implements CanLoad {
   constructor(
     private authService: AuthenticationService,
-    private router: Router,
     private toastr: ToastrService
   ) { }
 
@@ -21,7 +20,6 @@ export class AuthenticationGuard implements CanLoad {
       return true;
     }
 
-    this.router.navigate(['/login']);
     this.toastr.warning('Please, sign in.');
     
     return false;

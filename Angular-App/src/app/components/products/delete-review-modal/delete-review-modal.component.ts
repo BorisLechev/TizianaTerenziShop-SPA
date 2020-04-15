@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
-import { ReviewService } from 'src/app/core/services/review/review.service';
+import { ReviewsService } from 'src/app/core/services/reviews/reviews.service';
 
 @Component({
   selector: 'app-delete-review-modal',
@@ -13,7 +13,7 @@ export class DeleteReviewModalComponent {
 
   constructor(
     public activeModal: NgbActiveModal,
-    private reviewsService: ReviewService
+    private reviewsService: ReviewsService
   ) { }
 
   delete() {

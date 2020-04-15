@@ -11,7 +11,6 @@ import { ToastrModule } from 'ngx-toastr';
 import { AppComponent } from './app.component';
 import { AuthenticateModule } from './components/authentication/authenticate.module';
 import { TokenInterceptor } from './core/interceptors/token.interceptor';
-import { CartComponent } from './components/cart/cart.component';
 import { appReducers } from './core/store/app.reducers';
 
 import { environment } from '../environments/environment';
@@ -23,6 +22,7 @@ import { FormsModule } from '@angular/forms';
 import { PaymentComponent } from './components/payment/payment.component';
 import { AboutUsComponent } from './components/about-us/about-us.component';
 import { MDBBootstrapModule } from 'angular-bootstrap-md';
+import { CartComponent } from './components/cart/cart.component';
 
 export function logger(reducer: ActionReducer<AppState>): any {
   return storeLogger()(reducer);

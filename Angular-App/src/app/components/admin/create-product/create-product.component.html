@@ -58,6 +58,8 @@
             <div *ngIf="f.price.errors" class="invalid-feedback">
                 <!-- <div *ngIf="fSignUp.username.errors.required">Username is required.</div> -->
                 <div *ngIf="f.price.errors.pattern || f.price.errors.required">Please enter a price.</div>
+                <div *ngIf="f.price.errors?.min">Must be at least €10</div>
+                <div *ngIf="f.price.errors?.max">Must be less than €2M</div>
             </div>
         </section>
         <section class="field mb-4">
