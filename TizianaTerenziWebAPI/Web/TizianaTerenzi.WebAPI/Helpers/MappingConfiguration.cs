@@ -12,6 +12,7 @@
     using TizianaTerenzi.Web.ViewModels.FragranceGroups;
     using TizianaTerenzi.Web.ViewModels.Products;
     using TizianaTerenzi.Web.ViewModels.ProductTypes;
+    using TizianaTerenzi.Web.ViewModels.DiscountCodes;
 
     public class MappingConfiguration : Profile
     {
@@ -91,6 +92,11 @@
                 .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.Name));
             this.CreateMap<Order, OrderStatus>()
                 .ForMember(dest => dest.Id, opt => opt.MapFrom(src => src.Status.Id));
+
+            this.CreateMap<DiscountCode, DiscountCodeServiceModel>()
+                .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name));
+            this.CreateMap<DiscountCodeServiceModel, DiscountCodesViewModel>()
+                .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name));
         }
     }
 }

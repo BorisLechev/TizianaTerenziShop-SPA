@@ -26,11 +26,17 @@
 
         public DbSet<OrderStatus> OrderStatuses { get; set; }
 
+        public DbSet<DiscountCode> DiscountCodes { get; set; }
+
         public DbSet<Review> Reviews { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Product>()
+                .Property(p => p.Id)
+                .ValueGeneratedOnAdd();
+
+            modelBuilder.Entity<DiscountCode>()
                 .Property(p => p.Id)
                 .ValueGeneratedOnAdd();
 

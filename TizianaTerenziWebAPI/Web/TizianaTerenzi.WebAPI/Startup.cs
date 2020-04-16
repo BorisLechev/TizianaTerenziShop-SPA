@@ -131,6 +131,7 @@ namespace TizianaTerenzi.WebAPI
             services.AddTransient<IProductsNotesService, ProductsNotesService>();
             services.AddTransient<IOrdersService, OrdersService>();
             services.AddTransient<IOrderStatusesService, OrderStatusesService>();
+            services.AddTransient<IDiscountCodesService, DiscountCodesService>();
             services.AddTransient<ICloudinaryService, CloudinaryService>();
 
             services
