@@ -12,6 +12,7 @@
     using TizianaTerenzi.Services.Models;
     using TizianaTerenzi.Web.ViewModels;
     using TizianaTerenzi.Web.ViewModels.Products;
+    using TizianaTerenzi.WebAPI.Areas.Admin.Models.BindingModels.Pictures;
     using TizianaTerenzi.WebAPI.Areas.Admin.Models.Products.BindingModels;
     using TizianaTerenzi.WebAPI.Controllers;
     using TizianaTerenzi.WebAPI.Hubs;
@@ -329,6 +330,27 @@
             }
 
             return Unauthorized();
+        }
+
+        [HttpPost]
+        [ProducesDefaultResponseType]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+        public async Task<ActionResult> Picture([FromForm] PicturesBindingModel pictureBindingModel)
+        {
+            if (this.User.IsInRole("Administrator"))
+            {
+                string pictureUrl = await this.cloudinaryService.UploadPictureAsync(pictureBindingModel.Picture,
+                pictureBindingModel.Name);
+
+                return Ok(new
+                {
+                    Message = $"Picture - {pictureUrl} added successfully."
+                });
+            }
+
+            return this.Unauthorized();
         }
     }
 }
