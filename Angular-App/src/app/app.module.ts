@@ -23,6 +23,7 @@ import { PaymentComponent } from './components/payment/payment.component';
 import { AboutUsComponent } from './components/about-us/about-us.component';
 import { MDBBootstrapModule } from 'angular-bootstrap-md';
 import { CartComponent } from './components/cart/cart.component';
+import { ContactsComponent } from './components/contacts/contacts.component';
 
 export function logger(reducer: ActionReducer<AppState>): any {
   return storeLogger()(reducer);
@@ -36,6 +37,7 @@ export const metaReducers = environment.production ? [] : [logger];
     CartComponent,
     PaymentComponent,
     AboutUsComponent,
+    ContactsComponent,
   ],
   imports: [
     BrowserModule,

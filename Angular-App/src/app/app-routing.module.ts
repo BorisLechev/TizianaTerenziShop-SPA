@@ -7,11 +7,13 @@ import { PaymentComponent } from './components/payment/payment.component';
 import { AdminGuard } from './core/guards/authentication/admin.guard';
 import { AboutUsComponent } from './components/about-us/about-us.component';
 import { AuthenticationGuard } from './core/guards/authentication/authentication.guard';
+import { ContactsComponent } from './components/contacts/contacts.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
   { path: 'about-us', component: AboutUsComponent },
+  { path: 'contacts', component: ContactsComponent },
   { path: 'fragrances', component: ProductsSectionComponent },
   { path: 'cart', component: CartComponent },
   { path: 'payment', component: PaymentComponent },

@@ -6,9 +6,32 @@
                     <article class="image-wrapper">
                         <section class="inner-image-wrapper">
                             <section class="image-container">
-                                <picture>
-                                    <img class="product-image" src="{{ product.picture }}" alt="{{ product.name }}">
-                                </picture>
+                                <input class="slider-input" checked type=radio name="slider" id="slide1" />
+                                <input class="slider-input" type=radio name="slider" id="slide2" />
+                                <input class="slider-input" type=radio name="slider" id="slide3" />
+                                <div class="slider-wrapper">
+                                    <div class=inner>
+                                        <article>
+                                            <img class="product-image" src="{{ product.picture }}" />
+                                        </article>
+                                        <article>
+                                            <img class="product-image" src="{{ product.picture }}" />
+                                        </article>
+                                        <article>
+                                            <img class="product-image" src="{{ product.picture }}" />
+                                        </article>
+                                    </div>
+                                </div>
+                                <div class="slider-prev-next-control">
+                                    <label for=slide1></label>
+                                    <label for=slide2></label>
+                                    <label for=slide3></label>
+                                </div>
+                                <div class="slider-dot-control">
+                                    <label for=slide1></label>
+                                    <label for=slide2></label>
+                                    <label for=slide3></label>
+                                </div>
                             </section>
                         </section>
                     </article>
@@ -61,9 +84,10 @@
             [reviews]="product?.reviews"
             [productId]="product.id">
         </app-product-reviews>
-
     </section>
 </main>
 <ng-template #notFound>
     <app-not-found [message]="notFoundMessage"></app-not-found>
 </ng-template>  
+
+<app-testimonials></app-testimonials>

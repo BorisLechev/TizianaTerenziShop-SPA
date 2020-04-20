@@ -8,13 +8,17 @@ import { ScrollDirective } from './navigation/scroll-directive/scroll.directive'
 import { AuthenticateModule } from '../authentication/authenticate.module';
 import { MDBBootstrapModule } from 'angular-bootstrap-md';
 import { ClickDirective } from './navigation/click-directive/click.directive';
+import { TestimonialsComponent } from './testimonials/testimonials.component';
+import { SubscribeNewsletterComponent } from './subscribe-newsletter/subscribe-newsletter.component';
 
 @NgModule({
   declarations: [
     NavigationComponent,
     NotFoundComponent,
+    TestimonialsComponent,
     ScrollDirective,
     ClickDirective,
+    SubscribeNewsletterComponent,
   ],
   imports: [
     CommonModule,
@@ -24,7 +28,8 @@ import { ClickDirective } from './navigation/click-directive/click.directive';
   ],
   exports: [
     NavigationComponent,
-    NotFoundComponent
+    NotFoundComponent,
+    TestimonialsComponent
   ]
 })
 export class SharedModule { }

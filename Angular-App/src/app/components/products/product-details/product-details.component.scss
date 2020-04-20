@@ -31,7 +31,6 @@
     width: 100%;
     position: relative;
     padding: 0 10px;
-    margin-bottom: 0;
     margin-bottom: 1rem;
 }
 
@@ -50,7 +49,6 @@
     height: auto;
     position: relative;
     margin: 0 auto;
-    position: relative;
     overflow: hidden;
     list-style: none;
     z-index: 1;
@@ -64,7 +62,6 @@
 
 @media screen and (min-width: 1024px) {
     .inner-image-wrapper {
-        // width: 320px;
         padding: 0 0 75px;
     }
 }
@@ -73,6 +70,8 @@
     display: block;
     position: relative;
     width: 100%;
+    max-width: 60em;
+    margin: 1em auto;
 }
 
 .product-image {
@@ -133,4 +132,194 @@
 .description-title {
     font-weight: bold;
     margin-bottom: 1rem;
+}
+
+// slideshow
+$num-of-slide: 3;
+
+.slider-input {
+    display: none;
+}
+
+.inner {
+    width: percentage($num-of-slide);
+    line-height: 0;
+}
+
+article {
+    width: percentage(1/$num-of-slide);
+    float: left;
+    position: relative;
+
+    img {
+        width: 100%;
+    }
+}
+
+.slider-prev-next-control {
+    height: 50px;
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    transform: translateY(-50%);
+
+    label {
+        display: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgb(255, 255, 255);
+        opacity: 0.7;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+}
+
+.slider-dot-control {
+    position: absolute;
+    width: 100%;
+    bottom: 0;
+    text-align: center;
+
+    label {
+        cursor: pointer;
+        border-radius: 5px;
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        background: rgb(187, 187, 187);
+        transition: all 0.3s;
+        margin: 0 10px;
+
+        &:hover {
+            background: rgb(204, 204, 204);
+            border-color: rgb(119, 119, 119);
+        }
+    }
+}
+
+.slider-wrapper {
+    overflow: hidden;
+    border-radius: 5px;
+    background: rgb(255, 255, 255);
+    background: rgb(252, 255, 244);
+    transform: translateZ(0);
+    transition: all 500ms ease-out;
+
+    .inner {
+        transform: translateZ(0);
+        transition: all 800ms cubic-bezier(0.77, 0, 0.175, 1);
+    }
+}
+
+%bind-prev-next-button {
+    font-family: FontAwesome;
+    font-style: normal;
+    font-weight: normal;
+    text-decoration: inherit;
+    margin: 0;
+    line-height: 38px;
+    font-size: 3em;
+    display: block;
+    color: rgb(119, 119, 119);
+}
+
+%bind-next-button {
+    @extend %bind-prev-next-button;
+    content: "\f105";
+    padding-left: 15px;
+}
+
+%bind-next-label {
+    display: block;
+    float: right;
+    margin-right: 5px;
+}
+
+%bind-prev-label {
+    display: block;
+    float: left;
+    margin-left: 5px;
+}
+
+%bind-prev-button {
+    @extend %bind-prev-next-button;
+    content: "\f104";
+    padding-left: 8px;
+}
+
+%bind-background-active-dot {
+    background: rgb(51, 51, 51);
+}
+
+@for $i from 1 through $num-of-slide {
+    #slide#{$i}:checked {
+        & ~ .slider-wrapper .inner {
+            margin-left: percentage(1 - $i);
+        }
+
+        & ~ .slider-dot-control label:nth-child(#{$i}) {
+            @extend %bind-background-active-dot;
+        }
+    }
+}
+
+@for $i from 1 through ($num-of-slide - 1) {
+    #slide#{$i}:checked {
+        & ~ .slider-prev-next-control label:nth-child(#{$i +1}) {
+            @extend %bind-next-label;
+
+            &::after {
+                @extend %bind-next-button;
+            }
+        }
+    }
+}
+
+#slide#{$num-of-slide}:checked ~ .slider-prev-next-control label:nth-child(1) {
+    @extend %bind-next-label;
+
+    &::after {
+        @extend %bind-next-button;
+    }
+}
+
+@for $i from 2 through $num-of-slide {
+    #slide#{$i}:checked {
+        & ~ .slider-prev-next-control label:nth-child(#{$i - 1}) {
+            @extend %bind-prev-label;
+
+            &::after {
+                @extend %bind-prev-button;
+            }
+        }
+    }
+}
+
+#slide#{1}:checked ~ .slider-prev-next-control label:nth-child(#{$num-of-slide}) {
+    @extend %bind-prev-label;
+
+    &::after {
+        @extend %bind-prev-button;
+    }
+}
+
+@media only screen and (max-width: 850px) and (min-width: 450px) {
+    .slider-wrapper {
+        border-radius: 0;
+    }
+}
+
+@media only screen and (max-width: 450px) {
+    .slider-wrapper {
+        border-radius: 0;
+    }
+}
+
+@media only screen and (min-width: 850px) {
+    body {
+        padding: 0 80px;
+    }
 }

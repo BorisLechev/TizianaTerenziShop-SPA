@@ -13,7 +13,7 @@
 .testimonials-inner-container header {
     text-transform: uppercase;
     text-align: center;
-    margin-bottom: 50px;
+    margin-bottom: 3.5rem;
 }
 
 .testimonials-inner-container .row {
@@ -100,10 +100,7 @@
 .video-modal,
 .video-modal .overlay {
     position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
+    top: 0; right: 0; bottom: 0; left: 0;
     z-index: 9999;
 }
 
@@ -128,10 +125,7 @@
 
 .video-modal-content {
 	position: relative;
-	top: auto;
-	right: auto;
-	bottom: auto;
-	left: auto;
+	top: auto; right: auto; bottom: auto; left: auto;
 	z-index: 1;
 	height: auto;
 	width: calc(100% - 200px);
@@ -168,12 +162,9 @@ a.close-video-modal {
 /* set the iframe element to stretch to fit its parent element */
 iframe#youtube {
 	position: absolute;
-	top: 0;
-	right: 0;
-	bottom: 0;
-	left: 0;
+	top: 0; right: 0; bottom: 0; left: 0;
 	z-index: 1;
-	background: #fff;
+	background: rgb(255, 255, 255);
 	box-shadow: 0px 2px 16px rgba(0,0,0,0.5);
 }
 

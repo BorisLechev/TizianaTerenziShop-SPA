@@ -10,10 +10,8 @@ ul > li {
     .container {
         display: block;
         max-width: 1380px;
-        margin-left: auto;
-        margin-right: auto;
-        padding-left: 15px;
-        padding-right: 15px;
+        margin: 0 auto;
+        padding: 0 15px;
 
         .row {
             margin-right: -15px;
@@ -39,7 +37,6 @@ ul > li {
 
                         @media screen and (max-width: 1000px) {
                             width: 50%;
-                            clear: none;
                         }
 
                         @media screen and (max-width: 600px) {
@@ -52,15 +49,13 @@ ul > li {
                     }
     
                     @media screen and (max-width: 1000px) {
+                        .items-col:nth-child(2n+1) {
+                            clear: both;
+                        }
                         .items-col:nth-child(3n+1) {
                             clear: none;
                         }
                     } 
-                }
-                
-                .products-list::before {
-                    display: table;
-                    content: '';
                 }
 
                 @media screen and (max-width: 600px) {
@@ -68,15 +63,5 @@ ul > li {
                 }
             }
         }
-
-        .row::before {
-            display: table;
-            content: '';
-        }
-    }
-
-    .container::before {
-        display: table;
-        content: '';
     }
 }

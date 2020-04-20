@@ -31,11 +31,6 @@ import { ClickDirective } from './click-directive/click.directive';
     ProductsRoutingModule,
     AdminModule,
     SharedModule
-  ],
-  exports: [
-    ProductDetailsComponent,
-    ReviewCreateComponent,
-    ProductReviewsComponent
   ]
 })
 export class ProductsModule { }

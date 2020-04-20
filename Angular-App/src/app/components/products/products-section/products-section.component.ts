@@ -16,7 +16,10 @@ export class ProductsSectionComponent implements OnInit, OnDestroy {
   public products: ProductModel[];
   private products$: Subscription;
 
-  constructor(private productService: ProductsService, private store: Store<AppState>) { }
+  constructor(
+    private productService: ProductsService,
+    private store: Store<AppState>
+  ) { }
 
   ngOnInit(): void {
     this.productService.getAllProducts();
@@ -29,6 +32,8 @@ export class ProductsSectionComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy() {
-    this.products$.unsubscribe();
+    if (this.products$) {
+      this.products$.unsubscribe();
+    }
   }
 }
