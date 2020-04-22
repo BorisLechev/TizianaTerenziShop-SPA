@@ -10,7 +10,8 @@ import { AuthenticationService } from './core/services/authentication/authentica
 import { OrdersService } from './core/services/orders/orders.service';
 import { AppState } from './core/store/app.state';
 import { ProductModel } from './components/shared/models/Product';
-import { CreateProduct } from './core/store/products/products.actions';
+import { CreateProduct, AddProductReview } from './core/store/products/products.actions';
+import { Review } from './components/shared/models/Review';
 
 @Component({
   selector: 'app-root',

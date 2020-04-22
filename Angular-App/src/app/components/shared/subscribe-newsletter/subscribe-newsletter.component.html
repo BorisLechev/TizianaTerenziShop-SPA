@@ -1,1 +1,24 @@
-<p>subscribe-newsletter works!</p>
+<section class="subscribe-container">
+    <section class="container">
+        <section class="row align-items-lg-end">
+            <section class="col-12 offset-lg-1 col-lg-5 order-lg-2">
+                <form class="subscribe-form" [formGroup]="subscribeNewsletterForm" (ngSubmit)="subscribe()">
+                    <h6 class="title">newsletter</h6>
+                    <section class="input-holder">
+                        <input class="form-control" formControlName="email" placeholder="email" type="email" />
+                    </section>
+                    <section class="form-btn">
+                        <button class="button" type="submit">subscribe</button>
+                    </section>
+                </form>
+            </section>
+            <section class="col-12 offset-lg-1 col-lg-4 order-lg-1">
+                <section class="subsribe-picture-container">
+                    <picture>
+                        <img class="half-picture" src="../../../../assets/images/dubhe-half.png" alt="half-fragranceOne">
+                    </picture>
+                </section>
+            </section>
+        </section>
+    </section>
+</section>

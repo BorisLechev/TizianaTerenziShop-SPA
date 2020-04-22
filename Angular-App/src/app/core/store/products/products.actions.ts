@@ -38,13 +38,13 @@ export class DeleteProduct implements Action {
 export class AddProductReview implements Action {
   readonly type: string = ADD_REVIEW;
 
-  constructor (public review: Review, public productId: string) { }
+  constructor(public review: Review, public productId: string) { }
 }
 
 export class DeleteProductReview implements Action {
   readonly type: string = DELETE_REVIEW;
 
-  constructor (public reviewId: string, public productId: string) { }
+  constructor(public reviewId: string, public productId: string) { }
 }
 
 export class GetProductReviews implements Action {

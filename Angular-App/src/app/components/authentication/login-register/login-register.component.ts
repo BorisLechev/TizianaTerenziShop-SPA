@@ -60,12 +60,10 @@ export class LoginRegisterComponent implements OnInit, OnDestroy {
     signUpMobileButton.addEventListener('click', () => {
       container.classList.add('right-panel-active');
       document.getElementById('sign-in-container').style.transform = 'translateX(0%) !important';
-      // document.getElementById('sign-in-container').style.setAttribute('transform', 'translateX(0%) !important');
     });
 
     signInMobileButton.addEventListener('click', () => {
       container.classList.remove('right-panel-active');
-      // document.getElementById('sign-up-container').style.display = 'none !important';
     });
   }
 

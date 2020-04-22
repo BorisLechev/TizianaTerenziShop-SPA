@@ -12,6 +12,7 @@ import { AppComponent } from './app.component';
 import { AuthenticateModule } from './components/authentication/authenticate.module';
 import { TokenInterceptor } from './core/interceptors/token.interceptor';
 import { appReducers } from './core/store/app.reducers';
+import { MDBBootstrapModule } from 'angular-bootstrap-md';
 
 import { environment } from '../environments/environment';
 import { AppState } from './core/store/app.state';
@@ -20,10 +21,9 @@ import { HomeModule } from './components/home/home.module';
 import { AdminModule } from './components/admin/admin.module';
 import { FormsModule } from '@angular/forms';
 import { PaymentComponent } from './components/payment/payment.component';
-import { AboutUsComponent } from './components/about-us/about-us.component';
-import { MDBBootstrapModule } from 'angular-bootstrap-md';
-import { CartComponent } from './components/cart/cart.component';
-import { ContactsComponent } from './components/contacts/contacts.component';
+import { AboutUsModule } from './components/about-us/about-us.module';
+import { ContactsModule } from './components/contacts/contacts.module';
+import { CartModule } from './components/cart/cart.module';
 
 export function logger(reducer: ActionReducer<AppState>): any {
   return storeLogger()(reducer);
@@ -34,10 +34,7 @@ export const metaReducers = environment.production ? [] : [logger];
 @NgModule({
   declarations: [
     AppComponent,
-    CartComponent,
     PaymentComponent,
-    AboutUsComponent,
-    ContactsComponent,
   ],
   imports: [
     BrowserModule,
@@ -51,6 +48,9 @@ export const metaReducers = environment.production ? [] : [logger];
     SharedModule,
     HomeModule,
     AdminModule,
+    AboutUsModule,
+    ContactsModule,
+    CartModule,
     FormsModule,
     StoreModule.forRoot(appReducers, {metaReducers})
   ],

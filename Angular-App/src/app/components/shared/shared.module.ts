@@ -10,6 +10,7 @@ import { MDBBootstrapModule } from 'angular-bootstrap-md';
 import { ClickDirective } from './navigation/click-directive/click.directive';
 import { TestimonialsComponent } from './testimonials/testimonials.component';
 import { SubscribeNewsletterComponent } from './subscribe-newsletter/subscribe-newsletter.component';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -22,6 +23,8 @@ import { SubscribeNewsletterComponent } from './subscribe-newsletter/subscribe-n
   ],
   imports: [
     CommonModule,
+    ReactiveFormsModule,
+    FormsModule,
     RouterModule,
     AuthenticateModule,
     MDBBootstrapModule.forRoot()
@@ -29,7 +32,8 @@ import { SubscribeNewsletterComponent } from './subscribe-newsletter/subscribe-n
   exports: [
     NavigationComponent,
     NotFoundComponent,
-    TestimonialsComponent
+    TestimonialsComponent,
+    SubscribeNewsletterComponent
   ]
 })
 export class SharedModule { }

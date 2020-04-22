@@ -28,7 +28,8 @@ export class TokenInterceptor implements HttpInterceptor {
          || req.url.endsWith('/products/all')
          || req.url.endsWith('/productTypes/all')
          || req.url.endsWith('/fragranceGroups/all')
-         || req.url.endsWith('/notes/all')) {
+         || req.url.endsWith('/notes/all')
+         || req.url.endsWith('subscribe/newsletters')) {
       req = req.clone({
         setHeaders: {
           'Content-Type': 'application/json'
