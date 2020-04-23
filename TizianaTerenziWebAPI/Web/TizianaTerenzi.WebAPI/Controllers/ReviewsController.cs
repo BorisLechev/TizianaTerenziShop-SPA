@@ -9,10 +9,12 @@
     using Microsoft.AspNetCore.Http;
     using Microsoft.AspNetCore.Identity;
     using Microsoft.AspNetCore.Mvc;
+    using Microsoft.AspNetCore.SignalR;
     using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.Services;
     using TizianaTerenzi.Web.BindingModels;
     using TizianaTerenzi.Web.ViewModels;
+    using TizianaTerenzi.WebAPI.Hubs;
 
     [Route("api/[controller]/[action]")]
     public class ReviewsController : ApiController

@@ -28,6 +28,8 @@
 
         public DbSet<DiscountCode> DiscountCodes { get; set; }
 
+        public DbSet<Subscriber> Subscribers { get; set; }
+
         public DbSet<Review> Reviews { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -37,6 +39,10 @@
                 .ValueGeneratedOnAdd();
 
             modelBuilder.Entity<DiscountCode>()
+                .Property(p => p.Id)
+                .ValueGeneratedOnAdd();
+
+            modelBuilder.Entity<Subscriber>()
                 .Property(p => p.Id)
                 .ValueGeneratedOnAdd();
 

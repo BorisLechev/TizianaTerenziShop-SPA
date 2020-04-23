@@ -1,0 +1,81 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using AutoMapper;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
+using SendGrid;
+using SendGrid.Helpers.Mail;
+using TizianaTerenzi.Services;
+using TizianaTerenzi.Services.Models;
+using TizianaTerenzi.Web.BindingModels;
+
+namespace TizianaTerenzi.WebAPI.Controllers
+{
+    [Route("api/[controller]/[action]")]
+    public class SendGridController : ApiController
+    {
+        private readonly IMapper mapper;
+
+        private readonly IConfiguration configuration;
+
+        private readonly ISendGridService sendGridService;
+
+        public SendGridController(IMapper mapper, ISendGridService sendGridService, IConfiguration configuration)
+        {
+            this.mapper = mapper;
+            this.configuration = configuration;
+            this.sendGridService = sendGridService;
+        }
+
+        [HttpPost]
+        [AllowAnonymous]
+        [ProducesDefaultResponseType]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<ActionResult> Send([FromBody] SendGridBindingModel sendGridBindingModel)
+        {
+            //var sendGridServiceModel = new SendGridServiceModel
+            //{
+            //    SenderName = sendGridBindingModel.SenderName,
+            //    Email = sendGridBindingModel.Email,
+            //    Message = sendGridBindingModel.Message
+            //};
+
+            //await this.sendGridService.CreateProductAsync(sendGridServiceModel);
+            try
+            {
+                //var apiKey = this.configuration["SendGrid:ApiKey"];
+                //var client = new SendGridClient(apiKey);
+                //var from = new EmailAddress(sendGridBindingModel.Email, sendGridBindingModel.SenderName);
+                //var subject = "App";
+                //var to = new EmailAddress("b.k.lechev@gmail.com", "Boris");
+                //var plainMessageContent = sendGridBindingModel.Message;
+                //var htmlMessageContent = $"<strong>{plainMessageContent}</strong>";
+                //var message = MailHelper.CreateSingleEmail(from, to, subject, plainMessageContent, htmlMessageContent);
+                //var response = await client.SendEmailAsync(message);
+
+
+                var apiKey = this.configuration["SendGrid:ApiKey"];
+                var client = new SendGridClient(apiKey);
+                var from = sendGridBindingModel.Email;
+                var subject = "Test";
+                var to = "b.k.lechev@gmail.com";
+                var plainMessageContent = sendGridBindingModel.Message;
+                var htmlMessageContent = $"<strong>{plainMessageContent}</strong>";
+                var response = this.sendGridService.SendEmailAsync(from, "Boris", to, subject, htmlMessageContent);
+
+                return Ok(new
+                {
+                    Message = "Email sent successfully."
+                });
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            } 
+        }
+    }
+}

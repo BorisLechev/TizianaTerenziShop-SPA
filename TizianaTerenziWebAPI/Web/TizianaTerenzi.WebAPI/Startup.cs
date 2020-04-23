@@ -64,6 +64,9 @@ namespace TizianaTerenzi.WebAPI
             var googleSettingsSection = Configuration.GetSection("Google");
             services.Configure<GoogleSettings>(googleSettingsSection);
 
+            var sendGridSettingsSection = Configuration.GetSection("SendGrid");
+            services.Configure<SendGridSettings>(sendGridSettingsSection);
+
             // configure jwt authentication
             var jwtSettings = jwtSettingsSection.Get<JwtSettings>();
             var key = Encoding.ASCII.GetBytes(jwtSettings.Secret);
@@ -123,6 +126,7 @@ namespace TizianaTerenzi.WebAPI
             services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_3_0);
 
             services.AddTransient(typeof(IRepository<>), typeof(EfRepository<>));
+            //services.AddSingleton<IConfiguration>(Configuration);
             services.AddTransient<IProductTypesService, ProductTypesService>();
             services.AddTransient<IFragranceGroupsService, FragranceGroupsService>();
             services.AddTransient<INotesService, NotesService>();
@@ -132,6 +136,8 @@ namespace TizianaTerenzi.WebAPI
             services.AddTransient<IOrdersService, OrdersService>();
             services.AddTransient<IOrderStatusesService, OrderStatusesService>();
             services.AddTransient<IDiscountCodesService, DiscountCodesService>();
+            services.AddTransient<ISubscribeService, SubscribeService>();
+            services.AddTransient<ISendGridService, SendGridService>();
             services.AddTransient<ICloudinaryService, CloudinaryService>();
 
             services
