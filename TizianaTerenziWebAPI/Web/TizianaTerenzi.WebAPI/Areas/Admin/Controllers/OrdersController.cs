@@ -7,6 +7,7 @@
     using Microsoft.AspNetCore.Http;
     using Microsoft.AspNetCore.Mvc;
     using TizianaTerenzi.Services;
+    using TizianaTerenzi.Web.ViewModels;
     using TizianaTerenzi.Web.ViewModels.Orders;
     using TizianaTerenzi.WebAPI.Controllers;
 
@@ -42,10 +43,10 @@
                     });
                 }
 
-                //return BadRequest(new BadRequestViewModel
-                //{
-                //    Message = "Order not found."
-                //});
+                return BadRequest(new BadRequestViewModel
+                {
+                    Message = "Order not found."
+                });
             }
 
             return this.Unauthorized();

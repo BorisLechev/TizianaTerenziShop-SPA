@@ -48,13 +48,12 @@
                         Message = "Note added successfully."
                     };
                 }
-                catch (Exception error)
+                catch (Exception)
                 {
-                    throw error;
-                    //return BadRequest(new BadRequestViewModel
-                    //{
-                    //    Message = "Something went wrong."
-                    //});
+                    return BadRequest(new BadRequestViewModel
+                    {
+                        Message = "Something went wrong."
+                    });
                 }
 
             }

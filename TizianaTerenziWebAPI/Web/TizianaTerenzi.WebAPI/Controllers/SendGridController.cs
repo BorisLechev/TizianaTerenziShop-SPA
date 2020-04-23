@@ -12,6 +12,7 @@ using SendGrid.Helpers.Mail;
 using TizianaTerenzi.Services;
 using TizianaTerenzi.Services.Models;
 using TizianaTerenzi.Web.BindingModels;
+using TizianaTerenzi.Web.ViewModels;
 
 namespace TizianaTerenzi.WebAPI.Controllers
 {
@@ -72,9 +73,12 @@ namespace TizianaTerenzi.WebAPI.Controllers
                     Message = "Email sent successfully."
                 });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                throw ex;
+                return BadRequest(new BadRequestViewModel
+                {
+                    Message = "Something went wrong."
+                });
             } 
         }
     }

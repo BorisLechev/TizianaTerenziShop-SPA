@@ -1,19 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using AutoMapper;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using TizianaTerenzi.Services;
-using TizianaTerenzi.Services.Models;
-using TizianaTerenzi.Web.ViewModels;
-using TizianaTerenzi.Web.ViewModels.DiscountCodes;
-using TizianaTerenzi.WebAPI.Areas.Admin.Models.BindingModels.DiscountCodes;
-using TizianaTerenzi.WebAPI.Controllers;
-
-namespace TizianaTerenzi.WebAPI.Areas.Admin.Controllers
+﻿namespace TizianaTerenzi.WebAPI.Areas.Admin.Controllers
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Threading.Tasks;
+    using AutoMapper;
+    using Microsoft.AspNetCore.Http;
+    using Microsoft.AspNetCore.Mvc;
+    using TizianaTerenzi.Services;
+    using TizianaTerenzi.Services.Models;
+    using TizianaTerenzi.Web.ViewModels;
+    using TizianaTerenzi.Web.ViewModels.DiscountCodes;
+    using TizianaTerenzi.WebAPI.Areas.Admin.Models.BindingModels.DiscountCodes;
+    using TizianaTerenzi.WebAPI.Controllers;
+
     [Route("api/admin/[controller]/[action]")]
     public class DiscountCodesController : ApiController
     {
@@ -44,10 +44,10 @@ namespace TizianaTerenzi.WebAPI.Areas.Admin.Controllers
                         .GetAllDiscountCodes()
                         .Any(code => code.Name == discountCodeUpperCase))
                     {
-                        //    //return BadRequest(new BadRequestViewModel
-                        //    //{
-                        //    //    Message = "Discount code with the given name already exists."
-                        //    //});
+                        return BadRequest(new BadRequestViewModel
+                        {
+                            Message = "Discount code with the given name already exists."
+                        });
                     }
 
                     var discountCodeServiceModel = new DiscountCodeServiceModel
@@ -66,15 +66,13 @@ namespace TizianaTerenzi.WebAPI.Areas.Admin.Controllers
                         Message = "Discount code added successfully."
                     };
                 }
-                catch (Exception error)
+                catch (Exception)
                 {
-                    throw error;
-                    //return BadRequest(new BadRequestViewModel
-                    //{
-                    //    Message = "Something went wrong."
-                    //});
+                    return BadRequest(new BadRequestViewModel
+                    {
+                        Message = "Something went wrong."
+                    });
                 }
-
             }
 
             return Unauthorized();
@@ -108,10 +106,10 @@ namespace TizianaTerenzi.WebAPI.Areas.Admin.Controllers
             {
                 if (!this.discountCodesService.Exists(discountCodeId))
                 {
-                    //return BadRequest(new BadRequestViewModel
-                    //{
-                    //    Message = "Discount code not found."
-                    //});
+                    return BadRequest(new BadRequestViewModel
+                    {
+                        Message = "Discount code not found."
+                    });
                 }
 
                 try
@@ -125,7 +123,10 @@ namespace TizianaTerenzi.WebAPI.Areas.Admin.Controllers
                 }
                 catch (Exception)
                 {
-                    throw;
+                    return BadRequest(new BadRequestViewModel
+                    {
+                        Message = "Something went wrong."
+                    });
                 }
             }
 

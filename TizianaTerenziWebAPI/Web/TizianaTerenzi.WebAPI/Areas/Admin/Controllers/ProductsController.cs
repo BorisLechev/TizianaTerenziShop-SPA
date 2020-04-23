@@ -79,10 +79,10 @@
 
                 if (this.productsService.GetAllProducts().Any(p => p.Name == productBindingModel.Name))
                 {
-                    //    //return BadRequest(new BadRequestViewModel
-                    //    //{
-                    //    //    Message = "Product with the given name already exists."
-                    //    //});
+                    return BadRequest(new BadRequestViewModel
+                    {
+                        Message = "Product with the given name already exists."
+                    });
                 }
 
                 var productType = this.productTypesService.FindByNameAsync(productBindingModel.ProductType);
@@ -103,10 +103,10 @@
 
                         else
                         {
-                            //return BadRequest(new BadRequestViewModel
-                            //{
-                            //    Message = $"{noteName} note not found."
-                            //});
+                            return BadRequest(new BadRequestViewModel
+                            {
+                                Message = $"{noteName} note not found."
+                            });
                         }
                     }
 
@@ -170,11 +170,10 @@
                     }
                     catch (Exception)
                     {
-                        throw;
-                        //return BadRequest(new BadRequestViewModel
-                        //{
-                        //    Message = "Something went wrong."
-                        //});
+                        return BadRequest(new BadRequestViewModel
+                        {
+                            Message = "Something went wrong."
+                        });
                     }
                 }
             }
@@ -194,10 +193,10 @@
 
                 if (!this.productsService.Exists(productId))
                 {
-                    //    //return BadRequest(new BadRequestViewModel
-                    //    //{
-                    //    //    Message = "Product with the given name already exists."
-                    //    //});
+                    return BadRequest(new BadRequestViewModel
+                    {
+                        Message = "Product with the given name already exists."
+                    });
                 }
 
                 var productType = this.productTypesService.FindByNameAsync(productBindingModel.ProductType);
@@ -211,10 +210,10 @@
 
                     if (productServiceModel.Name != productBindingModel.Name && this.productsService.GetAllProducts().Any(product => product.Name == productBindingModel.Name))
                     {
-                        //return BadRequest(new BadRequestViewModel
-                        //{
-                        //    Message = "Product with the given name already exists."
-                        //});
+                        return BadRequest(new BadRequestViewModel
+                        {
+                            Message = "Product with the given name already exists."
+                        });
                     }
 
                     var notes = new List<NoteServiceModel>();
@@ -230,10 +229,10 @@
 
                         else
                         {
-                            //return BadRequest(new BadRequestViewModel
-                            //{
-                            //    Message = $"{noteName} note not found."
-                            //});
+                            return BadRequest(new BadRequestViewModel
+                            {
+                                Message = $"{noteName} note not found."
+                            });
                         }
                     }
 
@@ -272,18 +271,17 @@
                     }
                     catch (Exception)
                     {
-                        throw;
-                        //return BadRequest(new BadRequestViewModel
-                        //{
-                        //    Message = "Something went wrong."
-                        //});
+                        return BadRequest(new BadRequestViewModel
+                        {
+                            Message = "Something went wrong."
+                        });
                     }
                 }
 
-                //return BadRequest(new BadRequestViewModel
-                //{
-                //    Message = "Category not found."
-                //});
+                return BadRequest(new BadRequestViewModel
+                {
+                    Message = "Product Type or Fragrance Group not found."
+                });
             }
 
             return Unauthorized();
@@ -301,10 +299,10 @@
 
                 if (!this.productsService.Exists(productId))
                 {
-                    //    //return BadRequest(new BadRequestViewModel
-                    //    //{
-                    //    //    Message = "Product with the given id does not exist."
-                    //    //});
+                    return BadRequest(new BadRequestViewModel
+                    {
+                        Message = "Product with the given id does not exist."
+                    });
                 }
 
                 try
@@ -321,11 +319,10 @@
                 }
                 catch (Exception)
                 {
-                    throw;
-                    //return BadRequest(new BadRequestViewModel
-                    //{
-                    //    Message = "Something went wrong."
-                    //});
+                    return BadRequest(new BadRequestViewModel
+                    {
+                        Message = "Something went wrong."
+                    });
                 }
             }
 

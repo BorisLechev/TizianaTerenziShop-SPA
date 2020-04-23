@@ -39,10 +39,10 @@
                     .GetAllEmails()
                     .Any(code => code.Email == model.Email))
                 {
-                    //    //return BadRequest(new BadRequestViewModel
-                    //    //{
-                    //    //    Message = "The email already exists."
-                    //    //});
+                    return BadRequest(new BadRequestViewModel
+                    {
+                        Message = "The email already exists."
+                    });
                 }
 
                 var subscribeServiceModel = new SubscribeServiceModel
@@ -60,13 +60,12 @@
                     Message = "Subscribed successfully."
                 };
             }
-            catch (Exception error)
+            catch (Exception)
             {
-                throw error;
-                //return BadRequest(new BadRequestViewModel
-                //{
-                //    Message = "Something went wrong."
-                //});
+                return BadRequest(new BadRequestViewModel
+                {
+                    Message = "Something went wrong."
+                });
             }
         }
     }

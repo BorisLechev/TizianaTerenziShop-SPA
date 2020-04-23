@@ -5,7 +5,6 @@
     using System.Linq;
     using System.Threading.Tasks;
     using AutoMapper;
-    using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Http;
     using Microsoft.AspNetCore.Identity;
     using Microsoft.AspNetCore.Mvc;
@@ -20,8 +19,11 @@
     public class OrdersController : ApiController
     {
         private readonly IProductsService productsService;
+
         private readonly IOrdersService ordersService;
+
         private readonly UserManager<ApplicationUser> userManager;
+
         private readonly IMapper mapper;
 
         public OrdersController(
@@ -47,10 +49,10 @@
             {
                 if (!this.productsService.Exists(product.Id))
                 {
-                    //return BadRequest(new BadRequestViewModel
-                    //{
-                    //    Message = $"Product with id {product.Id} not found."
-                    //});
+                    return BadRequest(new BadRequestViewModel
+                    {
+                        Message = $"Product with id: {product.Id} not found."
+                    });
                 }
             }
 
@@ -69,15 +71,11 @@
                     Message = "Order created successfully."
                 };
             }
-            catch (Exception err)
+            catch (Exception)
             {
-                //return BadRequest(new BadRequestViewModel
-                //{
-                //    Message = "Something went wrong."
-                //});
                 return BadRequest(new BadRequestViewModel
                 {
-                    Message = err
+                    Message = "Something went wrong."
                 });
             }
         }
@@ -97,12 +95,11 @@
                     .Select(orderDto => this.mapper.Map<OrderViewModel>(orderDto))
                     .ToList();
             }
-            catch (Exception err)
+            catch (Exception)
             {
                 return BadRequest(new BadRequestViewModel
                 {
-                    //Message = "Something went wrong."
-                    Message = err
+                    Message = "Something went wrong."
                 });
             }
         }

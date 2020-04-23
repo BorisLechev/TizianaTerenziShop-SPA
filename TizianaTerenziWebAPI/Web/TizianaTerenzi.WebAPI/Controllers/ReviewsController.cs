@@ -9,12 +9,10 @@
     using Microsoft.AspNetCore.Http;
     using Microsoft.AspNetCore.Identity;
     using Microsoft.AspNetCore.Mvc;
-    using Microsoft.AspNetCore.SignalR;
     using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.Services;
     using TizianaTerenzi.Web.BindingModels;
     using TizianaTerenzi.Web.ViewModels;
-    using TizianaTerenzi.WebAPI.Hubs;
 
     [Route("api/[controller]/[action]")]
     public class ReviewsController : ApiController
@@ -43,10 +41,10 @@
         {
             if (!this.productsService.Exists(productId))
             {
-                //return BadRequest(new BadRequestViewModel
-                //{
-                //    Message = "Product not found."
-                //});
+                return BadRequest(new BadRequestViewModel
+                {
+                    Message = "Product not found."
+                });
             }
 
             return this.reviewsService
@@ -64,10 +62,10 @@
         {
             if (!this.productsService.Exists(productId))
             {
-                //return BadRequest(new BadRequestViewModel
-                //{
-                //    Message = "Product not found."
-                //});
+                return BadRequest(new BadRequestViewModel
+                {
+                    Message = "Product not found."
+                });
             }
 
             var issuer = await this.userManager.FindByNameAsync(this.User.Identity.Name);
@@ -89,10 +87,10 @@
         {
             if (!this.reviewsService.Exists(reviewId))
             {
-                //return BadRequest(new BadRequestViewModel
-                //{
-                //    Message = "Product not found."
-                //});
+                return BadRequest(new BadRequestViewModel
+                {
+                    Message = "Review not found."
+                });
             }
 
             var reviewIssuerName = this.reviewsService.FindReviewIssuerById(reviewId);
@@ -113,7 +111,10 @@
             }
             catch (Exception)
             {
-                throw;
+                return BadRequest(new BadRequestViewModel
+                {
+                    Message = "Something went wrong."
+                });
             }
         }
     }

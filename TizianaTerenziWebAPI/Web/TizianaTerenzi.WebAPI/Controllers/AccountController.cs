@@ -64,18 +64,18 @@
 
             if (this.userManager.Users.Any(user => user.Email == registerBindingModel.Email))
             {
-                //return BadRequest(new BadRequestViewModel
-                //{
-                //    Message = "This email is already taken. Please try with another one."
-                //});
+                return BadRequest(new BadRequestViewModel
+                {
+                    Message = "This email is already taken. Please try with another one."
+                });
             }
 
             if (this.userManager.Users.Any(user => user.UserName == registerBindingModel.Username))
             {
-                //return BadRequest(new BadRequestViewModel
-                //{
-                //    Message = "This username is already taken. Please try with another one."
-                //});
+                return BadRequest(new BadRequestViewModel
+                {
+                    Message = "This username is already taken. Please try with another one."
+                });
             }
 
             var result = await this.userManager.CreateAsync(user, registerBindingModel.Password);
@@ -91,11 +91,10 @@
                 };
             }
 
-            //return BadRequest(new BadRequestViewModel
-            //{
-            //    Message = "Something went wrong. Check your form and try again."
-            //});
-            return "greshka";
+            return BadRequest(new BadRequestViewModel
+            {
+                Message = "Something went wrong. Check your form and try again."
+            });
         }
 
         [HttpPost]
@@ -123,11 +122,10 @@
                 };
             }
 
-            //return BadRequest(new BadRequestViewModel
-            //{
-            //    Message = "Incorrect email or password."
-            //});
-            return "greshka";
+            return BadRequest(new BadRequestViewModel
+            {
+                Message = "Incorrect email or password."
+            });
         }
 
         [Route("/api/account/login/external/facebook")]
@@ -181,11 +179,10 @@
 
                 if (!result.Succeeded)
                 {
-                    //return BadRequest(new BadRequestViewModel
-                    //{
-                    //    Message = "Something went wrong."
-                    //});
-                    return "greshka";
+                    return BadRequest(new BadRequestViewModel
+                    {
+                        Message = "Something went wrong."
+                    });
                 }
             }
 
@@ -222,11 +219,10 @@
 
                 if (!result.Succeeded)
                 {
-                    //return BadRequest(new BadRequestViewModel
-                    //{
-                    //    Message = "Something went wrong."
-                    //});
-                    return "Duplicated Username!";
+                    return BadRequest(new BadRequestViewModel
+                    {
+                        Message = "Something went wrong."
+                    });
                 }
 
                 return new AuthenticationViewModel
@@ -236,7 +232,10 @@
                 };
             }
 
-            return "This email is already registered.";
+            return BadRequest(new BadRequestViewModel
+            {
+                Message = "This email is already registered."
+            });
         }
 
         private string GenerateJwtToken(string email, ApplicationUser user)
