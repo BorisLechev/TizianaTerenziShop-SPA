@@ -3,7 +3,6 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
 
 import { FacebookLoginModel } from '../../shared/models/FacebookLoginModel';
 import { GoogleLoginModel } from '../../shared/models/GoogleLoginModel';
@@ -20,15 +19,14 @@ export class LoginRegisterComponent implements OnInit, OnDestroy {
   signUpForm;
   private signIn$: Subscription;
   private signUp$: Subscription;
-  private googleUserData: any[] = [];
 
   constructor(
     private fb: FormBuilder,
     private authService: AuthenticationService,
     private externalAuthService: AuthService,
     private modalService: ModalService,
-    private router: Router,
-    private toastr: ToastrService) {}
+    private router: Router
+  ) {}
 
   ngOnInit() {
     this.signInForm = this.fb.group({
@@ -74,7 +72,6 @@ export class LoginRegisterComponent implements OnInit, OnDestroy {
         this.modalService.close('authentication-modal');
         localStorage.setItem('token', data['token']);
         this.signInForm.reset();
-        this.toastr.success('Successful login.');
         this.router.navigate(['/home']);
       });
   }
@@ -87,7 +84,6 @@ export class LoginRegisterComponent implements OnInit, OnDestroy {
 
         this.signIn$ = this.authService.facebookSignIn(facebookLoginModel)
           .subscribe(() => {
-            this.toastr.success('Successful login.');
             this.modalService.close('authentication-modal');
           });
       });
@@ -97,20 +93,10 @@ export class LoginRegisterComponent implements OnInit, OnDestroy {
     this.externalAuthService
     .signIn(GoogleLoginProvider.PROVIDER_ID)
     .then(user => {
-      // const googleLoginModel = new GoogleLoginModel(user.authToken);
-      this.googleUserData.push({
-        UserId: user.id,
-        Provider: user.provider,
-        FirstName: user.firstName,
-        LastName: user.lastName,
-        EmailAddress: user.email,
-        PictureUrl: user.photoUrl
-      });
+      const googleLoginModel = new GoogleLoginModel(user.id, user.provider, user.firstName, user.lastName, user.email, user.photoUrl);
 
-      this.signIn$ = this.authService.googleSignIn(this.googleUserData)
+      this.signIn$ = this.authService.googleSignIn(googleLoginModel)
       .subscribe(() => {
-        this.googleUserData = [];
-        this.toastr.success('Successful login.');
         this.modalService.close('authentication-modal');
       });
     });
@@ -122,7 +108,6 @@ export class LoginRegisterComponent implements OnInit, OnDestroy {
       .subscribe((data) => {
         localStorage.setItem('token', data['token']);
         this.signUpForm.reset();
-        this.toastr.success('Successful registration.');
         this.modalService.close('authentication-modal');
         this.router.navigate(['/home']);
       });

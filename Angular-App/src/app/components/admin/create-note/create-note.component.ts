@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { NotesService } from 'src/app/core/services/notes/notes.service';
 import { FormBuilder, Validators } from '@angular/forms';
 import { NoteModel } from 'src/app/components/shared/models/Note';
+import { AuthenticationService } from 'src/app/core/services/authentication/authentication.service';
 
 @Component({
   selector: 'app-create-note',
@@ -12,6 +13,7 @@ export class CreateNoteComponent implements OnInit {
   createNoteForm;
 
   constructor(
+    private authService: AuthenticationService,
     private notesService: NotesService,
     private fb: FormBuilder
   ) { }
@@ -32,7 +34,7 @@ export class CreateNoteComponent implements OnInit {
   }
 
   createNote() {
-    if (this.createNoteForm.invalid) {
+    if (this.createNoteForm.invalid || !this.authService.isAdmin()) {
       return;
     }
 

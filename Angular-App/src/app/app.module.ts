@@ -24,6 +24,7 @@ import { PaymentComponent } from './components/payment/payment.component';
 import { AboutUsModule } from './components/about-us/about-us.module';
 import { ContactsModule } from './components/contacts/contacts.module';
 import { CartModule } from './components/cart/cart.module';
+import { ResponseInterceptor } from './core/interceptors/response.interceptor';
 
 export function logger(reducer: ActionReducer<AppState>): any {
   return storeLogger()(reducer);
@@ -60,6 +61,11 @@ export const metaReducers = environment.production ? [] : [logger];
       useClass: TokenInterceptor,
       multi: true
     },
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: ResponseInterceptor,
+      multi: true
+    }
   ],
   bootstrap: [AppComponent]
 })

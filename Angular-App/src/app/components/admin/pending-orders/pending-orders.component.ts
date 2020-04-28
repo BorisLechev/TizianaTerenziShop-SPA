@@ -5,6 +5,7 @@ import { Store, select } from '@ngrx/store';
 import { AppState } from 'src/app/core/store/app.state';
 import { OrdersService } from 'src/app/core/services/orders/orders.service';
 import { OrderProduct } from '../../shared/models/OrderProduct';
+import { AuthenticationService } from 'src/app/core/services/authentication/authentication.service';
 
 @Component({
   selector: 'app-pending-orders',
@@ -20,7 +21,8 @@ export class PendingOrdersComponent implements OnInit, OnDestroy {
 
   constructor(
     private store: Store<AppState>,
-    private ordersService: OrdersService
+    private ordersService: OrdersService,
+    private authService: AuthenticationService
   ) { }
 
   ngOnInit(): void {
@@ -34,8 +36,10 @@ export class PendingOrdersComponent implements OnInit, OnDestroy {
   }
 
   approve(id: string) {
-    const order = this.pendingOrders.find(o => o.id === id);
-    this.ordersService.approveOrder(id);
+    if (this.authService.isAdmin()) {
+      const order = this.pendingOrders.find(o => o.id === id);
+      this.ordersService.approveOrder(id);
+    }
   }
 
   getTotalSum(orderedProducts: OrderProduct[]) {

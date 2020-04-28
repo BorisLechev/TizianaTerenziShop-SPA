@@ -3,7 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { Review } from 'src/app/components/shared/models/Review';
 import { AppState } from '../../store/app.state';
 import { Store } from '@ngrx/store';
-import { ToastrService } from 'ngx-toastr';
 
 import { GetProductReviews, AddProductReview, DeleteProductReview } from '../../store/products/products.actions';
 import { ResponseDataModel } from 'src/app/components/shared/models/ResponseDataModel';
@@ -17,8 +16,7 @@ export class ReviewsService {
 
   constructor(
     private http: HttpClient,
-    private store: Store<AppState>,
-    private toastr: ToastrService
+    private store: Store<AppState>
   ) { }
 
   createReview(data: object, id: string) {
@@ -26,7 +24,6 @@ export class ReviewsService {
       .post(this.baseUrl + `create/${id}`, data)
       .subscribe((res: ResponseDataModel) => {
         this.store.dispatch(new AddProductReview(res.data, id));
-        this.toastr.success(res.message);
       });
   }
 
@@ -44,7 +41,6 @@ export class ReviewsService {
       .subscribe((res: ResponseDataModel) => {
         this.store.dispatch(new DeleteProductReview(reviewId, productId));
         activeModal.close();
-        this.toastr.success(res.message);
       });
   }
 }

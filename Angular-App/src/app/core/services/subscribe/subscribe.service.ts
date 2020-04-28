@@ -3,7 +3,6 @@ import { environment } from 'src/environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../store/app.state';
-import { ToastrService } from 'ngx-toastr';
 import { SubscribeToNewslettersModel } from 'src/app/components/shared/models/SubscribeToNewsletters';
 import { ResponseDataModel } from 'src/app/components/shared/models/ResponseDataModel';
 import { SubscribeToNewsletters } from '../../store/subscribe/subscribe.actions';
@@ -16,8 +15,7 @@ export class SubscribeService {
 
   constructor(
     private http: HttpClient,
-    private store: Store<AppState>,
-    private toastr: ToastrService
+    private store: Store<AppState>
   ) { }
 
   subscribeToNewsletters(subscribeToNewsletters: SubscribeToNewslettersModel) {
@@ -27,7 +25,6 @@ export class SubscribeService {
         const email: SubscribeToNewslettersModel = res.data;
 
         this.store.dispatch(new SubscribeToNewsletters(email));
-        this.toastr.success(res.message);
       });
   }
 }

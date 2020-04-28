@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Store } from '@ngrx/store';
 import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
 
 import { AppState } from '../../store/app.state';
 import { NoteModel } from 'src/app/components/shared/models/Note';
@@ -19,8 +18,7 @@ export class NotesService {
   constructor(
     private http: HttpClient,
     private router: Router,
-    private store: Store<AppState>,
-    private toastr: ToastrService
+    private store: Store<AppState>
   ) { }
 
   getAllNotes() {
@@ -39,7 +37,6 @@ export class NotesService {
 
         this.store.dispatch(new CreateNote(note));
         this.router.navigate(['/home']);
-        this.toastr.success(res.message);
       });
   }
 }

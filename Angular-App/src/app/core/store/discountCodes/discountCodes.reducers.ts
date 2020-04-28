@@ -3,7 +3,7 @@ import { GET_ALL, ADD_DISCOUNT_CODE, DELETE_DISCOUNT_CODE } from './discountCode
 import { DiscountCodeModel } from 'src/app/components/shared/models/DiscountCode';
 
 const initialState: DiscountCodesState = {
-    all: []
+    all: [],
     // appliedCode: [],
 };
 

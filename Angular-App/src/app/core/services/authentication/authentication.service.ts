@@ -76,8 +76,8 @@ export class AuthenticationService {
     return this.http.post(this.baseUrl + 'login/external/facebook', body);
   }
 
-  googleSignIn(body: any) {
-    return this.http.post(this.baseUrl + 'login/external/google', body[0]);
+  googleSignIn(body: GoogleLoginModel) {
+    return this.http.post(this.baseUrl + 'login/external/google', body);
   }
 
   logout() {

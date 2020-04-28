@@ -3,6 +3,7 @@ import { Subscription } from 'rxjs';
 import { Store, select } from '@ngrx/store';
 import { Router } from '@angular/router';
 import { FormBuilder, Validators } from '@angular/forms';
+import { ToastrService } from 'ngx-toastr';
 
 import { ProductInCartModel } from '../shared/models/ProductInTheCart';
 import { AppState } from 'src/app/core/store/app.state';
@@ -10,6 +11,7 @@ import { RemoveFromCart, AddToCart, SyncCart } from 'src/app/core/store/cart/car
 import { OrdersService } from 'src/app/core/services/orders/orders.service';
 import { DiscountCodeModel } from '../shared/models/DiscountCode';
 import { DiscountCodesService } from 'src/app/core/services/discountCodes/discount-codes.service';
+import { AuthenticationService } from 'src/app/core/services/authentication/authentication.service';
 
 @Component({
   selector: 'app-cart',
@@ -27,11 +29,13 @@ export class CartComponent implements OnInit, OnDestroy {
   // public discountCodes: DiscountCodeModel[];
 
   constructor(
+    private authService: AuthenticationService,
     private store: Store<AppState>,
     private fb: FormBuilder,
     private orderService: OrdersService,
     // private discountCodesService: DiscountCodesService,
-    private router: Router
+    private router: Router,
+    private toastrService: ToastrService
   ) { }
 
   ngOnInit(): void {
@@ -130,6 +134,11 @@ export class CartComponent implements OnInit, OnDestroy {
   // }
 
   checkOut() {
+    if (!this.authService.isAuthenticated()) {
+      this.toastrService.warning('Please, login.');
+      return;
+    }
+
     const productList = [];
 
     for (const pr of this.products) {

@@ -1,8 +1,10 @@
 export class GoogleLoginModel {
-    constructor (
-        public userId: string,
+    constructor(
+        public id: string,
+        public provider: string,
         public firstName: string,
         public lastName: string,
-        public emailAddress: string,
-        public provider: string) { }
+        public email: string,
+        public photoUrl: string
+    ) { }
 }

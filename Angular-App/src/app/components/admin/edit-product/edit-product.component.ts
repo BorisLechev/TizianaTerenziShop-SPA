@@ -11,6 +11,7 @@ import { ProductsService } from 'src/app/core/services/products/products.service
 import { AppState } from 'src/app/core/store/app.state';
 import { NotesService } from 'src/app/core/services/notes/notes.service';
 import { EditProductModel } from 'src/app/components/shared/models/EditProduct';
+import { AuthenticationService } from 'src/app/core/services/authentication/authentication.service';
 
 @Component({
   selector: 'app-edit-product',
@@ -34,6 +35,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
   constructor(
     private fb: FormBuilder,
     private router: Router,
+    private authService: AuthenticationService,
     private notesService: NotesService,
     private productsService: ProductsService,
     private store: Store<AppState>,
@@ -80,7 +82,7 @@ export class EditProductComponent implements OnInit, OnDestroy {
       productType: [this.product.productType, Validators.required],
       fragranceGroup: [this.product.fragranceGroup, Validators.required],
       notes: this.fb.array(this.product.notes),
-      description: [this.product.description, [Validators.required, Validators.minLength(20), Validators.maxLength(1000)]],
+      description: [this.product.description, [Validators.required, Validators.minLength(20), Validators.maxLength(10000)]],
       price: [this.product.price, [Validators.required, Validators.min(10), Validators.max(2000000)]],
       picture: [this.product.picture, Validators.required],
       yearOfManufacture: [this.product.yearOfManufacture, Validators.required]
@@ -88,9 +90,9 @@ export class EditProductComponent implements OnInit, OnDestroy {
   }
 
   editProduct() {
-    // if (this.editProductForm.invalid) {
-    //   return;
-    // }
+    if (this.editProductForm.invalid || !this.authService.isAdmin()) {
+      return;
+    }
     
     const product: EditProductModel = Object.assign({}, this.editProductForm.value);
 

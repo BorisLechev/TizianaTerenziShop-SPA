@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Store } from '@ngrx/store';
 import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
 
 import { ProductModel } from 'src/app/components/shared/models/Product';
 import { CreateProductModel } from 'src/app/components/shared/models/CreateProductModel';
@@ -30,8 +29,7 @@ export class ProductsService {
   constructor(
     private http: HttpClient,
     private store: Store<AppState>,
-    private router: Router,
-    private toastr: ToastrService
+    private router: Router
   ) { }
 
   getAllProducts() {
@@ -58,8 +56,7 @@ export class ProductsService {
     this.http
       .post(this.baseUrl + 'admin/products/create', createProductModel)
       .subscribe((res: ResponseDataModel) => {
-        this.router.navigate([this.baseUrl + 'all']);
-        this.toastr.success(res.message);
+        this.router.navigate(['/fragrances']);
       });
   }
 
@@ -70,8 +67,7 @@ export class ProductsService {
       const product: EditProductModel = res.data;
 
       this.store.dispatch(new EditProduct(product));
-      this.router.navigate([this.baseUrl + 'products/all']);
-      this.toastr.success(res.message);
+      this.router.navigate(['/fragrances']);
     });
   }
 
@@ -81,7 +77,6 @@ export class ProductsService {
       .subscribe((res: ResponseDataModel) => {
         this.store.dispatch(new DeleteProduct(productId));
         activeModal.close();
-        this.toastr.success(res.message);
       });
   }
 

@@ -11,6 +11,7 @@ import { ProductTypesModel } from 'src/app/components/shared/models/ProductTypes
 import { CreateProductModel } from 'src/app/components/shared/models/CreateProductModel';
 import { NoteModel } from 'src/app/components/shared/models/Note';
 import { NotesService } from 'src/app/core/services/notes/notes.service';
+import { AuthenticationService } from 'src/app/core/services/authentication/authentication.service';
 
 @Component({
   selector: 'app-create-product',
@@ -29,6 +30,7 @@ export class CreateProductComponent implements OnInit, OnDestroy {
   constructor(
     private fb: FormBuilder,
     private router: Router,
+    private authService: AuthenticationService,
     private productsService: ProductsService,
     private notesService: NotesService,
     private store: Store<AppState>
@@ -63,7 +65,7 @@ export class CreateProductComponent implements OnInit, OnDestroy {
       productType: [null],
       fragranceGroup: [null],
       notes: this.fb.array([]),
-      description: ['', [Validators.required, Validators.minLength(20), Validators.maxLength(1000)]],
+      description: ['', [Validators.required, Validators.minLength(20), Validators.maxLength(10000)]],
       price: ['', [Validators.required, Validators.min(10), Validators.max(2000000)]],
       picture: ['', Validators.required],
       yearOfManufacture: ['', Validators.required]
@@ -71,7 +73,7 @@ export class CreateProductComponent implements OnInit, OnDestroy {
   }
 
   createProduct() {
-    if (this.createProductForm.invalid) {
+    if (this.createProductForm.invalid || !this.authService.isAdmin()) {
       return;
     }
 

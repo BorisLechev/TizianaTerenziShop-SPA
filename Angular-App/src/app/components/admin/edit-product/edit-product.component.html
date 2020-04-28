@@ -7,8 +7,10 @@
     <form [formGroup]="editProductForm" (ngSubmit)="editProduct()">
         <section class="field mb-4">
             <input class="form-control" placeholder="Name" formControlName="name" [ngClass]="{ 'is-invalid': f.name.touched && f.name.errors, 'is-valid': !f.name.errors }" type="text" />
-            <div class="invalid-feedback" *ngIf="f.name.touched && f.name.errors?.required">Name is required.</div>
-            <div class="invalid-feedback" *ngIf="f.name.errors?.pattern">Please enter a name. First letter must be capital.</div>
+            <div *ngIf="f.name.errors" class="invalid-feedback">
+                <!-- <div *ngIf="fSignUp.username.errors.required">Username is required.</div> -->
+                <div *ngIf="f.name.errors.pattern || f.name.errors.required">Please enter a name.</div>
+            </div>
         </section>
         <section class="field mb-4">
             <ng-select [items]="productTypes"
@@ -48,25 +50,33 @@
         </section>
         <section class="field mb-4">
             <input class="form-control" placeholder="Description" formControlName="description" [ngClass]="{ 'is-invalid': f.description.touched && f.description.errors, 'is-valid': !f.description.errors }" type="text"/>
-            <div class="invalid-feedback" *ngIf="f.description.touched && f.description.errors?.required">Description is required.</div>
-            <div class="invalid-feedback" *ngIf="f.description.errors?.pattern">Please enter a description.</div>
+            <div *ngIf="f.description.errors" class="invalid-feedback">
+                <!-- <div *ngIf="fSignUp.username.errors.required">Username is required.</div> -->
+                <div *ngIf="f.description.errors.pattern || f.description.errors.required">Please enter a description.</div>
+            </div>
         </section>
         <section class="field mb-4">
             <input class="form-control" placeholder="Price" formControlName="price" [ngClass]="{ 'is-invalid': f.price.touched && f.price.errors, 'is-valid': !f.price.errors }" type="number"/>
-            <div class="invalid-feedback" *ngIf="f.price.touched && f.price.errors.required">Price is required.</div>
-            <div class="invalid-feedback" *ngIf="f.price.errors?.pattern">Please enter a price.</div>
-            <div class="invalid-feedback" *ngIf="f.price.touched && f.price.errors?.min">Must be at least €10</div>
-            <div class="invalid-feedback" *ngIf="f.price.touched && f.price.errors?.max">Must be less than €2M</div>
+            <div *ngIf="f.price.errors" class="invalid-feedback">
+                <!-- <div *ngIf="fSignUp.username.errors.required">Username is required.</div> -->
+                <div *ngIf="f.price.errors.pattern || f.price.errors.required">Please enter a price.</div>
+                <div *ngIf="f.price.errors?.min">Must be at least €10</div>
+                <div *ngIf="f.price.errors?.max">Must be less than €2M</div>
+            </div>
         </section>
         <section class="field mb-4">
             <input class="form-control" placeholder="Image Url" formControlName="picture" [ngClass]="{ 'is-invalid': f.picture.touched && f.picture.errors, 'is-valid': !f.picture.errors }" type="text"/>
-            <div class="invalid-feedback" *ngIf="f.picture.touched && f.picture.errors?.required">Picture is required.</div>
-            <div class="invalid-feedback" *ngIf="f.picture.errors.pattern">Please enter a picture.</div>
+            <div *ngIf="f.picture.errors" class="invalid-feedback">
+                <!-- <div *ngIf="fSignUp.username.errors.required">Username is required.</div> -->
+                <div *ngIf="f.picture.errors.pattern || f.picture.errors.required">Please enter a picture.</div>
+            </div>
         </section>
         <section class="field mb-4">
             <input class="form-control" placeholder="Year of manufacture" formControlName="yearOfManufacture" [ngClass]="{ 'is-invalid': f.yearOfManufacture.touched && f.yearOfManufacture.errors, 'is-valid': !f.yearOfManufacture.errors }" type="number"/>
-            <div *ngIf="f.yearOfManufacture.touched && f.yearOfManufacture.errors?.required">Year of manufacture is required.</div>
-            <div *ngIf="f.yearOfManufacture.errors?.pattern">Please enter an year of manufacture.</div>
+            <div *ngIf="f.yearOfManufacture.errors" class="invalid-feedback">
+                <!-- <div *ngIf="fSignUp.username.errors.required">Username is required.</div> -->
+                <div *ngIf="f.yearOfManufacture.errors.pattern || f.yearOfManufacture.errors.required">Please enter an year of manufacture.</div>
+            </div>
         </section>
         <button [disabled]="invalid" type="submit" class="btn btn-primary btn-block">Edit</button>
     </form>

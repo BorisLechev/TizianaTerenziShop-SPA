@@ -3,7 +3,6 @@ import { environment } from 'src/environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Store } from '@ngrx/store';
 import { AppState } from '../../store/app.state';
-import { ToastrService } from 'ngx-toastr';
 import { DiscountCodeModel } from 'src/app/components/shared/models/DiscountCode';
 import { GetAllDiscountCodes, CreateDiscountCode, DeleteDiscountCode } from '../../store/discountCodes/discountCodes.actions';
 import { ResponseDataModel } from 'src/app/components/shared/models/ResponseDataModel';
@@ -16,8 +15,7 @@ export class DiscountCodesService {
 
   constructor(
     private http: HttpClient,
-    private store: Store<AppState>,
-    private toastr: ToastrService
+    private store: Store<AppState>
   ) { }
 
   getAllDiscountCodes() {
@@ -35,7 +33,6 @@ export class DiscountCodesService {
         const discountCode: DiscountCodeModel = res.data;
 
         this.store.dispatch(new CreateDiscountCode(discountCode));
-        this.toastr.success(res.message);
       });
   }
 
@@ -45,7 +42,6 @@ export class DiscountCodesService {
       .subscribe((res: ResponseDataModel) => {
         this.store.dispatch(new DeleteDiscountCode(discountCodeId));
         activeModal.close();
-        this.toastr.success(res.message);
       });
   }
 }
