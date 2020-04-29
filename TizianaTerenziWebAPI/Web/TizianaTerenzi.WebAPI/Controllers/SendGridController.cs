@@ -34,8 +34,6 @@ namespace TizianaTerenzi.WebAPI.Controllers
 
         [HttpPost]
         [AllowAnonymous]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult> Send([FromBody] SendGridBindingModel sendGridBindingModel)
         {
             //var sendGridServiceModel = new SendGridServiceModel
@@ -61,12 +59,14 @@ namespace TizianaTerenzi.WebAPI.Controllers
 
                 var apiKey = this.configuration["SendGrid:ApiKey"];
                 var client = new SendGridClient(apiKey);
-                var from = sendGridBindingModel.Email;
+                var from = new EmailAddress(sendGridBindingModel.Email, "From");
                 var subject = "Test";
-                var to = "b.k.lechev@gmail.com";
+                var to = new EmailAddress("b.k.lechev@gmail.com", "To");
                 var plainMessageContent = sendGridBindingModel.Message;
                 var htmlMessageContent = $"<strong>{plainMessageContent}</strong>";
-                var response = this.sendGridService.SendEmailAsync(from, "Boris", to, subject, htmlMessageContent);
+                //var response = this.sendGridService.SendEmailAsync(from, "Boris", to, subject, htmlMessageContent);
+                var message = MailHelper.CreateSingleEmail(from, to, subject, plainMessageContent, htmlMessageContent);
+                var response = await client.SendEmailAsync(message);
 
                 return Ok(new
                 {
@@ -74,7 +74,7 @@ namespace TizianaTerenzi.WebAPI.Controllers
                 });
             }
             catch (Exception)
-            {
+            {                                
                 return BadRequest(new BadRequestViewModel
                 {
                     Message = "Something went wrong."

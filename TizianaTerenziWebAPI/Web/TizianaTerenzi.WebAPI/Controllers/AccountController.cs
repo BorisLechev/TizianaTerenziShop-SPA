@@ -200,7 +200,7 @@
         [ProducesDefaultResponseType]
         public async Task<object> GoogleLogin([FromBody] GoogleLoginBindingModel model)
         {
-            var userByEmail = await this.userManager.FindByEmailAsync(model.EmailAddress);
+            var userByEmail = await this.userManager.FindByEmailAsync(model.Email);
 
             if (userByEmail == null)
             {
@@ -208,11 +208,11 @@
 
                 var user = new ApplicationUser
                 {
-                    Id = model.UserId,
+                    Id = model.Id,
                     FirstName = model.FirstName,
                     LastName = model.LastName,
-                    Email = model.EmailAddress,
-                    UserName = Regex.Match(model.EmailAddress, @"(.*)@").Groups[1].Value + $"_{random.Next(0, 1000)}"
+                    Email = model.Email,
+                    UserName = Regex.Match(model.Email, @"(.*)@").Groups[1].Value + $"_{random.Next(0, 1000)}"
                 };
 
                 var result = await this.userManager.CreateAsync(user);
@@ -232,10 +232,11 @@
                 };
             }
 
-            return BadRequest(new BadRequestViewModel
+            return new AuthenticationViewModel
             {
-                Message = "This email is already registered."
-            });
+                Message = "You have successfully logged in.",
+                Token = GenerateJwtToken(userByEmail.Email, userByEmail)
+            };
         }
 
         private string GenerateJwtToken(string email, ApplicationUser user)

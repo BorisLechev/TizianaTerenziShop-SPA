@@ -18,7 +18,6 @@
     using TizianaTerenzi.WebAPI.Hubs;
 
     [Route("api/admin/[controller]/[action]")]
-    [ApiController]
     public class ProductsController : ApiController
     {
         private readonly IMapper mapper;
@@ -76,7 +75,6 @@
         {
             if (this.User.IsInRole("Administrator"))
             {
-
                 if (this.productsService.GetAllProducts().Any(p => p.Name == productBindingModel.Name))
                 {
                     return BadRequest(new BadRequestViewModel
@@ -176,6 +174,11 @@
                         });
                     }
                 }
+
+                return BadRequest(new BadRequestViewModel
+                {
+                    Message = "Product Type or Fragrance Group not found."
+                });
             }
 
             return Unauthorized();
@@ -190,7 +193,6 @@
         {
             if (this.User.IsInRole("Administrator"))
             {
-
                 if (!this.productsService.Exists(productId))
                 {
                     return BadRequest(new BadRequestViewModel
@@ -296,7 +298,6 @@
         {
             if (this.User.IsInRole("Administrator"))
             {
-
                 if (!this.productsService.Exists(productId))
                 {
                     return BadRequest(new BadRequestViewModel
