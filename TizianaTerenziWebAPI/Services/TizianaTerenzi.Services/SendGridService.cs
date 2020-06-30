@@ -9,12 +9,12 @@ namespace TizianaTerenzi.Services
 {
     public class SendGridService : ISendGridService
     {
-        //private readonly SendGridClient client;
+        private readonly SendGridClient client;
 
-        //public SendGridService(string apiKey)
-        //{
-        //    this.client = new SendGridClient(apiKey);
-        //}
+        public SendGridService(string apiKey)
+        {
+            this.client = new SendGridClient(apiKey);
+        }
 
         public async Task SendEmailAsync(string from, string fromName, string to, string subject, string htmlContent, IEnumerable<EmailAttachment> attachments = null)
         {
@@ -23,8 +23,8 @@ namespace TizianaTerenzi.Services
                 throw new ArgumentException("Subject and message should be provided.");
             }
 
-            var apiKey = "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";
-            var client = new SendGridClient(apiKey);
+            //var apiKey = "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";
+            //var client = new SendGridClient(apiKey);
             var fromAddress = new EmailAddress(from, fromName);
             var toAddress = new EmailAddress(to);
             var message = MailHelper.CreateSingleEmail(fromAddress, toAddress, subject, null, htmlContent);
@@ -38,7 +38,7 @@ namespace TizianaTerenzi.Services
 
             try
             {
-                var response = await client.SendEmailAsync(message);
+                var response = await this.client.SendEmailAsync(message);
                 Console.WriteLine(response.StatusCode);
                 Console.WriteLine(await response.Body.ReadAsStringAsync());
             }

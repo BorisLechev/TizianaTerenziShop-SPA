@@ -43,10 +43,11 @@
         public IEnumerable<ReviewServiceModel> GetProductReviews(string productId)
         {
             return this.reviewsRepository
-             .All()
+            .All()
             .Include(r => r.Issuer)
             .Where(r => r.ProductId == productId)
             .Select(review => this.mapper.Map<ReviewServiceModel>(review))
+            .AsNoTracking()
             .ToList();
         }
 
@@ -55,6 +56,7 @@
             var reviews = this.reviewsRepository
                 .All()
                 .Where(product => product.ProductId == productId)
+                .AsNoTracking()
                 .ToList();
 
             this.reviewsRepository.DeleteRange(reviews);
@@ -63,9 +65,7 @@
 
         public async Task DeleteReviewAsync(string reviewId)
         {
-            var review = this.reviewsRepository
-                .All()
-                .Single(review => review.Id == reviewId);
+            var review = new Review { Id = reviewId };
 
             this.reviewsRepository.Delete(review);
             await this.reviewsRepository.SaveChangesAsync();
@@ -75,6 +75,7 @@
         {
             return this.reviewsRepository
                 .All()
+                .AsNoTracking()
                 .Any(review => review.Id == reviewId);
         }
 
@@ -82,6 +83,7 @@
         {
             return this.reviewsRepository
                 .All()
+                .AsNoTracking()
                 .Include(review => review.Issuer)
                 .Single(review => review.Id == reviewId)
                 .Issuer

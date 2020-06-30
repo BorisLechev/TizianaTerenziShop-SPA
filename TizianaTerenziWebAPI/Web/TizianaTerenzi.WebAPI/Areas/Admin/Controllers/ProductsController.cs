@@ -67,17 +67,13 @@
         }
 
         [HttpPost]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult> Create([FromBody] ProductBindingModel productBindingModel)
         {
             if (this.User.IsInRole("Administrator"))
             {
                 if (this.productsService.GetAllProducts().Any(p => p.Name == productBindingModel.Name))
                 {
-                    return BadRequest(new BadRequestViewModel
+                    return this.BadRequest(new BadRequestViewModel
                     {
                         Message = "Product with the given name already exists."
                     });
@@ -101,7 +97,7 @@
 
                         else
                         {
-                            return BadRequest(new BadRequestViewModel
+                            return this.BadRequest(new BadRequestViewModel
                             {
                                 Message = $"{noteName} note not found."
                             });
@@ -161,41 +157,37 @@
 
                         await this.productsHubContext.Clients.All.BroadcastProduct(createdProductViewModel);
 
-                        return Ok(new
+                        return this.Ok(new
                         {
                             Message = "Product added successfully."
                         });
                     }
                     catch (Exception)
                     {
-                        return BadRequest(new BadRequestViewModel
+                        return this.BadRequest(new BadRequestViewModel
                         {
                             Message = "Something went wrong."
                         });
                     }
                 }
 
-                return BadRequest(new BadRequestViewModel
+                return this.BadRequest(new BadRequestViewModel
                 {
                     Message = "Product Type or Fragrance Group not found."
                 });
             }
 
-            return Unauthorized();
+            return this.Unauthorized();
         }
 
         [HttpPut("{productId}")]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<SuccessViewModel<ProductViewModel>>> Edit([FromRoute] string productId, [FromBody] ProductBindingModel productBindingModel)
         {
             if (this.User.IsInRole("Administrator"))
             {
                 if (!this.productsService.Exists(productId))
                 {
-                    return BadRequest(new BadRequestViewModel
+                    return this.BadRequest(new BadRequestViewModel
                     {
                         Message = "Product with the given name already exists."
                     });
@@ -212,7 +204,7 @@
 
                     if (productServiceModel.Name != productBindingModel.Name && this.productsService.GetAllProducts().Any(product => product.Name == productBindingModel.Name))
                     {
-                        return BadRequest(new BadRequestViewModel
+                        return this.BadRequest(new BadRequestViewModel
                         {
                             Message = "Product with the given name already exists."
                         });
@@ -231,7 +223,7 @@
 
                         else
                         {
-                            return BadRequest(new BadRequestViewModel
+                            return this.BadRequest(new BadRequestViewModel
                             {
                                 Message = $"{noteName} note not found."
                             });
@@ -273,34 +265,30 @@
                     }
                     catch (Exception)
                     {
-                        return BadRequest(new BadRequestViewModel
+                        return this.BadRequest(new BadRequestViewModel
                         {
                             Message = "Something went wrong."
                         });
                     }
                 }
 
-                return BadRequest(new BadRequestViewModel
+                return this.BadRequest(new BadRequestViewModel
                 {
                     Message = "Product Type or Fragrance Group not found."
                 });
             }
 
-            return Unauthorized();
+            return this.Unauthorized();
         }
 
         [HttpDelete("{productId}")]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult> Delete(string productId)
         {
             if (this.User.IsInRole("Administrator"))
             {
                 if (!this.productsService.Exists(productId))
                 {
-                    return BadRequest(new BadRequestViewModel
+                    return this.BadRequest(new BadRequestViewModel
                     {
                         Message = "Product with the given id does not exist."
                     });
@@ -313,28 +301,24 @@
                     await this.productsNotesService.DeleteProductNotesAsync(productId);
                     await this.productsService.DeleteProductAsync(productId);
 
-                    return Ok(new
+                    return this.Ok(new
                     {
                         Message = "Product deleted successfully."
                     });
                 }
                 catch (Exception)
                 {
-                    return BadRequest(new BadRequestViewModel
+                    return this.BadRequest(new BadRequestViewModel
                     {
                         Message = "Something went wrong."
                     });
                 }
             }
 
-            return Unauthorized();
+            return this.Unauthorized();
         }
 
         [HttpPost]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult> Picture([FromForm] PicturesBindingModel pictureBindingModel)
         {
             if (this.User.IsInRole("Administrator"))
@@ -342,7 +326,7 @@
                 string pictureUrl = await this.cloudinaryService.UploadPictureAsync(pictureBindingModel.Picture,
                 pictureBindingModel.Name);
 
-                return Ok(new
+                return this.Ok(new
                 {
                     Message = $"Picture - {pictureUrl} added successfully."
                 });

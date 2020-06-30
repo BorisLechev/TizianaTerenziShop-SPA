@@ -66,17 +66,5 @@ namespace TizianaTerenzi.Tests
             Assert.Equal("Civet", this.notesRepository.All().First().Name);
             Assert.Equal("Oud", this.notesRepository.All().Last().Name);
         }
-
-        //[Fact]
-        //public async Task AllMethodShouldReturnCorrectValues()
-        //{
-        //    await this.noteService.CreateNotesRangeAsync(new List<NoteServiceModel>
-        //    {
-        //        new NoteServiceModel { Name = "Civet" },
-        //        new NoteServiceModel { Name = "Oud" },
-        //    });
-
-        //    Assert.Equal(this.noteService.GetAllNotes(), this.notesRepository.All());
-        //}
     }
 }

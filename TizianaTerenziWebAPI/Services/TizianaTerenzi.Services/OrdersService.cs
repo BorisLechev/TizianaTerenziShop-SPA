@@ -51,6 +51,7 @@ namespace TizianaTerenzi.Services
                 .All()
                 .Include(order => order.Products)
                 .ThenInclude(product => product.Product)
+                .AsNoTracking()
                 .First(o => o.Id == order.Id);
 
             return this.mapper.Map<OrderServiceModel>(createdOrder);
@@ -70,6 +71,7 @@ namespace TizianaTerenzi.Services
         {
             var productOrders = this.orderProductsRepository
                 .All()
+                .AsNoTracking()
                 .Where(product => product.ProductId == productId)
                 .ToList();
 
@@ -81,6 +83,7 @@ namespace TizianaTerenzi.Services
         {
             return this.ordersRepository
                .All()
+               .AsNoTracking()
                .Any(order => order.Id == orderId);
         }
 
@@ -94,6 +97,7 @@ namespace TizianaTerenzi.Services
                 .Include(order => order.Status)
                 .Where(order => order.IssuerId == userId)
                 .Select(order => this.mapper.Map<OrderServiceModel>(order))
+                .AsNoTracking()
                 .ToList();
         }
 
@@ -101,24 +105,28 @@ namespace TizianaTerenzi.Services
         {
             return this.ordersRepository
                 .All()
+                .AsNoTracking()
                 .Include(order => order.Issuer)
                 .Include(order => order.Products)
                 .ThenInclude(product => product.Product)
                 .Include(order => order.Status)
                 .Where(order => order.Status.Name == "Completed")
-                .Select(order => this.mapper.Map<OrderServiceModel>(order));
+                .Select(order => this.mapper.Map<OrderServiceModel>(order))
+                .ToList();
         }
 
         public IEnumerable<OrderServiceModel> GetPendingOrders()
         {
             return this.ordersRepository
                 .All()
+                .AsNoTracking()
                 .Include(order => order.Issuer)
                 .Include(order => order.Products)
                 .ThenInclude(product => product.Product)
                 .Include(order => order.Status)
                 .Where(order => order.Status.Name == "Pending")
-                .Select(order => this.mapper.Map<OrderServiceModel>(order));
+                .Select(order => this.mapper.Map<OrderServiceModel>(order))
+                .ToList();
         }
     }
 }

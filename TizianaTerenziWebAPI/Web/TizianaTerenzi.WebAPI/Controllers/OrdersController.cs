@@ -39,17 +39,13 @@
         }
 
         [HttpPost]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<SuccessViewModel<OrderViewModel>>> Create([FromBody] OrderBindingModel model)
         {
             foreach (var product in model.OrderProducts)
             {
                 if (!this.productsService.Exists(product.Id))
                 {
-                    return BadRequest(new BadRequestViewModel
+                    return this.BadRequest(new BadRequestViewModel
                     {
                         Message = $"Product with id: {product.Id} not found."
                     });
@@ -73,7 +69,7 @@
             }
             catch (Exception)
             {
-                return BadRequest(new BadRequestViewModel
+                return this.BadRequest(new BadRequestViewModel
                 {
                     Message = "Something went wrong."
                 });
@@ -81,10 +77,6 @@
         }
 
         [HttpGet]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<IEnumerable<OrderViewModel>>> My()
         {
             try
@@ -97,7 +89,7 @@
             }
             catch (Exception)
             {
-                return BadRequest(new BadRequestViewModel
+                return this.BadRequest(new BadRequestViewModel
                 {
                     Message = "Something went wrong."
                 });

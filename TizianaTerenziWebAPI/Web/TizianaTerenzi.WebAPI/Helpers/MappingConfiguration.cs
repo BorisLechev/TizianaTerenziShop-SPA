@@ -1,7 +1,7 @@
 ﻿namespace TizianaTerenzi.WebAPI.Helpers
 {
-    using AutoMapper;
     using System.Linq;
+    using AutoMapper;
     using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.Services.Models;
     using TizianaTerenzi.Web.BindingModels;

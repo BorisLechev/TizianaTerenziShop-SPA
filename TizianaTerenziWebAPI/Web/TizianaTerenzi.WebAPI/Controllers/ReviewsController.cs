@@ -35,13 +35,11 @@
 
         [HttpGet("{productId}")]
         [AllowAnonymous]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
         public ActionResult<IEnumerable<ReviewViewModel>> All(string productId)
         {
             if (!this.productsService.Exists(productId))
             {
-                return BadRequest(new BadRequestViewModel
+                return this.BadRequest(new BadRequestViewModel
                 {
                     Message = "Product not found."
                 });
@@ -54,15 +52,12 @@
         }
 
         [HttpPost("{productId}")]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [AllowAnonymous]
         public async Task<ActionResult<SuccessViewModel<ReviewViewModel>>> Create([FromRoute] string productId, [FromBody] CreateReviewBindingModel model)
         {
             if (!this.productsService.Exists(productId))
             {
-                return BadRequest(new BadRequestViewModel
+                return this.BadRequest(new BadRequestViewModel
                 {
                     Message = "Product not found."
                 });
@@ -79,15 +74,11 @@
         }
 
         [HttpDelete("{reviewId}")]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult> Delete(string reviewId)
         {
             if (!this.reviewsService.Exists(reviewId))
             {
-                return BadRequest(new BadRequestViewModel
+                return this.BadRequest(new BadRequestViewModel
                 {
                     Message = "Review not found."
                 });
@@ -111,7 +102,7 @@
             }
             catch (Exception)
             {
-                return BadRequest(new BadRequestViewModel
+                return this.BadRequest(new BadRequestViewModel
                 {
                     Message = "Something went wrong."
                 });

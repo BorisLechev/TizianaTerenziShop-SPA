@@ -26,8 +26,6 @@
 
         [HttpGet]
         [AllowAnonymous]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
         public ActionResult<IEnumerable<NoteViewModel>> All()
         {
             return this.notesService

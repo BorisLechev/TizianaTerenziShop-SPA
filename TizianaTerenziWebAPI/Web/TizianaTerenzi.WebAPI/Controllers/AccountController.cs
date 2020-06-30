@@ -55,16 +55,13 @@
         }
 
         [HttpPost]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesDefaultResponseType]
         public async Task<object> Register([FromBody] RegisterBindingModel registerBindingModel)
         {
             var user = this.mapper.Map<ApplicationUser>(registerBindingModel);
 
             if (this.userManager.Users.Any(user => user.Email == registerBindingModel.Email))
             {
-                return BadRequest(new BadRequestViewModel
+                return this.BadRequest(new BadRequestViewModel
                 {
                     Message = "This email is already taken. Please try with another one."
                 });
@@ -72,7 +69,7 @@
 
             if (this.userManager.Users.Any(user => user.UserName == registerBindingModel.Username))
             {
-                return BadRequest(new BadRequestViewModel
+                return this.BadRequest(new BadRequestViewModel
                 {
                     Message = "This username is already taken. Please try with another one."
                 });
@@ -87,23 +84,20 @@
                 return new AuthenticationViewModel
                 {
                     Message = "You have successfully registered.",
-                    Token = GenerateJwtToken(registerBindingModel.Email, user)
+                    Token = this.GenerateJwtToken(registerBindingModel.Email, user)
                 };
             }
 
-            return BadRequest(new BadRequestViewModel
+            return this.BadRequest(new BadRequestViewModel
             {
                 Message = "Something went wrong. Check your form and try again."
             });
         }
 
         [HttpPost]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesDefaultResponseType]
         public async Task<object> Login([FromBody] LoginBindingModel loginBindingModel)
         {
-            var userFromDb = await userManager.Users
+            var userFromDb = await this.userManager.Users
                 .SingleOrDefaultAsync(user => user.Email == loginBindingModel.Email);
 
             if (userFromDb == null)
@@ -118,11 +112,11 @@
                 return new AuthenticationViewModel
                 {
                     Message = "You have successfully logged in.",
-                    Token = GenerateJwtToken(loginBindingModel.Email, userFromDb)
+                    Token = this.GenerateJwtToken(loginBindingModel.Email, userFromDb)
                 };
             }
 
-            return BadRequest(new BadRequestViewModel
+            return this.BadRequest(new BadRequestViewModel
             {
                 Message = "Incorrect email or password."
             });
@@ -130,9 +124,6 @@
 
         [Route("/api/account/login/external/facebook")]
         [HttpPost]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesDefaultResponseType]
         public async Task<object> FacebookLogin([FromBody] FacebookLoginBindingModel model)
         {
             var appAccessTokenResponse = await this.httpClient.GetStringAsync($"https://graph.facebook.com/oauth/access_token?client_id={this.facebookSettings.AppId}&client_secret={this.facebookSettings.AppSecret}&grant_type=client_credentials");
@@ -159,7 +150,7 @@
                 var userFullName = $"{userInfo.FirstName.ToLower()}{userInfo.LastName.ToLower()}";
                 userInfo.Email = $"{userFullName}@facebook.com";
 
-                if (!userManager.Users.Any(u => u.UserName == userFullName))
+                if (!this.userManager.Users.Any(u => u.UserName == userFullName))
                 {
                     userInfo.Username = userFullName;
                 }
@@ -175,11 +166,11 @@
             {
                 user = this.mapper.Map<ApplicationUser>(userInfo);
 
-                var result = await userManager.CreateAsync(user);
+                var result = await this.userManager.CreateAsync(user);
 
                 if (!result.Succeeded)
                 {
-                    return BadRequest(new BadRequestViewModel
+                    return this.BadRequest(new BadRequestViewModel
                     {
                         Message = "Something went wrong."
                     });
@@ -189,15 +180,12 @@
             return new AuthenticationViewModel
             {
                 Message = "You have successfully logged in.",
-                Token = GenerateJwtToken(user.Email, user)
+                Token = this.GenerateJwtToken(user.Email, user)
             };
         }
 
         [Route("/api/account/login/external/google")]
         [HttpPost]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesDefaultResponseType]
         public async Task<object> GoogleLogin([FromBody] GoogleLoginBindingModel model)
         {
             var userByEmail = await this.userManager.FindByEmailAsync(model.Email);
@@ -219,7 +207,7 @@
 
                 if (!result.Succeeded)
                 {
-                    return BadRequest(new BadRequestViewModel
+                    return this.BadRequest(new BadRequestViewModel
                     {
                         Message = "Something went wrong."
                     });
@@ -228,14 +216,14 @@
                 return new AuthenticationViewModel
                 {
                     Message = "You have successfully logged in.",
-                    Token = GenerateJwtToken(user.Email, user)
+                    Token = this.GenerateJwtToken(user.Email, user)
                 };
             }
 
             return new AuthenticationViewModel
             {
                 Message = "You have successfully logged in.",
-                Token = GenerateJwtToken(userByEmail.Email, userByEmail)
+                Token = this.GenerateJwtToken(userByEmail.Email, userByEmail)
             };
         }
 

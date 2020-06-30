@@ -5,7 +5,6 @@
     using System.Linq;
     using System.Threading.Tasks;
     using AutoMapper;
-    using Microsoft.AspNetCore.Http;
     using Microsoft.AspNetCore.Mvc;
     using TizianaTerenzi.Services;
     using TizianaTerenzi.Services.Models;
@@ -28,10 +27,6 @@
         }
 
         [HttpPost]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<SuccessViewModel<DiscountCodesViewModel>>> Create([FromBody] DiscountCodesBindingModel model)
         {
             if (this.User.IsInRole("Administrator"))
@@ -75,13 +70,10 @@
                 }
             }
 
-            return Unauthorized();
+            return this.Unauthorized();
         }
 
         [HttpGet]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public ActionResult<IEnumerable<DiscountCodesViewModel>> All()
         {
             if (this.User.IsInRole("Administrator"))
@@ -92,21 +84,17 @@
                 .ToList();
             }
 
-            return Unauthorized();
+            return this.Unauthorized();
         }
 
         [HttpDelete("{discountCodeId}")]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult> Delete([FromRoute] string discountCodeId)
         {
             if (this.User.IsInRole("Administrator"))
             {
                 if (!this.discountCodesService.Exists(discountCodeId))
                 {
-                    return BadRequest(new BadRequestViewModel
+                    return this.BadRequest(new BadRequestViewModel
                     {
                         Message = "Discount code not found."
                     });
@@ -123,7 +111,7 @@
                 }
                 catch (Exception)
                 {
-                    return BadRequest(new BadRequestViewModel
+                    return this.BadRequest(new BadRequestViewModel
                     {
                         Message = "Something went wrong."
                     });

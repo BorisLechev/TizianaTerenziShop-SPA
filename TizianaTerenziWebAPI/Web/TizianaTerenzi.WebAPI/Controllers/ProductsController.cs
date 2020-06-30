@@ -2,10 +2,12 @@
 {
     using System.Collections.Generic;
     using System.Linq;
+    using System.Threading.Tasks;
     using AutoMapper;
     using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Http;
     using Microsoft.AspNetCore.Mvc;
+    using Microsoft.EntityFrameworkCore;
     using TizianaTerenzi.Services;
     using TizianaTerenzi.Web.ViewModels.Products;
 
@@ -24,8 +26,6 @@
 
         [HttpGet]
         [AllowAnonymous]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
         public ActionResult<IEnumerable<ProductViewModel>> All()
         {
             var products = this.productsService

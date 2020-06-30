@@ -53,12 +53,15 @@
         {
             return this.productsTypesRepository
                 .All()
+                .AsNoTracking()
                 .SingleOrDefault(type => type.Name == productTypeName);
         }
 
         public IQueryable<ProductType> GetAllProductTypes()
         {
-            return this.productsTypesRepository.All();
+            return this.productsTypesRepository
+                .All()
+                .AsNoTracking();
         }
     }
 }

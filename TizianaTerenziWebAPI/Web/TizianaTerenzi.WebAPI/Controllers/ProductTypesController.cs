@@ -26,13 +26,12 @@
 
         [HttpGet]
         [AllowAnonymous]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
         public async Task<ActionResult<IEnumerable<ProductTypesViewModel>>> All()
         {
             return await this.productTypesService
                 .GetAllProductTypes()
                 .Select(productTypes => this.mapper.Map<ProductTypesViewModel>(productTypes))
+                .AsNoTracking()
                 .ToListAsync();
         }
     }

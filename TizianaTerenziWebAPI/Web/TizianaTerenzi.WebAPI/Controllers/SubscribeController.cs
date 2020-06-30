@@ -28,9 +28,6 @@
 
         [HttpPost]
         [AllowAnonymous]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
         public async Task<ActionResult<SuccessViewModel<SubscribeViewModel>>> Newsletters([FromBody] SubscribeBindingModel model)
         {
             try
@@ -39,7 +36,7 @@
                     .GetAllEmails()
                     .Any(code => code.Email == model.Email))
                 {
-                    return BadRequest(new BadRequestViewModel
+                    return this.BadRequest(new BadRequestViewModel
                     {
                         Message = "The email already exists."
                     });
@@ -62,7 +59,7 @@
             }
             catch (Exception)
             {
-                return BadRequest(new BadRequestViewModel
+                return this.BadRequest(new BadRequestViewModel
                 {
                     Message = "Something went wrong."
                 });

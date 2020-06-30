@@ -25,6 +25,7 @@
         {
             return this.fragranceGroupsRepository
                 .All()
+                .AsNoTracking()
                 .Any();
         }
 
@@ -57,6 +58,7 @@
         {
             return this.fragranceGroupsRepository
                 .All()
+                .AsNoTracking()
                 .SingleOrDefault(group => group.Name == fragranceGroupName);
         }
 
@@ -64,6 +66,7 @@
         {
             return this.fragranceGroupsRepository
                 .All()
+                .AsNoTracking()
                 .OrderBy(fragranceGroup => fragranceGroup.Name);
         }
     }

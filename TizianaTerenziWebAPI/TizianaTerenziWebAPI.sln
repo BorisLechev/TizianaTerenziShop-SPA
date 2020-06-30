@@ -27,7 +27,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TizianaTerenzi.Tests", "Tes
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TizianaTerenzi.Data.Common", "Data\TizianaTerenzi.Data.Common\TizianaTerenzi.Data.Common.csproj", "{21DC3B4D-0CF7-4021-812D-BBB765EF5CBD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TizianaTerenzi.Services", "Services\TizianaTerenzi.Services\TizianaTerenzi.Services.csproj", "{40E4A69B-A401-4432-9B75-D75FF392842C}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TizianaTerenzi.Services", "Services\TizianaTerenzi.Services\TizianaTerenzi.Services.csproj", "{40E4A69B-A401-4432-9B75-D75FF392842C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -28,10 +28,6 @@
         }
 
         [HttpPost]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        [ProducesResponseType(StatusCodes.Status400BadRequest)]
-        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         public async Task<ActionResult<SuccessViewModel<NoteViewModel>>> Create([FromBody] NotesBindingModel model)
         {
             if (this.User.IsInRole("Administrator"))
@@ -50,7 +46,7 @@
                 }
                 catch (Exception)
                 {
-                    return BadRequest(new BadRequestViewModel
+                    return this.BadRequest(new BadRequestViewModel
                     {
                         Message = "Something went wrong."
                     });
@@ -58,7 +54,7 @@
 
             }
 
-            return Unauthorized();
+            return this.Unauthorized();
         }
     }
 }

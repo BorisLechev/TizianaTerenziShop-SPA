@@ -2,10 +2,12 @@
 {
     using System.Collections.Generic;
     using System.Linq;
+    using System.Threading.Tasks;
     using AutoMapper;
     using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Http;
     using Microsoft.AspNetCore.Mvc;
+    using Microsoft.EntityFrameworkCore;
     using TizianaTerenzi.Services;
     using TizianaTerenzi.Web.ViewModels.FragranceGroups;
 
@@ -24,14 +26,13 @@
 
         [HttpGet]
         [AllowAnonymous]
-        [ProducesDefaultResponseType]
-        [ProducesResponseType(StatusCodes.Status200OK)]
-        public ActionResult<IEnumerable<FragranceGroupsViewModel>> All()
+        public async Task<ActionResult<IEnumerable<FragranceGroupsViewModel>>> All()
         {
-            return this.fragranceGroupsService
+            return await this.fragranceGroupsService
                 .GetAllFragranceGroups()
                 .Select(fragranceGroups => this.mapper.Map<FragranceGroupsViewModel>(fragranceGroups))
-                .ToList();
+                .AsNoTracking()
+                .ToListAsync();
         }
     }
 }

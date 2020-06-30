@@ -27,7 +27,7 @@ namespace TizianaTerenzi.WebAPI
     {
         public Startup(IConfiguration configuration)
         {
-            Configuration = configuration;
+            this.Configuration = configuration;
         }
 
         readonly string MyAllowSpecificOrigins = "TizianaTerenziCORSPolicy";
@@ -55,16 +55,16 @@ namespace TizianaTerenzi.WebAPI
             services.AddAutoMapper(typeof(Startup));
             services.AddControllersWithViews();
 
-            var jwtSettingsSection = Configuration.GetSection("JwtSettings");
+            var jwtSettingsSection = this.Configuration.GetSection("JwtSettings");
             services.Configure<JwtSettings>(jwtSettingsSection);
 
-            var facebookSettingsSection = Configuration.GetSection("FacebookSettings");
+            var facebookSettingsSection = this.Configuration.GetSection("FacebookSettings");
             services.Configure<FacebookSettings>(facebookSettingsSection);
 
-            var googleSettingsSection = Configuration.GetSection("Google");
+            var googleSettingsSection = this.Configuration.GetSection("Google");
             services.Configure<GoogleSettings>(googleSettingsSection);
 
-            var sendGridSettingsSection = Configuration.GetSection("SendGrid");
+            var sendGridSettingsSection = this.Configuration.GetSection("SendGrid");
             services.Configure<SendGridSettings>(sendGridSettingsSection);
 
             // configure jwt authentication
@@ -137,7 +137,7 @@ namespace TizianaTerenzi.WebAPI
             services.AddTransient<IOrderStatusesService, OrderStatusesService>();
             services.AddTransient<IDiscountCodesService, DiscountCodesService>();
             services.AddTransient<ISubscribeService, SubscribeService>();
-            services.AddTransient<ISendGridService, SendGridService>();
+            services.AddTransient<ISendGridService>(x => new SendGridService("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"));
             services.AddTransient<ICloudinaryService, CloudinaryService>();
 
             services
