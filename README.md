@@ -4,4 +4,4 @@ TizianaTerenziShop is a web application for a Fragrance shop. The client side is
 
 ## Presentation
 ### [Video:](https://youtu.be/LTIlHCf0mvM)
-[![]](https://youtu.be/LTIlHCf0mvM)
+[![](https://i.ytimg.com/vi/LTIlHCf0mvM/hqdefault.jpg?sqp=-oaymwEZCPYBEIoBSFXyq4qpAwsIARUAAIhCGAFwAQ==&rs=AOn4CLAy6QLAGVPio5r6oggZ-QIH-i04HQ)](https://youtu.be/LTIlHCf0mvM)
