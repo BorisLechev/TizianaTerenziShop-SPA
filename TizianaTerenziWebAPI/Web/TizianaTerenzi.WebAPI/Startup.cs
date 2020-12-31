@@ -1,5 +1,8 @@
 namespace TizianaTerenzi.WebAPI
 {
+    using System.Text;
+    using AutoMapper;
+    using CloudinaryDotNet;
     using Microsoft.AspNetCore.Authentication.JwtBearer;
     using Microsoft.AspNetCore.Builder;
     using Microsoft.AspNetCore.Hosting;
@@ -9,19 +12,16 @@ namespace TizianaTerenzi.WebAPI
     using Microsoft.Extensions.Configuration;
     using Microsoft.Extensions.DependencyInjection;
     using Microsoft.Extensions.Hosting;
-    using Microsoft.IdentityModel.Tokens;
-    using System.Text;
-    using TizianaTerenzi.Data;
-    using TizianaTerenzi.Data.Models;
-    using TizianaTerenzi.WebAPI.Helpers;
-    using TizianaTerenzi.WebAPI.Middlewares.Extensions;
-    using TizianaTerenzi.Data.Common;
     using Microsoft.Extensions.Logging;
-    using TizianaTerenzi.WebAPI.Helpers.Logging;
-    using AutoMapper;
+    using Microsoft.IdentityModel.Tokens;
+    using TizianaTerenzi.Data;
+    using TizianaTerenzi.Data.Common;
+    using TizianaTerenzi.Data.Models;
     using TizianaTerenzi.Services;
-    using CloudinaryDotNet;
+    using TizianaTerenzi.WebAPI.Helpers;
+    using TizianaTerenzi.WebAPI.Helpers.Logging;
     using TizianaTerenzi.WebAPI.Hubs;
+    using TizianaTerenzi.WebAPI.Middlewares.Extensions;
 
     public class Startup
     {
@@ -30,7 +30,7 @@ namespace TizianaTerenzi.WebAPI
             this.Configuration = configuration;
         }
 
-        readonly string MyAllowSpecificOrigins = "TizianaTerenziCORSPolicy";
+        readonly string myAllowSpecificOrigins = "TizianaTerenziCORSPolicy";
 
         public IConfiguration Configuration { get; }
 
@@ -110,7 +110,7 @@ namespace TizianaTerenzi.WebAPI
 
             services.AddCors(options =>
             {
-                options.AddPolicy(this.MyAllowSpecificOrigins,
+                options.AddPolicy(this.myAllowSpecificOrigins,
                 builder =>
                 {
                     builder
@@ -188,7 +188,7 @@ namespace TizianaTerenzi.WebAPI
 
             app.UseHttpsRedirection();
             app.UseRouting();
-            app.UseCors(this.MyAllowSpecificOrigins);
+            app.UseCors(this.myAllowSpecificOrigins);
             app.UseAuthentication();
             app.UseAuthorization();
 

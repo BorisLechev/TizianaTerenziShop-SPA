@@ -7,12 +7,12 @@
     using TizianaTerenzi.Web.BindingModels;
     using TizianaTerenzi.Web.ViewModels;
     using TizianaTerenzi.Web.ViewModels.Account.FacebookModels;
+    using TizianaTerenzi.Web.ViewModels.DiscountCodes;
+    using TizianaTerenzi.Web.ViewModels.FragranceGroups;
     using TizianaTerenzi.Web.ViewModels.Notes;
     using TizianaTerenzi.Web.ViewModels.Orders;
-    using TizianaTerenzi.Web.ViewModels.FragranceGroups;
     using TizianaTerenzi.Web.ViewModels.Products;
     using TizianaTerenzi.Web.ViewModels.ProductTypes;
-    using TizianaTerenzi.Web.ViewModels.DiscountCodes;
     using TizianaTerenzi.Web.ViewModels.Subscribe;
 
     public class MappingConfiguration : Profile

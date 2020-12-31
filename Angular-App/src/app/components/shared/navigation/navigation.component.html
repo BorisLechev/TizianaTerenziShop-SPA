@@ -32,10 +32,10 @@
                                     </div>
                                 </li>
                                 <li><a routerLink="/about-us" (click)="mobileLink()">about us</a></li>
+								<li><a routerLink="/contacts" (click)="mobileLink()">contacts</a></li>
                                 <li *ngIf="!authService.isAuthenticated()" (click)="mobileLink()"><a (click)="openModal('authentication-modal')">Log in / Sign up</a></li>
                                 <li *ngIf="authService.isAuthenticated() && !authService.isAdmin()"><a routerLink="/orders/my" (click)="mobileLink()" appClick>My Orders</a></li>
                                 <li *ngIf="authService.isAuthenticated()"><a (click)="logout()">Logout</a></li>
-                                <li><a routerLink="/contacts" (click)="mobileLink()">contacts</a></li>
                             </ul>
                         </section>
                     </nav>

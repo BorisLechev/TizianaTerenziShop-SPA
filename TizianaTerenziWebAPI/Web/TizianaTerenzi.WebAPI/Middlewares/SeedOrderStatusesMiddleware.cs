@@ -1,12 +1,12 @@
 ﻿namespace TizianaTerenzi.WebAPI.Middlewares
 {
-    using Microsoft.AspNetCore.Http;
     using System;
     using System.Collections.Generic;
     using System.Threading.Tasks;
+    using Microsoft.AspNetCore.Http;
+    using Microsoft.Extensions.DependencyInjection;
     using TizianaTerenzi.Services;
     using TizianaTerenzi.Services.Models;
-    using Microsoft.Extensions.DependencyInjection;
 
     public class SeedOrderStatusesMiddleware
     {
